@@ -180,6 +180,9 @@ Current plans:
 - `todo-plans/032-logged-in-page-layouts.md` — **nice to have, not scheduled**: check that the 030 layout rules hold
   on pages behind login (account, later checkout steps, `layout-wrapper`); code-only pass first, live measuring only
   with the owner's sign-in.
+- `todo-plans/033-design-patterns.md` — the missing level between components and layouts: pattern pages in
+  `docs/ai-prompts/patterns/` (feedback, content states, forms, price and discount, urgency without dark patterns…),
+  each grounded in production, then `/minis:pattern` in the plugin. Docs first, skill second.
 
 ## Changelog rules
 

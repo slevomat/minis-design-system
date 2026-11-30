@@ -110,3 +110,4 @@ work on the plans in.
 | 030 | [Layout guides — page layout rules grounded in production](030-layout-guides.md) | `draft` | 2026-11-27 |
 | 031 | [Production page → Figma — rebuild a live page from Mini*S tokens and components](031-production-page-to-figma.md) | `draft` | 2026-11-27 |
 | 032 | [Logged-in page layouts — check that the layout rules hold behind login (nice to have)](032-logged-in-page-layouts.md) | `draft` | 2026-11-27 |
+| 033 | [Design patterns — how to solve a common situation with Mini*S, then /minis:pattern](033-design-patterns.md) | `draft` | 2026-11-30 |
