@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-11-30
+
+### Tokens — Figma exports re-exported with exporter 1.3.2 (no token changed)
+
+- `tokens.json` (references, OKLCH) and `tokens.rgb.json` (resolved, HEX) re-exported from Figma with exporter 1.3.2, through the `minis-token-update` skill (plan 009 phase 3, the dry run). `pnpm tokens:diff`: no token added, removed, renamed or re-valued in either file; only `$metadata.exportDate` and `exporterVersion` (1.3.1 → 1.3.2) changed. `pnpm tokens:check` and `--css` pass; `tokens.css`, `palette-data.json` and the Storybook Tier values are unchanged.
+
+### Tooling — `tokens:check` names the exporter setting that went wrong
+
+- A file exported with the plugin's Format set to **CSS** (a `.json` name with CSS inside) now fails with `format: the file is CSS, not JSON` and says which settings to use, instead of a raw JSON parse error.
+- A resolved value in `tokens.json` (the export mode was not References) now says so, instead of "never pixels".
+- `minis-token-update` step 4: a table of Format / Mode / Colour per file, and how to read an export that only reached the clipboard. Both mistakes happened in the dry run and both were caught.
+- 32 tests (`pnpm --filter @minis/tokens test`).
+
 ## 2026-11-27
 
 ### Tooling — `tokens:check` rejects the `figma-only/` group

@@ -7,7 +7,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkCss, checkExport, checkGroupFile, checkPair, exitCode } from './check-export.mjs';
+import { checkCss, checkExport, checkGroupFile, checkPair, exitCode, parseExport } from './check-export.mjs';
 import { diffExports } from './diff-export.mjs';
 import { cascadeAt, compareVersions, readTokensCss, resolveVars, sameValue, spacingNameToEm } from './lib/export-utils.mjs';
 
@@ -317,4 +317,20 @@ test('helpers: versions, spacing names, number comparison', () => {
   assert.ok(sameValue('130%', '130%'));
   assert.ok(!sameValue('130%', '125%'));
   assert.ok(!sameValue('20px', '1.25rem'));
+});
+
+test('parseExport: a CSS-format export and broken JSON fail with a readable message', () => {
+  const css = parseExport('/**\n * Minis Design System - Global Tokens\n */\n:root {\n  --color-border: #ccc;\n}\n', 'tokens.json');
+  assert.equal(css.error.check, 'format');
+  assert.match(css.error.message, /CSS, not JSON/);
+  assert.equal(parseExport('{ nope', 'x.json').error.check, 'format');
+  assert.deepEqual(parseExport('{"a":1}', 'x.json'), { json: { a: 1 } });
+});
+
+test('a resolved value in a references export names the export mode', () => {
+  const j = makeExport({ kind: 'resolved' });
+  const res = checkExport(j, { label: 'tokens.json', kind: 'references' });
+  const comp = res.find((r) => r.check === 'typography-composites');
+  assert.equal(comp.level, 'fail');
+  assert.match(comp.details.join('\n'), /export mode was not References/);
 });

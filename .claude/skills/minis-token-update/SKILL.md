@@ -65,8 +65,19 @@ or ratio changed.
 
 ### 4 — Export from Figma (manual)
 
-Export both files in one session with **Export all**, all collections, Light + Dark:
-`tokens.json` (references, OKLCH) and `tokens.rgb.json` (resolved, hex), into the repo root.
+Export both files in one session with **Export all**, all collections, Light + Dark, text and
+effect styles on, into the repo root:
+
+| File | Format | Mode | Colour |
+|---|---|---|---|
+| `tokens.json` | **JSON** | **References** | OKLCH |
+| `tokens.rgb.json` | **JSON** | Resolved | HEX |
+
+The plugin remembers Format and Mode between runs, so check both before each file. The two
+mistakes seen in the 2026-11-30 dry run: Format left on CSS (a `.json` name with CSS inside) and
+`tokens.json` exported Resolved. `tokens:check` stops on both and names the setting.
+If the plugin only copies to the clipboard, read it with `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pbpaste`
+into a scratch file and check that file; never retype a pasted export.
 For production: the resolved groups it consumes (see step 9).
 
 ### 5 — Validate the exports (script — a failure stops here)

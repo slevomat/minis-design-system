@@ -166,7 +166,7 @@ export function checkExport(json, { label, kind, minVersion = MIN_EXPORTER_VERSI
     for (const l of layout) {
       if (/^--typography-[\w-]+-line-height$/.test(l.cssName)) {
         const ok = kind === 'resolved' ? /^\d+(\.\d+)?%$/.test(l.value) : /^var\(--typography-line-height-\d+\)$/.test(l.value);
-        if (!ok) compProblems.push(`${l.key}: ${l.cssName} = ${l.value} (a ratio must be ${kind === 'resolved' ? 'a percentage' : 'a ratio primitive reference'}, never pixels)`);
+        if (!ok) compProblems.push(`${l.key}: ${l.cssName} = ${l.value} (${kind === 'resolved' ? 'a ratio must be a percentage, never pixels' : 'a references export must point at a ratio primitive, var(--typography-line-height-N); a resolved value here means the export mode was not References'})`);
       } else if (/^--typography-[\w-]+-size$/.test(l.cssName) && kind === 'resolved' && !/^\d+(\.\d+)?px$/.test(l.value)) {
         compProblems.push(`${l.key}: ${l.cssName} = ${l.value} (a size must be px)`);
       }
@@ -387,14 +387,35 @@ function parseArgs(argv) {
   return o;
 }
 
+/**
+ * Parse an export, turning the two mistakes seen in practice into a readable failure:
+ * a file exported with the plugin's Format set to CSS (a `.json` name, CSS inside), and
+ * anything else that isn't JSON.
+ */
+export function parseExport(text, label) {
+  try {
+    return { json: JSON.parse(text) };
+  } catch (e) {
+    if (/^\s*\/\*\*|:root\s*\{/.test(text))
+      return { error: fail('format', `${label}: the file is CSS, not JSON (the exporter's Format was set to CSS)`, ['Export again with Format = JSON: References + OKLCH for tokens.json, Resolved + HEX for tokens.rgb.json.']) };
+    return { error: fail('format', `${label}: not valid JSON (${e.message})`) };
+  }
+}
+
 export function runChecks(o) {
   const results = [];
+  const readChecked = (p, label) => {
+    const { json, error } = parseExport(fs.readFileSync(p, 'utf8'), label);
+    if (error) results.push(error);
+    return json ?? null;
+  };
   const groupOnly = o.groupFiles.length > 0 && !o.explicit;
   const load = (file, kind, label) => {
     if (!file || file === 'none') return null;
     const p = path.resolve(file);
     if (!fs.existsSync(p)) { results.push(fail('file', `${label}: ${p} does not exist`)); return null; }
-    const json = readJson(p);
+    const json = readChecked(p, label);
+    if (!json) return null;
     results.push(...checkExport(json, { label, kind, minVersion: o.minVersion, spacingSet: o.spacingSet }));
     return json;
   };
@@ -410,7 +431,9 @@ export function runChecks(o) {
   for (const file of o.groupFiles) {
     const p = path.resolve(file);
     if (!fs.existsSync(p)) { results.push(fail('file', `${path.basename(file)}: ${p} does not exist`)); continue; }
-    results.push(...checkGroupFile(readJson(p), { label: path.basename(file), repoResolved: resolved, minVersion: o.minVersion, spacingSet: o.spacingSet }));
+    const gj = readChecked(p, path.basename(file));
+    if (!gj) continue;
+    results.push(...checkGroupFile(gj, { label: path.basename(file), repoResolved: resolved, minVersion: o.minVersion, spacingSet: o.spacingSet }));
   }
   if (o.css) {
     if (!resolved) results.push(fail('css', 'the css check needs the resolved export (tokens.rgb.json)'));
