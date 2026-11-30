@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-11-30 (plugin distributed through the Slevomat catalog) -->
+      <!-- 2026-11-30 (plugin distributed through the Slevomat catalog; re-export with exporter 1.3.2, tokens:check format messages) -->
       <div class="cl-heading">
         <h2 id="2026-11-30" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-11-30</h2>
         <button class="cl-copy-btn" data-anchor="2026-11-30">
@@ -592,6 +592,19 @@ const changelogHTML = `
         <li>The plugin is listed in the Slevomat plugin catalog (<code>slevomat/claude-marketplace</code>), which claude.ai syncs for the whole organisation, so it now works in <strong>claude.ai chat and Claude Design</strong> as well as Claude Code. The entry points at <code>plugins/minis</code>, pinned to the tag <code>minis--v0.1.0</code>.</li>
         <li>This repo is <strong>no longer a marketplace</strong>: <code>.claude-plugin/marketplace.json</code> is gone, so nobody gets the commands twice. New install in Claude Code: <code>claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace</code>, then <code>claude plugin install minis@claudeai-slevomat-claude-marketplace</code>. If you installed <code>minis@minis-design-system</code> yourself, uninstall it.</li>
         <li>Release now ends with a PR in the catalog that moves the pin to the new tag; a merge to <code>master</code> alone releases nothing. Plugin version unchanged (0.1.0).</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Tokens — Figma exports re-exported with exporter 1.3.2 (no token changed)</h3>
+      <ul>
+        <li><code>tokens.json</code> (references, OKLCH) and <code>tokens.rgb.json</code> (resolved, HEX) re-exported from Figma with exporter 1.3.2, through the <code>minis-token-update</code> skill (plan 009 phase 3, the dry run). <code>pnpm tokens:diff</code>: no token added, removed, renamed or re-valued in either file; only <code>$metadata.exportDate</code> and <code>exporterVersion</code> (1.3.1 → 1.3.2) changed. <code>pnpm tokens:check</code> and <code>--css</code> pass; <code>tokens.css</code>, <code>palette-data.json</code> and the Storybook Tier values are unchanged.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Tooling — <code>tokens:check</code> names the exporter setting that went wrong</h3>
+      <ul>
+        <li>A file exported with the plugin's Format set to <strong>CSS</strong> (a <code>.json</code> name with CSS inside) now fails with <code>format: the file is CSS, not JSON</code> and says which settings to use, instead of a raw JSON parse error.</li>
+        <li>A resolved value in <code>tokens.json</code> (the export mode was not References) now says so, instead of "never pixels".</li>
+        <li><code>minis-token-update</code> step 4: a table of Format / Mode / Colour per file, and how to read an export that only reached the clipboard. Both mistakes happened in the dry run and both were caught.</li>
+        <li>32 tests (<code>pnpm --filter @minis/tokens test</code>).</li>
       </ul>
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
