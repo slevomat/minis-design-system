@@ -126,7 +126,7 @@ Current plans:
 - `todo-plans/009-token-update-skill.md` — one skill for token updates, typography first (the procedure for
   changing a size, line-height ratio, letter spacing or role): Figma export → validation scripts →
   `tokens.css` diff → build → checks → changelogs. **Built 2026-11-26** as `.claude/skills/minis-token-update/`
-  plus `pnpm tokens:check` / `pnpm tokens:diff`; not yet run on a real change (009 phase 3).
+  plus `pnpm tokens:check` / `pnpm tokens:diff`; dry run on a real re-export done 2026-11-30 (phase 3); first real change is phase 4.
 - `todo-plans/010-skill-distribution.md` — how skills and commands reach people: a **Claude Code marketplace plugin**
   carrying every Mini*S skill as a slash command (decided 2026-11-21; roster in the plan), plain files for Copilot in the
   Nette repo. Referenced by 004–009 and 031.

@@ -3,7 +3,7 @@ id: 009
 title: Token-update skill (typography first)
 status: in-progress
 created: 2026-10-29
-updated: 2026-11-26
+updated: 2026-11-30
 owner: Lexislav
 ---
 
@@ -243,7 +243,7 @@ Figma frames.
       `typography.md` written 2026-11-26; `CLAUDE.md` → Token exports and
       `docs/ai-prompts/typography.md` §6 point to it. Plan 015 phase 7 and plan 016 phase 6 ticked.
       The skill has not been run on a real change yet (phase 3).
-- [ ] **Phase 3 — Dry run on a no-op re-export** with exporter 1.3.1: it brings `tokens.json` up to
+- [x] **Phase 3 — Dry run on a no-op re-export** with exporter 1.3.1: it brings `tokens.json` up to
       1.3.1, shows the procedure on a change with an empty diff, and finds what the steps missed.
       **Partly done 2026-11-26, without Figma** (a real re-export is a manual plugin run, so the
       box stays unticked until one exists): steps 0, 5, 6, 7 and 10 were run on what is on disk.
@@ -257,6 +257,17 @@ Figma frames.
       reports an omitted alias as information. **Still needed:** the real re-export with exporter
       1.3.1 (steps 1–4 are manual); expect `tokens:check` to go green on `tokens.json` then. Step 1
       (the plugin's version and settings) can only be confirmed by the owner.
+      **Done 2026-11-30 with a real re-export** (exporter 1.3.2, the owner's machine): steps 1–7 and 10.
+      `tokens:diff` reported no token changed in either file; the only edits are `$metadata.exportDate`
+      and `exporterVersion` 1.3.1 → 1.3.2. `tokens:check` and `--css` pass, the build leaves
+      `palette-data.json` unchanged, the Tier is unchanged. (`tokens.json` had already reached 1.3.1 on
+      2026-11-26 with the G12 layout work, so the self-reference was gone before this run.)
+      **What the run found:** the export took three tries. First both files came out as **CSS** with
+      `.json` names (the plugin's Format setting), then `tokens.json` came out **Resolved** instead of
+      References. Step 1 caught the CSS by eye and `tokens:check` stopped the Resolved one, but the
+      messages were unclear. Fixed: `tokens:check` now fails a CSS-format file with `format: the file is
+      CSS, not JSON` and names the settings, the composite message names the export mode, and
+      `SKILL.md` step 4 has a Format / Mode / Colour table per file. 32 tests.
 - [ ] **Phase 4 — Run it on the first real typography change** (a size, a ratio or a new role) and
       fix what it missed.
 - [ ] **Phase 5 — Hand over to plan 024 phase 1** (and to plan 018's Log mode for the changelog
