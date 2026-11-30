@@ -48,6 +48,7 @@ repo.
 | 2026-11-26 | **Q4 — the plugin has its own semver**, starting at 0.1.0, in `plugins/minis/.claude-plugin/plugin.json` only; released as the git tag `minis--v<version>` (`claude plugin tag`). Skills read tokens and docs from the checkout or Storybook at run time instead of embedding values. Tying the version to a token release waits for plan 012 (phase 6). | Claude Code caches a plugin by version, so a version is needed now; no token releases exist yet. Owner's choice. |
 | 2026-11-26 | **Every Mini*S skill is beta** for now, marked in all docs, each `SKILL.md` and the Figma READ-ME card. Dropping the label is the owner's call. | Owner's request. |
 | 2026-11-30 | **The plugin is also listed in the Slevomat org marketplace** (`slevomat/claude-marketplace`, name `slevomat-ai`) as a `git-subdir` entry pointing at `plugins/minis`, pinned to the release tag and its sha ([PR #31](https://github.com/slevomat/claude-marketplace/pull/31), merged 2026-11-30). **The claude.ai sync accepts `git-subdir`**: the same day `minis` 0.1.0 appeared in Plugins & skills → Inventory, audience Everyone — no mirror repo needed; the owner then set Install to **Installed by default**. Each plugin release then needs a PR there with the new tag and sha. The org's Claude Code managed settings (which enabled `minis@minis-design-system` for everyone) were cleared to `{}` the same day so nobody gets the commands twice, and **this repo stops being a marketplace**: `.claude-plugin/marketplace.json` removed and install docs moved to the claude.ai catalog (`minis@claudeai-slevomat-claude-marketplace` in Claude Code) in [minis-design-system#35](https://github.com/slevomat/minis-design-system/pull/35). Supersedes Q7. **Cowork checked 2026-11-30:** the plugin loads and Claude lists `minis:app`, `minis:figma-docs`, `minis:page-to-figma` (namespaced, so no renaming needed), though the `/` menu on the start screen doesn't offer plugin skills. Not yet tested: how far each command actually gets in Cowork, claude.ai chat and Claude Design (`app` needs a checkout, Node and pnpm). **Overlap to settle:** the Skill Hub plugin `vibe-kit` — its `/vibe-kit` skill (look of internal apps: tokens, palettes, header, navigation, buttons, cards) and partly `/vibe-kit-new-app` claim the same requests as `/minis:app`. Direction raised with the marketplace owner: Mini*S takes over the look, `/vibe-kit` is retired once Mini*S has a table, text input and modal, `/vibe-kit-app-icons` may join `/minis:app` as an app-identity step once palettes map to Mini*S schemas, and new-app/deployment stay in vibe-kit, cross-linked. | People use claude.ai chat and Claude Design, which only see plugins synced in Plugins & skills; managed settings reach Claude Code only. Owner's choice. |
+| 2026-11-30 | **The commands are built for Claude Code.** The catalog lists them in claude.ai chat and Claude Design too, but `app` and `page-to-figma` can't run there (shell, pnpm, Claude in Chrome); `figma-docs` may work with the Figma connector (untested). Requested in #35, which merged without it; **0.1.1 delivers it**: a "Where each command works" table (plugin README, Storybook), a tool check at the start of each skill that stops with a how-to-get-there message, and "Claude Code only" in the descriptions. | Designers would otherwise try them in chat. |
 
 ### Plugin roster
 
@@ -169,8 +170,9 @@ component bundle) move to **plan 019**. Its phase 4 is this plan's phase 2.
       appear. *Done 2026-11-26:* `plugins/minis/` + `.claude-plugin/marketplace.json`, both pass
       `claude plugin validate`. Clean install tested with a fresh `CLAUDE_CONFIG_DIR` from the branch
       served over git HTTP: installed to the cache as 0.1.0, `minis:app` and `minis:figma-docs` listed
-      in the session's commands. Still to do after the push: the same install from
-      `slevomat/minis-design-system` on GitHub.
+      in the session's commands. Install from `slevomat/minis-design-system` on GitHub checked
+      2026-11-27 with a fresh config (0.1.0, all three commands). Superseded 2026-11-30 by the
+      Slevomat catalog route (see "Decided").
 - [x] **Phase 3 — Pilot with the two skills that exist**, `minis-app` and `minis-figma-docs`;
       replace `minis-app`'s "Using this skill outside the monorepo" section with the plugin install.
       Shared with plan 019 phase 4. *Done 2026-11-26:* moved to `plugins/minis/skills/{app,figma-docs}`;
@@ -198,7 +200,7 @@ component bundle) move to **plan 019**. Its phase 4 is this plan's phase 2.
 4. **Version pinning:** how does a skill know which token/recipe/registry version it describes?
 5. **Where does the plugin live** — this repo, or a separate `minis-skills` repo?
 6. **Does `registry.json` travel through the same channel**, or is it fetched live?
-7. **Which marketplace?** A Slevomat org marketplace (private, needs GitHub access, question 1),
+7. ~~**Which marketplace?**~~ *Decided 2026-11-26, revised 2026-11-30: the Slevomat catalog.* A Slevomat org marketplace (private, needs GitHub access, question 1),
    joining `claude-plugin-slevomat-documentation`'s marketplace, or a public one? Kensington and the
    Slevomat marks can't ship publicly (`NOTICE`).
 8. **Repo-bound skills** (`/minis:token-update`, `/minis:changelog`) — in the plugin with a "needs a
