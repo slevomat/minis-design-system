@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-11-30
 
+### Plugin — `minis` now comes from the Slevomat catalog
+
+- The plugin is listed in the Slevomat plugin catalog (`slevomat/claude-marketplace`, marketplace `slevomat-ai`), which claude.ai syncs for the whole organisation, so it now works in **claude.ai chat and Claude Design** as well as Claude Code. The entry is a `git-subdir` pointing at `plugins/minis`, pinned to the tag `minis--v0.1.0` and its sha (slevomat/claude-marketplace#31).
+- **This repo is no longer a marketplace:** `.claude-plugin/marketplace.json` is removed, so nobody gets the commands twice. The org-wide Claude Code managed setting that enabled `minis@minis-design-system` was cleared the same day. New install in Claude Code: `claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace`, then `claude plugin install minis@claudeai-slevomat-claude-marketplace`. If you installed `minis@minis-design-system` yourself, uninstall it.
+- Install docs updated in `README.md`, `plugins/minis/README.md`, the `app` skill, `docs/vibe-coding-guide.md`, `docs/ai-prompts/index.md`, the Storybook Vibe Coding Guide and `CLAUDE.md`.
+- **Release** now ends with a PR in the catalog that moves `ref` and `sha` to the new tag; a merge to `master` alone releases nothing. Plugin version unchanged (0.1.0). Plan 010.
+
 ### Tokens — Figma exports re-exported with exporter 1.3.2 (no token changed)
 
 - `tokens.json` (references, OKLCH) and `tokens.rgb.json` (resolved, HEX) re-exported from Figma with exporter 1.3.2, through the `minis-token-update` skill (plan 009 phase 3, the dry run). `pnpm tokens:diff`: no token added, removed, renamed or re-valued in either file; only `$metadata.exportDate` and `exporterVersion` (1.3.1 → 1.3.2) changed. `pnpm tokens:check` and `--css` pass; `tokens.css`, `palette-data.json` and the Storybook Tier values are unchanged.

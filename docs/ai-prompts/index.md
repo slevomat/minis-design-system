@@ -34,7 +34,7 @@ Individual UI elements with props and variants.
 
 ### 🤖 Skills
 
-Packaged multi-step routines your AI assistant loads on demand. In Claude Code they come as the **`minis` plugin** (`/plugin marketplace add slevomat/minis-design-system`, then `/plugin install minis@minis-design-system`); see `plugins/minis/README.md`.
+Packaged multi-step routines your AI assistant loads on demand. They come as the **`minis` plugin** from the Slevomat catalog on claude.ai — on in claude.ai chat and Claude Design via Plugins & skills, in Claude Code via `claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace`, then `claude plugin install minis@claudeai-slevomat-claude-marketplace`; see `plugins/minis/README.md`.
 
 - **`minis-app`** (beta) — scaffold and build a whole app or prototype end to end (project setup → topbar variant → screens → browser verification). `/minis:app` from the plugin; `/minis-app` inside this repo. Source: `plugins/minis/skills/app/`.
 - **`minis-figma-docs`** (beta) — for the design-system team: write and update the documentation cards in the Mini*S Figma file from the internal docs kit. Figma only; it never writes these code docs. `/minis:figma-docs` from the plugin; `/minis-figma-docs` inside this repo. Source: `plugins/minis/skills/figma-docs/`.

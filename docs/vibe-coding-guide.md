@@ -8,11 +8,11 @@ Build fully functional page prototypes using Mini*S components and an AI coding 
 
 ## Quick Start (5 minutes)
 
-> **Using Claude Code? The easiest way to start is the `/minis:app` command** (beta). Install the Mini*S plugin once:
+> **Using Claude Code? The easiest way to start is the `/minis:app` command** (beta). Install the Mini*S plugin once (signed in with your Slevomat claude.ai account):
 >
 > ```
-> /plugin marketplace add slevomat/minis-design-system
-> /plugin install minis@minis-design-system
+> claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace
+> claude plugin install minis@claudeai-slevomat-claude-marketplace
 > ```
 >
 > Then just say what you want — for example *"Build me an app for handling refund requests"* or *"Make a landing page for the summer campaign"* — or call it by name: `/minis:app`. The skill asks what you're building, sets up the project (it offers to clone the design system repo if you don't have it), picks the right topbar, builds your screens from the component docs, and checks the result in a browser (desktop, mobile and dark mode) before telling you it's done. Inside the design system repo, `/minis-app` works without the install. More: [`plugins/minis/README.md`](../plugins/minis/README.md).

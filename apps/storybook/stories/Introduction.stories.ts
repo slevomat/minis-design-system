@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-11-30 (re-export with exporter 1.3.2, tokens:check format messages) -->
+      <!-- 2026-11-30 (plugin distributed through the Slevomat catalog; re-export with exporter 1.3.2, tokens:check format messages) -->
       <div class="cl-heading">
         <h2 id="2026-11-30" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-11-30</h2>
         <button class="cl-copy-btn" data-anchor="2026-11-30">
@@ -586,6 +586,13 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> now comes from the Slevomat catalog</h3>
+      <ul>
+        <li>The plugin is listed in the Slevomat plugin catalog (<code>slevomat/claude-marketplace</code>), which claude.ai syncs for the whole organisation, so it now works in <strong>claude.ai chat and Claude Design</strong> as well as Claude Code. The entry points at <code>plugins/minis</code>, pinned to the tag <code>minis--v0.1.0</code>.</li>
+        <li>This repo is <strong>no longer a marketplace</strong>: <code>.claude-plugin/marketplace.json</code> is gone, so nobody gets the commands twice. New install in Claude Code: <code>claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace</code>, then <code>claude plugin install minis@claudeai-slevomat-claude-marketplace</code>. If you installed <code>minis@minis-design-system</code> yourself, uninstall it.</li>
+        <li>Release now ends with a PR in the catalog that moves the pin to the new tag; a merge to <code>master</code> alone releases nothing. Plugin version unchanged (0.1.0).</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Tokens — Figma exports re-exported with exporter 1.3.2 (no token changed)</h3>
       <ul>
@@ -2606,13 +2613,13 @@ export const VibeCodingGuide: Story = {
         </tbody>
       </table>
 
-      <h3 id="minis-plugin">Install the Mini*S plugin (Claude Code)</h3>
-      <p>The <code>minis</code> plugin carries every Mini*S skill as a <code>/minis:</code> command. The design system repo is public and is its own marketplace, so you need no GitHub access. In Claude Code:</p>
-      <pre style="background:var(--color-surface-faded,#f1f3f5);padding:1rem;border-radius:4px;overflow-x:auto;margin:.5rem 0"><code>/plugin marketplace add slevomat/minis-design-system
-/plugin install minis@minis-design-system</code></pre>
+      <h3 id="minis-plugin">Install the Mini*S plugin</h3>
+      <p>The <code>minis</code> plugin carries every Mini*S skill as a <code>/minis:</code> command. It is in the Slevomat plugin catalog on claude.ai, so with your Slevomat claude.ai account you need no GitHub access. In <strong>claude.ai chat and Claude Design</strong>, turn it on under Customize (Plugins &amp; skills). In <strong>Claude Code</strong>:</p>
+      <pre style="background:var(--color-surface-faded,#f1f3f5);padding:1rem;border-radius:4px;overflow-x:auto;margin:.5rem 0"><code>claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace
+claude plugin install minis@claudeai-slevomat-claude-marketplace</code></pre>
       <p>Start a new session (or run <code>/reload-plugins</code>) and type <code>/minis:</code> to see the commands. To get a new release:</p>
-      <pre style="background:var(--color-surface-faded,#f1f3f5);padding:1rem;border-radius:4px;overflow-x:auto;margin:.5rem 0"><code>/plugin marketplace update minis-design-system
-/plugin update minis@minis-design-system</code></pre>
+      <pre style="background:var(--color-surface-faded,#f1f3f5);padding:1rem;border-radius:4px;overflow-x:auto;margin:.5rem 0"><code>/plugin marketplace update claudeai-slevomat-claude-marketplace
+/plugin update minis@claudeai-slevomat-claude-marketplace</code></pre>
       <ul>
         <li><strong><code>/minis:app</code></strong> needs a checkout of the design system repo for its scaffolder; if you don't have one, it offers to clone it. You also need Node 20+ and pnpm.</li>
         <li><strong><code>/minis:figma-docs</code></strong> only works on the Mini*S Figma file and needs the Figma MCP connection described in <strong>AI &amp; Figma integration</strong>.</li>

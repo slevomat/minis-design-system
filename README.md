@@ -72,11 +72,11 @@ A **skill** is a set of instructions your AI assistant (Claude Code) loads on de
 
 All Mini*S skills are **beta**: they work and have been tested, but their steps and options may still change.
 
-**Get them anywhere with the `minis` Claude Code plugin** — one install, every Mini*S skill as a `/minis:` command:
+**Get them anywhere with the `minis` plugin** — every Mini*S skill as a `/minis:` command. It is in the Slevomat plugin catalog on claude.ai (`slevomat/claude-marketplace`), so with your Slevomat claude.ai account you turn it on in claude.ai chat or Claude Design, and in Claude Code:
 
-```
-/plugin marketplace add slevomat/minis-design-system
-/plugin install minis@minis-design-system
+```bash
+claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace
+claude plugin install minis@claudeai-slevomat-claude-marketplace
 ```
 
 Then `/minis:app`, `/minis:figma-docs` and `/minis:page-to-figma`. Inside this repo `/minis-app`, `/minis-figma-docs` and `/minis-page-to-figma` keep working without an install (transition names). Install, update and project setup: [`plugins/minis/README.md`](plugins/minis/README.md).

@@ -107,14 +107,14 @@ If the app needs a component that doesn't exist (there is no input, select, moda
 
 The source is `plugins/minis/skills/app/` in the design system repo — the `minis` Claude Code plugin. Two ways to call it:
 
-- **Anywhere** — install the plugin once, then use `/minis:app`:
+- **Anywhere** — the plugin is in the Slevomat catalog on claude.ai. In Claude Code, signed in with a Slevomat claude.ai account, install it once, then use `/minis:app`:
 
   ```
-  /plugin marketplace add slevomat/minis-design-system
-  /plugin install minis@minis-design-system
+  claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace
+  claude plugin install minis@claudeai-slevomat-claude-marketplace
   ```
 
-  Update with `/plugin marketplace update minis-design-system`, then `/reload-plugins`.
+  Update with `/plugin marketplace update claudeai-slevomat-claude-marketplace`, then `/reload-plugins`.
 - **Inside the design system repo** — `/minis-app` keeps working without an install (`.claude/skills/minis-app` is a symlink to the plugin folder). It is the transition name and will go once everyone is on the plugin.
 
 Don't `cp -r` the skill into `~/.claude/skills/` any more: a copy goes stale on the first token change.
