@@ -1,5 +1,5 @@
 ---
-description: FIGMA ONLY — write or update a documentation card inside the Mini*S Figma file (MiniS DS, mfiAVMWkxiBRGnegjqLMNW) — the cream "docs" cards that sit next to a component, foundation or token page (title, description, functionality overview, usage, examples, changelog, roadmap, dev notes). Use when the user asks to document a component or foundation in Figma, add a changelog entry or roadmap item to a Figma card, create a docs card for a new component, or tidy an existing card. NOT for code-side docs — Storybook stories/MDX, docs/ai-prompts/*.md, CHANGELOG.md, READMEs — and not for other Figma files. Builds only from the internal docs kit (`docs/*` variables, `.docs/*` text styles, `.helpers` components), which is never published.
+description: FIGMA ONLY — write or update a documentation card inside the Mini*S Figma file (MiniS DS, mfiAVMWkxiBRGnegjqLMNW) — the cream "docs" cards that sit next to a component, foundation or token page (title, description, functionality overview, usage, examples, changelog, roadmap, dev notes). Use when the user asks to document a component or foundation in Figma, add a changelog entry or roadmap item to a Figma card, create a docs card for a new component, or tidy an existing card. NOT for code-side docs — Storybook stories/MDX, docs/ai-prompts/*.md, CHANGELOG.md, READMEs — and not for other Figma files. Builds only from the internal docs kit (`docs/*` variables, `.docs/*` text styles, `.helpers` components), which is never published. Needs the Figma tools (Figma MCP in Claude Code, the Figma connector in claude.ai).
 ---
 
 > **Scope: Figma documentation inside the Mini*S Figma file, and nothing else.**
@@ -14,6 +14,12 @@ description: FIGMA ONLY — write or update a documentation card inside the Mini
 # Mini*S documentation cards in Figma
 
 > **Beta.** This skill works and has been tested, but its steps and options may still change between plugin releases. Tell the design-system team when something goes wrong.
+
+> **Check the tools first.** This skill edits the MiniS DS Figma file, so it needs the Figma tools
+> (`use_figma`, `get_screenshot`). If you don't have them, **stop** before reading or writing
+> anything, and tell the user how to connect Figma: in Claude Code,
+> `claude mcp add --transport http figma https://mcp.figma.com/mcp --scope user`; in claude.ai chat
+> or Claude Design, turn on the Figma connector. It also needs edit access to the MiniS DS file.
 
 > **Runs anywhere** (as `/minis:figma-docs` from the `minis` plugin, or `/minis-figma-docs` inside
 > the design system repo). Needs the Figma MCP connected and edit access to the MiniS DS file. The

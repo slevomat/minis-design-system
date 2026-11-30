@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-11-30
 
+### Plugin — `minis` 0.1.1: each command checks for its tools first
+
+- The Slevomat catalog lists the plugin in claude.ai chat and Claude Design too, but the commands are built for Claude Code. Each skill now checks for its tools before doing anything and, where they're missing, says what's needed and stops instead of half-running:
+  - `app`: a shell (to run `git`, `pnpm` and a dev server). In chat it explains how to get set up in Claude Code and which components fit, and builds nothing.
+  - `page-to-figma`: Claude in Chrome, the Figma tools and a shell; names whichever is missing before pass 1.
+  - `figma-docs`: the Figma tools (Figma MCP in Claude Code, the Figma connector in claude.ai).
+- The skills' `description`s say "Claude Code only" (or what they need), so Claude in chat is less likely to pick them up unasked.
+- Docs: a "Where each command works" table in `plugins/minis/README.md` and the Storybook Vibe Coding Guide; a line in `docs/ai-prompts/index.md`; the tool-check rule in `CLAUDE.md`.
+- Version `0.1.0` → `0.1.1`, tag `minis--v0.1.1`. It reaches people once the catalog entry in `slevomat/claude-marketplace` moves to that tag.
+
 ### Plugin — `minis` now comes from the Slevomat catalog
 
 - The plugin is listed in the Slevomat plugin catalog (`slevomat/claude-marketplace`, marketplace `slevomat-ai`), which claude.ai syncs for the whole organisation, so it now works in **claude.ai chat and Claude Design** as well as Claude Code. The entry is a `git-subdir` pointing at `plugins/minis`, pinned to the tag `minis--v0.1.0` and its sha (slevomat/claude-marketplace#31).

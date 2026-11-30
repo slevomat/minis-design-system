@@ -1,10 +1,20 @@
 ---
-description: Scaffold and build an app or prototype with the Mini*S design system — Slevomat web pages, internal tools, dashboards, admin UIs, client-facing apps. Use when the user wants to create, start, or vibe-code a new app, prototype, page, or demo with Mini*S / minis- components, or asks to "make me an app for X" in this design system. Handles project scaffolding, the mandatory topbar + background rules, building the screens from the component docs, and verifying the result in a browser.
+description: Scaffold and build an app or prototype with the Mini*S design system — Slevomat web pages, internal tools, dashboards, admin UIs, client-facing apps. Use when the user wants to create, start, or vibe-code a new app, prototype, page, or demo with Mini*S / minis- components, or asks to "make me an app for X" in this design system. Handles project scaffolding, the mandatory topbar + background rules, building the screens from the component docs, and verifying the result in a browser. Claude Code only — needs a shell, pnpm and a browser preview on the user's computer; elsewhere it only explains how to get there.
 ---
 
 # Build an app with Mini*S
 
 > **Beta.** This skill works and has been tested, but its steps and options may still change between plugin releases. Tell the design-system team when something goes wrong.
+
+## Step 0 — Check that you can run it here
+
+This skill runs commands on the user's computer: `git`, `pnpm`, a dev server and a browser preview. It works in **Claude Code** only.
+
+Look at the tools you have. If none of them runs shell commands (a Bash or terminal tool), you are in claude.ai chat, Claude Design or another place without a shell. Then **stop**, and don't start any of the steps below. Tell the user, in their language:
+
+- `/minis:app` needs Claude Code on their computer, with Node 20+ and pnpm.
+- How to get it there: install Claude Code, sign in with their Slevomat claude.ai account, then run `claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace` and `claude plugin install minis@claudeai-slevomat-claude-marketplace`.
+- What you can do here instead: suggest which Mini*S components and tokens fit their idea, using the docs at https://github.com/slevomat/minis-design-system/tree/master/docs/ai-prompts. Don't write a fake "running" app or claim you checked anything in a browser.
 
 Takes a request like *"an app for handling refund requests"* or *"a landing page for the summer campaign"* from nothing to a running, on-system page.
 

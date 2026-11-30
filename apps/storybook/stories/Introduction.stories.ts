@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-11-30 (plugin distributed through the Slevomat catalog; re-export with exporter 1.3.2, tokens:check format messages) -->
+      <!-- 2026-11-30 (minis 0.1.1 tool checks; plugin distributed through the Slevomat catalog; re-export with exporter 1.3.2, tokens:check format messages) -->
       <div class="cl-heading">
         <h2 id="2026-11-30" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-11-30</h2>
         <button class="cl-copy-btn" data-anchor="2026-11-30">
@@ -586,6 +586,14 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.1.1: each command checks for its tools first</h3>
+      <ul>
+        <li>The Slevomat catalog lists the plugin in claude.ai chat and Claude Design too, but the commands are built for Claude Code. Each skill now checks for its tools first and, where they're missing, says what's needed and stops: <code>app</code> needs a shell (git, pnpm, a dev server), <code>page-to-figma</code> needs Claude in Chrome, Figma and a shell, <code>figma-docs</code> needs the Figma tools.</li>
+        <li>The skills' descriptions say "Claude Code only" (or what they need), so Claude in chat is less likely to pick them up unasked.</li>
+        <li>Docs: a "Where each command works" table in the plugin README and in Vibe Coding Guide → Skills.</li>
+        <li>Version 0.1.0 → 0.1.1, tag <code>minis--v0.1.1</code>; it reaches people once the catalog entry moves to that tag.</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> now comes from the Slevomat catalog</h3>
       <ul>
@@ -2627,6 +2635,17 @@ claude plugin install minis@claudeai-slevomat-claude-marketplace</code></pre>
         <li><strong>Inside the design system repo</strong>, <code>/minis-app</code>, <code>/minis-figma-docs</code> and <code>/minis-page-to-figma</code> keep working without the install. They are transition names; prefer the <code>/minis:</code> ones. Don't copy skills into <code>~/.claude/skills/</code> any more: a copy goes stale on the first token change.</li>
         <li>More commands join one at a time, each once its skill works. Full install, update and project-setup notes: <code>plugins/minis/README.md</code> in the repo.</li>
       </ul>
+
+      <h4>Where each command works</h4>
+      <p>The catalog lists the plugin in claude.ai chat and Claude Design too, but the commands are built for <strong>Claude Code</strong>. Each one checks for its tools first; where they're missing, it says what's needed and stops.</p>
+      <table style="width:100%;border-collapse:collapse;margin:1rem 0">
+        <thead><tr style="background:var(--color-surface-faded,#f1f3f5)"><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">Command</th><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">Claude Code</th><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">claude.ai chat / Claude Design</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:app</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘ needs a local checkout, a shell, pnpm and a dev server</td></tr>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:page-to-figma</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘ needs Claude in Chrome on the live page and a shell</td></tr>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:figma-docs</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Only with the Figma connector on; not tested there yet</td></tr>
+        </tbody>
+      </table>
 
       <h3>Other skills</h3>
       <ul>

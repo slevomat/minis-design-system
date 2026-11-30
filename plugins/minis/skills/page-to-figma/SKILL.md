@@ -1,11 +1,34 @@
 ---
-description: Rebuild a live slevomat.cz page in the Mini*S Figma file (MiniS DS) from Mini*S library instances and bound variables, and document beside it what Mini*S is missing and where it conflicts with production. Use when someone wants a production page "in Figma", a page rebuilt from Mini*S components, "how far is this page from Mini*S", a production audit drawn on the canvas, or the page to design on. Argument - the page URL or path, optionally followed by `skip-audit` to rebuild without findings. Read-only on production; Figma file MiniS DS only.
+description: Rebuild a live slevomat.cz page in the Mini*S Figma file (MiniS DS) from Mini*S library instances and bound variables, and document beside it what Mini*S is missing and where it conflicts with production. Use when someone wants a production page "in Figma", a page rebuilt from Mini*S components, "how far is this page from Mini*S", a production audit drawn on the canvas, or the page to design on. Argument - the page URL or path, optionally followed by `skip-audit` to rebuild without findings. Read-only on production; Figma file MiniS DS only. Claude Code only — needs Claude in Chrome, the Figma MCP and a shell; elsewhere it only explains how to get there.
 argument-hint: <url-or-path> [skip-audit]
 ---
 
 # Production page → Figma
 
 > **Beta.** This skill works and has been tested, but its steps and options may still change between plugin releases. Tell the design-system team when something goes wrong.
+
+## Step 0 — Check that you can run it here
+
+This skill works in **Claude Code** only. It needs all three, and checks them before pass 1:
+
+| Needs | Tools to look for | Without it |
+|---|---|---|
+| Claude in Chrome, connected | `tabs_create_mcp`, `navigate`, `javascript_tool` | No capture: the page can't be measured |
+| Figma | `use_figma`, `get_screenshot` | No rebuild |
+| A shell | a Bash or terminal tool (runs `python3`, writes the run folder) | No build script, no run folder |
+
+If any is missing, **stop** before opening the page and tell the user which one, in their
+language, and how to get it:
+
+- **No shell** → you are in claude.ai chat, Claude Design or similar. The skill needs Claude Code
+  on their computer: sign in with the Slevomat claude.ai account, then run
+  `claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace` and `claude plugin install minis@claudeai-slevomat-claude-marketplace`.
+- **No Claude in Chrome** → install the extension and connect it to Claude Code. The in-app browser
+  can't open slevomat.cz (Cloudflare check).
+- **No Figma** → `claude mcp add --transport http figma https://mcp.figma.com/mcp --scope user`,
+  with edit access to MiniS DS.
+
+Never fall back to a partial run (for example a rebuild from memory without a capture).
 
 Rebuilds one public slevomat.cz page in Figma, built from Mini*S components and variables. Next
 to the rebuild it adds findings cards that list what Mini*S lacks and where the page and Mini*S

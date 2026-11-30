@@ -13,7 +13,8 @@ catalog for the whole organisation.
 ## Install
 
 **claude.ai chat and Claude Design:** the plugin is in the organisation's Plugins & skills
-inventory. Turn it on under Customize if an admin hasn't installed it for you by default.
+inventory. Turn it on under Customize if an admin hasn't installed it for you by default. The
+commands are built for Claude Code, though: see "Where each command works" below.
 
 **Claude Code** (signed in with your Slevomat claude.ai account):
 
@@ -40,6 +41,17 @@ More commands join one at a time, each only once its skill works. The roster and
 in [`todo-plans/010-skill-distribution.md`](../../todo-plans/010-skill-distribution.md). Skills that
 only work inside a Mini*S checkout (the coming `/minis:token-update`, `/minis:changelog`) check for
 one first and stop with a message anywhere else.
+
+## Where each command works
+
+The catalog lists the plugin everywhere, but the commands are built for **Claude Code**. Each one
+checks for its tools first; where they're missing, it says what's needed and stops.
+
+| Command | Claude Code | claude.ai chat / Claude Design |
+|---|---|---|
+| `/minis:app` | ✔ | ✘ needs a local checkout, a shell, pnpm and a dev server. In chat it only explains how to get set up and which components fit |
+| `/minis:page-to-figma` | ✔ | ✘ needs Claude in Chrome on the live page and a shell for the build script |
+| `/minis:figma-docs` | ✔ | Only with the Figma connector turned on and edit access to MiniS DS; not tested there yet |
 
 ## Update
 
@@ -90,3 +102,4 @@ repo or the plugin; the Slevomat name and marks are not covered by the MIT licen
 | Version | Date | Commands |
 |---|---|---|
 | 0.1.0 | 2026-11-26 | `/minis:app`, `/minis:figma-docs`, `/minis:page-to-figma` |
+| 0.1.1 | 2026-11-30 | Same commands; each checks for its tools first and stops with a clear message where they're missing (claude.ai chat, Claude Design) |
