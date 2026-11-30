@@ -1,30 +1,29 @@
 # `minis` — the Mini*S plugin for Claude Code
 
 Every Mini*S skill as a slash command, in one install. The plugin lives in the design system repo
-itself (`plugins/minis/`), and the repo is its own marketplace (`.claude-plugin/marketplace.json`),
-so a skill and the tokens and docs it describes always change in the same commit.
+itself (`plugins/minis/`), so a skill and the tokens and docs it describes always change in the same
+commit. It is distributed through the Slevomat plugin catalog
+([`slevomat/claude-marketplace`](https://github.com/slevomat/claude-marketplace), marketplace
+`slevomat-ai`), whose entry points at this folder pinned to a release tag; claude.ai syncs that
+catalog for the whole organisation.
 
 > **Beta.** Every command is beta: it works and has been tested, but its steps and options may still
 > change between releases (0.x). Tell the design-system team when something goes wrong.
 
 ## Install
 
-In Claude Code:
+**claude.ai chat and Claude Design:** the plugin is in the organisation's Plugins & skills
+inventory. Turn it on under Customize if an admin hasn't installed it for you by default.
 
-```
-/plugin marketplace add slevomat/minis-design-system
-/plugin install minis@minis-design-system
-```
-
-Or from a shell:
+**Claude Code** (signed in with your Slevomat claude.ai account):
 
 ```bash
-claude plugin marketplace add slevomat/minis-design-system
-claude plugin install minis@minis-design-system
+claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace
+claude plugin install minis@claudeai-slevomat-claude-marketplace
 ```
 
-The repo is public, so you need no GitHub access. Start a new session (or run `/reload-plugins`)
-and type `/minis:` to see the commands.
+This reads the catalog through claude.ai, so you need no GitHub access. Start a new session (or run
+`/reload-plugins`) and type `/minis:` to see the commands.
 
 ## Commands
 
@@ -44,38 +43,19 @@ one first and stop with a message anywhere else.
 
 ## Update
 
-The plugin has its own version (`.claude-plugin/plugin.json`); you get changes when it goes up.
+The plugin has its own version (`.claude-plugin/plugin.json`). The catalog entry is pinned to a
+release tag and its sha, so a merge to `master` releases nothing; people get a new version only
+when the catalog entry moves to the new tag. In claude.ai that reaches everyone on the next sync;
+in Claude Code:
 
 ```
-/plugin marketplace update minis-design-system
-/plugin update minis@minis-design-system
+/plugin marketplace update claudeai-slevomat-claude-marketplace
+/plugin update minis@claudeai-slevomat-claude-marketplace
 /reload-plugins
 ```
 
-Auto-update is off by default for non-official marketplaces. Turn it on in `/plugin` →
-Marketplaces → `minis-design-system` if you want every release automatically. To stay on one
-release, add the marketplace at a tag: `/plugin marketplace add slevomat/minis-design-system#minis--v0.1.0`.
-
-## Turn it on for a whole project
-
-To offer the plugin to everyone who opens a repo, commit this to that repo's `.claude/settings.json`:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "minis-design-system": {
-      "source": { "source": "github", "repo": "slevomat/minis-design-system" }
-    }
-  },
-  "enabledPlugins": {
-    "minis@minis-design-system": true
-  }
-}
-```
-
-Each person still trusts the folder and installs it once (`claude plugin install minis@minis-design-system --scope project`).
-Ask the repo's owners first. The production (Nette) repo gets Mini*S rules as plain files instead,
-on its own terms (plan 010, phase 7).
+The production (Nette) repo gets Mini*S rules as plain files instead, on its own terms (plan 010,
+phase 7).
 
 ## Inside this repo: `/minis-app` and friends still work
 
@@ -91,10 +71,13 @@ an install. They are transition names: use the `/minis:` ones going forward. Don
   name. Refer to bundled files as `${CLAUDE_SKILL_DIR}/…`, which works both as a plugin skill and
   through the symlink.
 - Try changes without installing: `claude --plugin-dir ./plugins/minis`.
-- Check the manifests: `claude plugin validate plugins/minis` and `claude plugin validate .`.
-- Release: bump `version` in `.claude-plugin/plugin.json` (never in `marketplace.json`), add an
-  entry to `CHANGELOG.md` and the Storybook Changelog, commit, then `claude plugin tag plugins/minis`
-  creates the tag `minis--v<version>`. Push the commit and the tag.
+- Check the manifest: `claude plugin validate plugins/minis`.
+- Release: bump `version` in `.claude-plugin/plugin.json`, add an entry to `CHANGELOG.md` and the
+  Storybook Changelog, commit, then `claude plugin tag plugins/minis` creates the tag
+  `minis--v<version>`. Push the commit and the tag. Then open a PR in `slevomat/claude-marketplace`
+  that moves the `minis` entry's `ref` to the new tag and `sha` to its commit
+  (`git rev-parse 'minis--v<version>^{commit}'`); never add `version` there. That commit is also
+  what makes claude.ai re-sync.
 
 ## What doesn't ship
 

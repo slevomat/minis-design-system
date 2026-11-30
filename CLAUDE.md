@@ -363,7 +363,7 @@ Check these by name after every re-export.
 
 ## Claude Code plugin (`plugins/minis/`)
 
-The repo is its own marketplace (`.claude-plugin/marketplace.json`, name `minis-design-system`) for one plugin, `minis` (`plugins/minis/`, install docs in its README). Plan 010 has the roster and the decisions.
+One plugin, `minis` (`plugins/minis/`, install docs in its README), distributed only through the Slevomat catalog `slevomat/claude-marketplace` (marketplace `slevomat-ai`, synced by claude.ai for chat, Claude Design and Claude Code): a `git-subdir` entry pointing at `plugins/minis`, pinned to a release tag + sha. **This repo is not a marketplace** — don't add `.claude-plugin/marketplace.json` back, or people get every command twice. Plan 010 has the roster and the decisions.
 
 - **Skill sources live in `plugins/minis/skills/<name>/`**, never in `.claude/skills/`. The folder name is the command (`skills/app` → `/minis:app`): no `minis-` prefix, and **no `name:` in the frontmatter**, so the symlinked project skill keeps its own name.
 - `.claude/skills/minis-app`, `minis-figma-docs` and `minis-page-to-figma` are **symlinks** to the plugin folders (transition names `/minis-app`, `/minis-figma-docs`, `/minis-page-to-figma`). Never replace them with copies.
@@ -372,7 +372,7 @@ The repo is its own marketplace (`.claude-plugin/marketplace.json`, name `minis-
 - A skill that only works in a Mini*S checkout checks for `packages/tokens` + `tokens.json` first and stops with a message elsewhere.
 - **Every command is beta** (plugin 0.x): marked in the plugin README, each `SKILL.md` (a `> **Beta.**` line under the H1), README, `docs/ai-prompts/index.md`, the Storybook Skills table and the Figma READ-ME card. Dropping the label is the owner's call, done in all of those at once.
 - A new command joins only once its skill works. Add it to the README's command table and the Storybook Vibe Coding Guide → Skills.
-- **Release:** bump `version` in `plugins/minis/.claude-plugin/plugin.json` only (never in `marketplace.json`; Claude Code caches by version, so an unbumped change never reaches users), log it in both changelogs under "Plugin", run `claude plugin validate plugins/minis` and `claude plugin validate .`, commit, then `claude plugin tag plugins/minis` (tag `minis--v<version>`). The owner pushes.
+- **Release:** bump `version` in `plugins/minis/.claude-plugin/plugin.json` (Claude Code caches by version, so an unbumped change never reaches users), log it in both changelogs under "Plugin", run `claude plugin validate plugins/minis`, commit, then `claude plugin tag plugins/minis` (tag `minis--v<version>`). The owner pushes. **Then a PR in `slevomat/claude-marketplace`** moving the `minis` entry's `ref` to the new tag and `sha` to `git rev-parse 'minis--v<version>^{commit}'` (no `version` field there) — until it merges nobody gets the release, and that commit is what makes claude.ai re-sync. A merge to `master` alone releases nothing.
 
 ## AI-agent docs
 
