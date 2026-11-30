@@ -3,7 +3,7 @@ id: 010
 title: Distributing Mini*S skills and commands
 status: draft
 created: 2026-10-29
-updated: 2026-11-26
+updated: 2026-11-30
 owner: Lexislav
 ---
 
@@ -47,6 +47,7 @@ repo.
 | 2026-11-26 | **Q8 — repo-bound skills go in the plugin with a guard**: each checks for a Mini*S checkout (`packages/tokens` + `tokens.json`) first and stops with a clear message elsewhere. | One install gives the DS owner everything. Owner's choice. |
 | 2026-11-26 | **Q4 — the plugin has its own semver**, starting at 0.1.0, in `plugins/minis/.claude-plugin/plugin.json` only; released as the git tag `minis--v<version>` (`claude plugin tag`). Skills read tokens and docs from the checkout or Storybook at run time instead of embedding values. Tying the version to a token release waits for plan 012 (phase 6). | Claude Code caches a plugin by version, so a version is needed now; no token releases exist yet. Owner's choice. |
 | 2026-11-26 | **Every Mini*S skill is beta** for now, marked in all docs, each `SKILL.md` and the Figma READ-ME card. Dropping the label is the owner's call. | Owner's request. |
+| 2026-11-30 | **The plugin is also listed in the Slevomat org marketplace** (`slevomat/claude-marketplace`, name `slevomat-ai`) as a `git-subdir` entry pointing at `plugins/minis`, pinned to the release tag and its sha ([PR #31](https://github.com/slevomat/claude-marketplace/pull/31), review by the marketplace owner). Each plugin release then needs a PR there with the new tag and sha. Once claude.ai syncs it, the org's Claude Code managed settings (which today enable `minis@minis-design-system` for everyone) are deleted so nobody gets the commands twice; then this repo's `.claude-plugin/marketplace.json` and the install docs move to `minis@slevomat-ai` or are kept for outside users only (open). If the sync skips a `git-subdir` entry, fall back to a private mirror repo. | People use claude.ai chat and Claude Design, which only see plugins synced in Plugins & skills; managed settings reach Claude Code only. Owner's choice. |
 
 ### Plugin roster
 
@@ -90,6 +91,7 @@ work as a skill before it ships. "Can start" says what each one waits for.
 | `/minis:review-prep` | Build the monthly review agenda (new Locals, proposals, items used in 3+ places, 031 findings, the metric); afterwards write the record | 021 | After 020 names the approval group |
 | `/minis:release` | Cut a versioned token release: semver from the diff, notes from the changelogs, regenerate downstream copies (Claude design system, Skill Hub, Nette files) | 012, 018, 019, 024 | After 012 |
 | `/minis:icon` | Add an icon: search icons and aliases, Figma grid rules, export to `packages/icons` + `registry.ts`, the webfont hand-over pack | 028 | Mostly now; the webfont step needs the lead developer |
+| `/minis:component-drift` | Compare a Figma component set with its Lit component: variant and `Size` names against attribute values, properties, the `.figma.ts` mapping and the `docs/ai-prompts` doc; list every mismatch. `/minis:figma-check` covers variables only | CLAUDE.md conventions (added 2026-11-30) | **Now** |
 
 **For anyone building UI (designers, developers, vibe-coders)**
 
@@ -101,6 +103,8 @@ work as a skill before it ships. "Can start" says what each one waits for.
 | `/minis:migrate` | Rewrite a Stylus or CSS file from literals and primitives to semantic tokens; report what didn't map | 011, 017, 027 | After 017 phase 3 |
 | `/minis:handoff` | Turn a vibe-coded prototype into a hand-over: components used, Locals to register, gaps, matching recipes — a proposal for production, not code to paste | 006, 019, 005 | Partly now; better with 013 and 023 |
 | `/minis:brand-theme` | A new campaign or brand theme along production's 10-step `BrandColorScheme` checklist, mapped to a Mini*S schema | 027, 017 | After 027 phase 0 (product confirms) |
+| `/minis:ask` | "What should I use for X?" — component, variant, size and tokens, plus what not to use and why, answered from the docs alone. Needs no checkout, pnpm or Figma, so it is the one command that works fully in claude.ai chat and Claude Design. Broader than `/minis:token` and `/minis:contribute search` | 019 (added 2026-11-30) | **Now** |
+| `/minis:design-check` | Review a work-in-progress Figma frame: what isn't a Mini*S library instance, which values aren't bound to variables, which existing component a drawn element should be. The design-side twin of `/minis:check` | 031 (added 2026-11-30) | **Now** |
 
 **For the Nette repo**
 
