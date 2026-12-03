@@ -411,12 +411,12 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 - [ ] Split `Type` into props; fix "Firts" / "Urgen".
 - [ ] Bind the unbound text and colour values listed above.
 - [ ] Promo Card: drop `Breakpoint`, replace `pink-45` with a semantic token.
-- [ ] Fill in the `xxx` placeholders in the doc frames.
+- [x] Fill in the `xxx` placeholders in the doc frames — docs card rebuilt 2026-12-03.
 - [ ] Update `.figma.ts` mappings to the cleaned-up props.
 
 ### Phase 4 — Visual iteration
 
-- [ ] Updated spacing vol. 2 — **code done 2026-12-03** (measured 415.6 / 280.2 / 258.2px vs 415 / 280 / 258); Figma via the Figma-agent prompt, then checked by Claude.
+- [x] Updated spacing vol. 2 — code and Figma done 2026-12-03. Code measured 415.6 / 280.2 / 258.2px vs 415 / 280 / 258; Figma: all 28 variants, paddings and gaps bound to `linear/*` / `pixel/*`, Mobile photo bound to `border/radius/none`. Docs card `6145:530` rebuilt from the docs kit; Storybook dev resource added. **The library still needs publishing.**
 - [ ] Dark mode: the labels follow the Figma bindings, which gives white text on orange (sale) and on light blue (price) — low contrast. Needs a design decision.
 
 - [ ] Align carousel radii (12 top vs 8 bottom).
