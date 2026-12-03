@@ -3,44 +3,72 @@ id: 002
 title: Deal Card and Promo Card components
 status: draft
 created: 2026-09-10
-updated: 2026-10-09
+updated: 2026-12-03
 owner: Lexislav
 ---
 
 # 002 — Deal Card and Promo Card components
 
-## ▶ Where we left off (2026-09-10) — start here
+## ▶ Where we left off (2026-12-03) — start here
 
-**State:** the API for all three components is drafted (see "Proposed API"), and **nothing is
-built yet**. Work resumes with Phase 0.5 (`<minis-sale-label>`) once the items below are answered.
+**State:** the owner approved the Proposed API on 2026-12-03 and asked to build v1 straight away,
+with the **"Updated spacing vol. 2"** values (see the section of that name below). The spacing
+source is a colleague's file, not the Mini*S library. Phases 0.5 and 1 are being built. The Figma
+component gets the same spacing through a Figma-agent prompt, which Claude checks afterwards.
 
-**Waiting on the owner — needed before building:**
+**Answered 2026-12-03:** Proposed API approved · question 8 (`stay-short` slot) yes · question 9
+(label `Size` → `sm | md`) yes · vol. 2 is final, full-bleed narrow photo included · questions 2
+(400px threshold) and 6 (`.deal-card` → `.deal-section`) taken at their recommendation.
 
-1. **Approve the Proposed API** (sale label, price label, deal card) or say what to change.
-2. **Question 9** — rename the label `Size` values in Figma `Small | Medium` → `sm | md`?
-   (Recommended: yes.)
-3. **Question 8** — a `stay-short` slot for the carousel "1 noc" text? (Recommended: yes.)
+**Still open, not blocking v1:**
 
-**Waiting on the owner — not blocking v1:**
-
-4. **Question 4** — are the sale / price labels used elsewhere on the site? (Being checked.)
-5. **Question 10** — the carousel container. Figma renamed card-grid `navigation-small` →
-   `Carousel` (2026-09-10); the code side still needs a decision and probably its own plan (not written yet).
-   Blocks only the `usage="carousel"` stories.
-6. **Question 11** — which file are the `_Sale Label` / `_Price Label` sources in (to read
-   `Highlight`, `Reverse`, `Just …`)?
+1. **Question 4** — are the sale / price labels used elsewhere on the site?
+2. **Question 10** — the carousel container. Blocks only real `usage="carousel"` stories inside
+   a scroll track; v1 stories show carousel cards in a plain flex row.
+3. **Question 11** — `Highlight`, `Reverse`, `Just …` on the price label.
+4. **Question 7** — static countdown text in v1 (recommendation taken; a live timer is additive).
 
 **Figma to-dos on the owner's side:** rename `Card usage` → `Usage`; remove the `Content` axis;
-label `Size` values (question 9); Promo Card `Breakpoint` → container query + semantic colour.
-
-**Has a recommendation, taken as the default unless the owner objects:** question 2 (400px
-threshold), 5 (headline as slot or attribute), 6 (rename the `.deal-card` class in the
-deal-detail docs), 7 (static countdown text in v1).
+Promo Card `Breakpoint` → container query + semantic colour.
 
 **Decided so far:** ship as beta and iterate · `usage="list | carousel"` · the card hides the
 carousel rows itself · no `type` on the card — the label components carry that state · labels
 are separate components · feature chips are `<minis-tag>` · no outer padding · container query
-for density · 2:1 image.
+for density · 2:1 image · vol. 2 spacing.
+
+## Updated spacing vol. 2 (adopted 2026-12-03)
+
+Source: a colleague's working file *Paní Výhodnost* (`oRKWNtkNijRvblVSA84FdO`): examples in section
+`3305:11139` (target instances in `3306:11820`), change table `3634:11895`. Those instances are
+remote instances of the Mini*S Deal Card set `5495:768`; Claude read the layers and they match the
+table. **Spacing only, about 9–10 % shorter cards:** photo height, labels, tags, the favourite
+button, typography and colours are unchanged.
+
+| Part | list, wide (≥ 400px) | list, narrow (< 400px) | carousel |
+|---|---|---|---|
+| Card root padding | 0 | 0 | 0 |
+| Image | 2:1, radius `lg` (12) | 2:1, **full width, radius 0** | 2:1, top radius `lg` |
+| Texts padding T/R/B/L | 0/0/0/0 | 0/8/0/8 | 0/8/4/8, bottom radius `md` + border |
+| Texts gap (between blocks) | 6 | 6 | 4 |
+| Title block padding-top / inner gap | 4 / 2 | 4 / 2 | 4 / 2 |
+| Sale + price labels gap | 4 | 4 | — |
+| Info rows gap | 2 | 2 | — |
+| Features row padding | 4/0/4/0 | 4/8/4/8 | hidden |
+
+Heights in Figma: Desktop/Sale 494 → 450, Mobile/Urgent (304 wide) 459 → 415, Carousel HP
+308 → 280, Carousel Výpis 286 → 258.
+
+The narrow list card changes structurally: the photo goes edge to edge with radius 0 and the 8px
+inset moves from the card root onto the text block and the tag row. That **replaces** the earlier
+"radius `lg` → `md` below the threshold" idea.
+
+Every value already has a token: 0 `--linear-sp-linear-0` / `--border-radius-none`, 2
+`--pixel-px-2`, 4 `--linear-sp-linear-1`, 6 `--pixel-px-6`, 8 `--linear-sp-linear-2`. The
+colleague's values are unbound in their file. The Figma update binds them.
+
+Drift noticed: the colleague's table gives the library Mobile variant as 320 wide with 8/8 root
+padding; the Mini*S main component already reads 304 / 0. Their file most likely shows an older
+library version. The target is unaffected.
 
 ## The problem
 
@@ -190,7 +218,8 @@ is 32px.
   line and the distance line itself (decided 2026-09-10), so production renders the same markup
   in every context.
 - **Container query on the card's own width** — inside `list` only: title `Heading/md` → `Heading/sm`,
-  image radius `lg` → `md` below the threshold (finding 2).
+  and below the threshold the photo goes full-bleed with radius 0 while the texts and the tag row
+  get an 8px inset (vol. 2; replaces the earlier radius `lg` → `md` idea).
 - **No root padding** (finding 4).
 - **No `Type` in code.** Inspected 2026-09-10: every Deal Card `Type` is a pass-through of the
   library `_Sale Label` `Content` variant, plus `_Price Label` switching `Price` ↔ `Sale`. The card
@@ -232,7 +261,7 @@ merged, Desktop/Mobile collapsed, `Type` split into boolean / instance props.
 - **`placement="list | carousel"`** — `placement` already means dropdown alignment
   (`start | end`) on `<minis-menu>`; reusing it with a different meaning confuses people and agents.
 
-## Proposed API — for approval (drafted 2026-09-10)
+## Proposed API — approved 2026-12-03 (drafted 2026-09-10)
 
 Derived from the Figma instances inside the Deal Card. It covers only what the card uses;
 everything else is additive later (non-breaking). Nothing here is built yet.
@@ -251,7 +280,7 @@ everything else is additive later (non-breaking). Nothing here is built yet.
 
 | API | Values | Figma |
 |---|---|---|
-| `size` | `sm \| md` (default `md`) | `Size` = `Small \| Medium` — see question 9 |
+| `size` | `sm \| md` (default `md`) | `Size` = `sm \| md` (renamed from `Small \| Medium`, question 9) |
 | default slot | main segment (filled) | discount / bundle text |
 | `detail` slot | second segment (outlined); empty → single segment | countdown / urgent / last- / first-minute text |
 
@@ -276,10 +305,11 @@ everything else is additive later (non-breaking). Nothing here is built yet.
 
 | API | Values | Figma |
 |---|---|---|
-| `size` | `sm \| md` (default `md`) | `Size` = `Medium \| Small` — see question 9 |
+| `size` | `sm \| md` (default `md`) | `Size` = `md \| sm` (renamed, question 9) |
 | default slot | current price, `Heading/sm` | `Price` text |
 | `original` slot | struck-through original price, 14px regular; filled → sale look | `Content` `Price` ↔ `Sale` |
 | `stay` slot | outlined segment: stay configuration + optional icon; empty → price only | `Just Price` / `Just Sale` |
+| `stay-short` slot | shorter stay text ("1 noc") shown at `size="sm"`; falls back to `stay` | — (question 8) |
 
 - `Highlight` and `Reverse` are **not in v1** — the card only uses `Highlight=True, Reverse=False`,
   and what the others look like is unknown (question 11).
@@ -318,7 +348,7 @@ everything else is additive later (non-breaking). Nothing here is built yet.
   sets `size="sm"` on the slotted labels. It pushes the value down the same way
   `<minis-accordion>` pushes `size` to its items.
 - **`list`** has a container query on the card's own width: title `Heading/md` → `Heading/sm`, and
-  image radius `--border-radius-lg` → `--border-radius-md` below the threshold (question 2).
+  below 400px the photo is full-bleed with radius 0 and texts / tags get the 8px inset (vol. 2).
 - No `type`, no `size`. The image is `aspect-ratio: 2 / 1`.
 - The favourite button is proposed as `<minis-tag variant="toggle" icon-only in-color>`. The Figma
   button is a white 32px circle over the photo, so check visually before relying on it.
@@ -347,8 +377,7 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
         `Content` = `Price | Sale | Just Price | Just Sale`, `Size` = `Medium | Small`,
         `Highlight` = `True | False`, `Reverse` = `False | True`; TEXT props `Price`,
         `Original price`, `Stay configuration`.
-- [ ] API proposal for `<minis-sale-label>` and `<minis-price-label>` — drafted 2026-09-10 (see
-      "Proposed API"), awaiting approval.
+- [x] API proposal for `<minis-sale-label>` and `<minis-price-label>` — approved 2026-12-03.
 - [x] Check for overlap with `<minis-badge>` / `<minis-tag>` — none. Badge is a decorative seal;
       tag is a single-segment pill. Neither has two segments or a price layout.
 - [ ] Figma: the labels are `_`-prefixed. Decide whether that stays once they are reused outside
@@ -386,6 +415,8 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 
 ### Phase 4 — Visual iteration
 
+- [ ] Updated spacing vol. 2 — code in v1; Figma via the Figma-agent prompt, then checked by Claude.
+
 - [ ] Align carousel radii (12 top vs 8 bottom).
 - [ ] Feature tag height 30px vs `--tag-height` 32px.
 - [ ] Feature row that scrolls sideways inside the card, with a chevron button — keep, wrap, or truncate?
@@ -399,7 +430,8 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 
 1. ~~**Attribute name for Card usage.**~~ *Answered 2026-09-10:* `usage="list | carousel"`; the
    Figma property is renamed `Card usage` → `Usage`.
-2. **List threshold.** The sticky note says 400px. The spacing tokens step at 408px. Use 400, or
+2. ~~**List threshold.**~~ *Answered 2026-12-03:* 400px (the recommendation).
+   **List threshold.** The sticky note says 400px. The spacing tokens step at 408px. Use 400, or
    snap to the breakpoint scale? Either works for current widths (304 vs 414).
 3. ~~**Hidden rows in `carousel`**~~ *Answered 2026-09-10:* the component hides them itself.
 4. **Are the sale and price labels used elsewhere on the site?** *Partly answered 2026-09-10:*
@@ -410,7 +442,8 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 5. ~~**Promo Card headline** — live text or part of the image?~~ *Answered 2026-09-10:* live text
    in Figma. Remaining: slot or attribute? A slot allows line breaks and markup; an attribute keeps
    the brand styling locked.
-6. **Naming collision:** `docs/ai-prompts/layouts/deal-detail.md` and the create-minis template use
+6. ~~**Naming collision:**~~ *Answered 2026-12-03:* rename to `.deal-section`.
+   **Naming collision:** `docs/ai-prompts/layouts/deal-detail.md` and the create-minis template use
    a `.deal-card` CSS class for *section panels on the deal detail page* — a different concept.
    Rename that class (e.g. `.deal-section`) before `<minis-deal-card>` ships, so agents don't
    conflate them?
@@ -418,11 +451,13 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
    `<minis-sale-label>` run the countdown itself (needs an end-time attribute), or does it show
    whatever text it is given? *Recommendation:* static text in v1. Adding an end-time attribute
    later is non-breaking.
-8. **Short stay text in carousel.** The carousel price label shows "1 noc" where the list shows
+8. ~~**Short stay text in carousel.**~~ *Answered 2026-12-03:* yes, a `stay-short` slot.
+   **Short stay text in carousel.** The carousel price label shows "1 noc" where the list shows
    "1 noc / 2 os.". A component can't shorten text, and "same markup everywhere" (question 3)
    rules out the page sending different text. *Recommendation:* a second slot `stay-short`; the
    price label shows it at `size="sm"`, falling back to `stay`.
-9. **Label `Size` values are full words in Figma** (`Small | Medium`), while every other
+9. ~~**Label `Size` values are full words in Figma**~~ *Answered 2026-12-03:* yes, rename to `sm | md`.
+   **Label `Size` values are full words in Figma** (`Small | Medium`), while every other
    component uses `sm | md`. The `CLAUDE.md` rule says the attribute uses the Figma string, which
    would give `size="Small"`. *Recommendation:* rename the Figma values to `sm | md`.
 10. **`<minis-card-grid>` can't hold Deal Cards today.** Every variant has a fixed height
