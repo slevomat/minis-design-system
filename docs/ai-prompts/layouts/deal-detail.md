@@ -163,7 +163,7 @@ queries of your own.
 
     <!-- Main content (left, fluid) -->
     <main class="deal-stack">
-      <div class="deal-card">
+      <div class="deal-section">
         <h2 style="font-size: var(--typography-heading-xl-size); font-weight: var(--typography-weight-bold);">
           Hotel Marvelous Spa & Wellness ****
         </h2>
@@ -175,17 +175,17 @@ queries of your own.
           Zobrazit nabídku
         </minis-button>
       </div>
-      <div class="deal-card deal-card--faded">
+      <div class="deal-section deal-section--faded">
         <!-- More content sections -->
       </div>
     </main>
 
     <!-- Widgets (right, 320px) -->
     <aside slot="sidebar" class="deal-stack">
-      <div class="deal-card">
+      <div class="deal-section">
         <!-- Pricing widget, booking CTA -->
       </div>
-      <div class="deal-card deal-card--faded">
+      <div class="deal-section deal-section--faded">
         <!-- Additional info, map, etc. -->
       </div>
     </aside>
@@ -221,7 +221,7 @@ body {
 }
 
 /* Section cards */
-.deal-card {
+.deal-section {
   background: var(--color-surface-primary, white);
   border-radius: var(--border-radius-xl, 16px);
   padding: var(--spacing-layout-lg);
@@ -230,7 +230,7 @@ body {
   gap: var(--spacing-layout-sm);
 }
 
-.deal-card--faded {
+.deal-section--faded {
   background: var(--color-surface-faded, #f1f3f5);
 }
 
@@ -284,7 +284,7 @@ body {
       flex-direction: column;
       gap: var(--spacing-layout-md);
     }
-    .deal-card {
+    .deal-section {
       background: var(--color-surface-primary, white);
       border-radius: var(--border-radius-xl, 16px);
       padding: var(--spacing-layout-lg);
@@ -292,7 +292,7 @@ body {
       flex-direction: column;
       gap: var(--spacing-layout-sm);
     }
-    .deal-card--faded {
+    .deal-section--faded {
       background: var(--color-surface-faded, #f1f3f5);
     }
   </style>
@@ -383,7 +383,7 @@ body {
   <minis-container>
     <minis-sidebar-layout class="deal-content">
       <main class="deal-stack">
-        <div class="deal-card">
+        <div class="deal-section">
           <h2 style="font-size: var(--typography-heading-xl-size); font-weight: var(--typography-weight-bold);">
             Hotel Marvelous Spa & Wellness ****
           </h2>
@@ -393,11 +393,11 @@ body {
             Zobrazit nabídku
           </minis-button>
         </div>
-        <div class="deal-card deal-card--faded">Secondary content</div>
+        <div class="deal-section deal-section--faded">Secondary content</div>
       </main>
       <aside slot="sidebar" class="deal-stack">
-        <div class="deal-card">Pricing widget</div>
-        <div class="deal-card deal-card--faded">Additional info</div>
+        <div class="deal-section">Pricing widget</div>
+        <div class="deal-section deal-section--faded">Additional info</div>
       </aside>
     </minis-sidebar-layout>
   </minis-container>

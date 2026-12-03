@@ -23,3 +23,6 @@ export { MinisPageHeader } from './components/page-header/page-header.js';
 export { MinisAccordion } from './components/accordion/accordion.js';
 export { MinisAccordionItem } from './components/accordion/accordion-item.js';
 export { MinisWheelOfFortune } from './components/wheel-of-fortune/wheel-of-fortune.js';
+export { MinisSaleLabel } from './components/sale-label/sale-label.js';
+export { MinisPriceLabel } from './components/price-label/price-label.js';
+export { MinisDealCard } from './components/deal-card/deal-card.js';

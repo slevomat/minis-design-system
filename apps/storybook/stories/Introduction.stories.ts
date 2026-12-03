@@ -578,6 +578,32 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
+      <!-- 2026-12-03 (Deal Card, Sale Label, Price Label — beta; .deal-card → .deal-section) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-03" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-03</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-03">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Deal Card, Sale Label, Price Label — new components (beta)</h3>
+      <ul>
+        <li><strong><code>&lt;minis-deal-card&gt;</code></strong> — one deal in a listing (<code>usage="list"</code>) or a carousel (<code>usage="carousel"</code>). List density follows the card's own width (container query at 400px): below it a 16px title, a full-bleed square photo and an 8px text inset. Carousel adds the bordered text box, hides variants / distance / features and sets the labels to <code>size="sm"</code>. No <code>type</code> attribute.</li>
+        <li><strong>Spacing = "Updated spacing vol. 2"</strong> (adopted 2026-12-03): about 9–10 % shorter cards. Measured against Figma: 304px list 415.6px (415), carousel 288px 280.2px (280), 244px 258.2px (258).</li>
+        <li><strong><code>&lt;minis-sale-label&gt;</code></strong> — orange discount / urgency label with an optional <code>detail</code> segment; <code>size="sm | md"</code>.</li>
+        <li><strong><code>&lt;minis-price-label&gt;</code></strong> — price, struck original price (with hidden "Původní cena"), <code>stay</code> and <code>stay-short</code> segments; <code>size="sm | md"</code>.</li>
+      </ul>
+      <h4 style="margin-top:.75rem">Tokens (new)</h4>
+      <ul><li><code>--sale-label-surface</code>: <code>var(--color-feedback-warning)</code></li><li><code>--sale-label-text</code>: <code>var(--color-text-primary)</code></li><li><code>--sale-label-detail-surface</code>: <code>var(--color-surface-primary)</code></li><li><code>--sale-label-detail-border</code>: <code>var(--color-feedback-warning)</code></li><li><code>--sale-label-border-radius</code>: <code>var(--border-radius-md)</code></li><li><code>--sale-label-padding-x</code>: <code>var(--linear-sp-linear-2)</code></li><li><code>--sale-label-padding-y</code>: <code>var(--pixel-px-6)</code></li><li><code>--sale-label-sm-padding-y</code>: <code>var(--linear-sp-linear-1)</code></li><li><code>--sale-label-gap</code>: <code>var(--pixel-px-2)</code></li><li><code>--sale-label-icon-size</code>: <code>var(--pixel-px-16)</code></li><li><code>--price-label-surface</code>: <code>var(--color-feedback-info)</code></li><li><code>--price-label-text</code>: <code>var(--color-interaction-primary-accent)</code></li><li><code>--price-label-stay-surface</code>: <code>var(--color-surface-primary)</code></li><li><code>--price-label-stay-border</code>: <code>var(--color-feedback-info)</code></li><li><code>--price-label-stay-text</code>: <code>var(--color-feedback-info)</code></li><li><code>--price-label-border-radius</code>: <code>var(--border-radius-md)</code></li><li><code>--price-label-padding-x</code>: <code>var(--linear-sp-linear-2)</code></li><li><code>--price-label-padding-y</code>: <code>var(--linear-sp-linear-2)</code></li><li><code>--price-label-sm-padding-y</code>: <code>var(--linear-sp-linear-1)</code></li><li><code>--price-label-gap</code>: <code>var(--linear-sp-linear-1)</code></li><li><code>--price-label-stay-gap</code>: <code>var(--pixel-px-2)</code></li><li><code>--price-label-icon-size</code>: <code>var(--pixel-px-16)</code></li><li><code>--deal-card-image-radius</code>: <code>var(--border-radius-lg)</code></li><li><code>--deal-card-texts-gap</code>: <code>var(--pixel-px-6)</code></li><li><code>--deal-card-carousel-texts-gap</code>: <code>var(--linear-sp-linear-1)</code></li><li><code>--deal-card-title-padding-top</code>: <code>var(--linear-sp-linear-1)</code></li><li><code>--deal-card-title-gap</code>: <code>var(--pixel-px-2)</code></li><li><code>--deal-card-rating-padding-top</code>: <code>var(--pixel-px-2)</code></li><li><code>--deal-card-labels-gap</code>: <code>var(--linear-sp-linear-1)</code></li><li><code>--deal-card-info-gap</code>: <code>var(--pixel-px-2)</code></li><li><code>--deal-card-info-row-gap</code>: <code>var(--linear-sp-linear-4)</code></li><li><code>--deal-card-inset</code>: <code>var(--linear-sp-linear-2)</code></li><li><code>--deal-card-carousel-padding-bottom</code>: <code>var(--linear-sp-linear-1)</code></li><li><code>--deal-card-carousel-radius</code>: <code>var(--border-radius-md)</code></li><li><code>--deal-card-carousel-border</code>: <code>var(--color-border-subtle)</code></li><li><code>--deal-card-surface</code>: <code>var(--color-surface-primary)</code></li><li><code>--deal-card-features-padding-y</code>: <code>var(--linear-sp-linear-1)</code></li><li><code>--deal-card-features-gap</code>: <code>var(--linear-sp-linear-2)</code></li><li><code>--deal-card-action-inset</code>: <code>var(--linear-sp-linear-2)</code></li><li><code>--deal-card-title-text</code>: <code>var(--color-text-primary)</code></li><li><code>--deal-card-meta-text</code>: <code>var(--color-text-secondary)</code></li><li><code>--deal-card-meta-icon-size</code>: <code>var(--pixel-px-14)</code></li></ul>
+
+      <h3 style="margin-top:1rem">Docs — <code>.deal-card</code> class renamed to <code>.deal-section</code></h3>
+      <ul>
+        <li>The deal-detail layout recipe and the <code>create-minis</code> template used <code>.deal-card</code> for section panels; renamed so agents don't confuse it with <code>&lt;minis-deal-card&gt;</code>.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
       <!-- 2026-11-30 (minis 0.1.1 tool checks; plugin distributed through the Slevomat catalog; re-export with exporter 1.3.2, tokens:check format messages) -->
       <div class="cl-heading">
         <h2 id="2026-11-30" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-11-30</h2>

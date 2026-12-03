@@ -898,6 +898,54 @@
   --menu-item-border-radius: var(--border-radius-sm);     /*  4px */
   --menu-item-hover-surface: var(--color-surface-faded);
 
+  /* Sale label (beta) — two-segment discount / urgency label on deal cards */
+  --sale-label-surface: var(--color-feedback-warning);            /* orange main segment */
+  --sale-label-text: var(--color-text-primary);
+  --sale-label-detail-surface: var(--color-surface-primary);
+  --sale-label-detail-border: var(--color-feedback-warning);
+  --sale-label-border-radius: var(--border-radius-md);            /*  8px — outer corners only */
+  --sale-label-padding-x: var(--linear-sp-linear-2);              /*  8px */
+  --sale-label-padding-y: var(--pixel-px-6);                      /*  6px — size md */
+  --sale-label-sm-padding-y: var(--linear-sp-linear-1);           /*  4px — size sm */
+  --sale-label-gap: var(--pixel-px-2);                            /*  2px — detail text ↔ icon */
+  --sale-label-icon-size: var(--pixel-px-16);                     /* 16px — info icon in the detail segment */
+
+  /* Price label (beta) — price + stay configuration on deal cards */
+  --price-label-surface: var(--color-feedback-info);              /* blue price segment */
+  --price-label-text: var(--color-interaction-primary-accent);    /* white on blue */
+  --price-label-stay-surface: var(--color-surface-primary);
+  --price-label-stay-border: var(--color-feedback-info);
+  --price-label-stay-text: var(--color-feedback-info);
+  --price-label-border-radius: var(--border-radius-md);           /*  8px — outer corners only */
+  --price-label-padding-x: var(--linear-sp-linear-2);             /*  8px */
+  --price-label-padding-y: var(--linear-sp-linear-2);             /*  8px — size md */
+  --price-label-sm-padding-y: var(--linear-sp-linear-1);          /*  4px — size sm */
+  --price-label-gap: var(--linear-sp-linear-1);                   /*  4px — price ↔ original price */
+  --price-label-stay-gap: var(--pixel-px-2);                      /*  2px — stay text ↔ icon */
+  --price-label-icon-size: var(--pixel-px-16);                    /* 16px — info icon in the stay segment */
+
+  /* Deal card (beta) — spacing = "Updated spacing vol. 2" (2026-12-03) */
+  --deal-card-image-radius: var(--border-radius-lg);              /* 12px — list wide; carousel top corners */
+  --deal-card-texts-gap: var(--pixel-px-6);                       /*  6px — title / labels / info blocks (list) */
+  --deal-card-carousel-texts-gap: var(--linear-sp-linear-1);      /*  4px — same, carousel */
+  --deal-card-title-padding-top: var(--linear-sp-linear-1);       /*  4px — image → title */
+  --deal-card-title-gap: var(--pixel-px-2);                       /*  2px — title / variants / rating */
+  --deal-card-rating-padding-top: var(--pixel-px-2);             /*  2px — unchanged from DS */
+  --deal-card-labels-gap: var(--linear-sp-linear-1);              /*  4px — sale label ↔ price label */
+  --deal-card-info-gap: var(--pixel-px-2);                        /*  2px — provider row ↔ distance row */
+  --deal-card-info-row-gap: var(--linear-sp-linear-4);            /* 16px — provider ↔ location */
+  --deal-card-inset: var(--linear-sp-linear-2);                   /*  8px — text inset (narrow list, carousel) */
+  --deal-card-carousel-padding-bottom: var(--linear-sp-linear-1); /*  4px */
+  --deal-card-carousel-radius: var(--border-radius-md);           /*  8px — text box bottom corners */
+  --deal-card-carousel-border: var(--color-border-subtle);
+  --deal-card-surface: var(--color-surface-primary);
+  --deal-card-features-padding-y: var(--linear-sp-linear-1);      /*  4px */
+  --deal-card-features-gap: var(--linear-sp-linear-2);            /*  8px */
+  --deal-card-action-inset: var(--linear-sp-linear-2);            /*  8px — favourite button from the image corner */
+  --deal-card-title-text: var(--color-text-primary);
+  --deal-card-meta-text: var(--color-text-secondary);
+  --deal-card-meta-icon-size: var(--pixel-px-14);                 /* 14px — rating star, location / distance icons */
+
   /* Effects */
   --effect-background-blur-10: blur(var(--blur-blur-10));
   --effect-elevation: 0px 1px 4px 0px rgba(0, 0, 0, 0.08), 0px 4px 24px 0px rgba(0, 0, 0, 0.08);

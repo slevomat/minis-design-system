@@ -2,6 +2,65 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-03
+
+### Deal Card, Sale Label, Price Label — new components (beta)
+
+- **`<minis-deal-card>`** — one deal in a listing (`usage="list"`, default) or a carousel (`usage="carousel"`). Attributes `usage`, `href`, `heading-level`; slots `image`, `action`, `title`, `variants`, `rating`, `labels`, `provider`, `location`, `distance`, `features`. `list` density follows the card's own width (container query at 400px): 18px title and a rounded photo from 400px; below it a 16px title, a full-bleed square photo and an 8px text inset. `carousel` adds the bordered text box, hides `variants` / `distance` / `features` and sets the slotted labels to `size="sm"`. No `type` attribute — the Figma `Type` variants are which labels you slot. API from plan 002, approved 2026-12-03.
+- **Spacing = "Updated spacing vol. 2"** (a colleague's proposal, adopted 2026-12-03): about 9–10 % shorter than the current Figma component — photo → title 4px, blocks 6px (carousel 4px), title / variants / rating 2px, labels 4px, info rows 2px, carousel text box bottom 4px. Measured against Figma: 304px list 415.6px (Figma 415), carousel 288px 280.2px (280), 244px 258.2px (258).
+- **`<minis-sale-label>`** — orange discount / urgency label; default slot + optional `detail` segment; `size="sm | md"`.
+- **`<minis-price-label>`** — blue price label; default slot, `original` (sale look, with a hidden "Původní cena" for screen readers, `original-label` to change it), `stay`, and `stay-short` (shown at `size="sm"`, falls back to `stay`); `size="sm | md"`.
+- All three are **beta**. Docs: `docs/ai-prompts/components/deal-card.md`, `sale-label.md`, `price-label.md`. Stories under Components → Deal Card. Code Connect files added (the label URLs are placeholders until the team-library source is known).
+
+#### Tokens (new)
+
+  - `--sale-label-surface`: `var(--color-feedback-warning)`
+  - `--sale-label-text`: `var(--color-text-primary)`
+  - `--sale-label-detail-surface`: `var(--color-surface-primary)`
+  - `--sale-label-detail-border`: `var(--color-feedback-warning)`
+  - `--sale-label-border-radius`: `var(--border-radius-md)`
+  - `--sale-label-padding-x`: `var(--linear-sp-linear-2)`
+  - `--sale-label-padding-y`: `var(--pixel-px-6)`
+  - `--sale-label-sm-padding-y`: `var(--linear-sp-linear-1)`
+  - `--sale-label-gap`: `var(--pixel-px-2)`
+  - `--sale-label-icon-size`: `var(--pixel-px-16)`
+  - `--price-label-surface`: `var(--color-feedback-info)`
+  - `--price-label-text`: `var(--color-interaction-primary-accent)`
+  - `--price-label-stay-surface`: `var(--color-surface-primary)`
+  - `--price-label-stay-border`: `var(--color-feedback-info)`
+  - `--price-label-stay-text`: `var(--color-feedback-info)`
+  - `--price-label-border-radius`: `var(--border-radius-md)`
+  - `--price-label-padding-x`: `var(--linear-sp-linear-2)`
+  - `--price-label-padding-y`: `var(--linear-sp-linear-2)`
+  - `--price-label-sm-padding-y`: `var(--linear-sp-linear-1)`
+  - `--price-label-gap`: `var(--linear-sp-linear-1)`
+  - `--price-label-stay-gap`: `var(--pixel-px-2)`
+  - `--price-label-icon-size`: `var(--pixel-px-16)`
+  - `--deal-card-image-radius`: `var(--border-radius-lg)`
+  - `--deal-card-texts-gap`: `var(--pixel-px-6)`
+  - `--deal-card-carousel-texts-gap`: `var(--linear-sp-linear-1)`
+  - `--deal-card-title-padding-top`: `var(--linear-sp-linear-1)`
+  - `--deal-card-title-gap`: `var(--pixel-px-2)`
+  - `--deal-card-rating-padding-top`: `var(--pixel-px-2)`
+  - `--deal-card-labels-gap`: `var(--linear-sp-linear-1)`
+  - `--deal-card-info-gap`: `var(--pixel-px-2)`
+  - `--deal-card-info-row-gap`: `var(--linear-sp-linear-4)`
+  - `--deal-card-inset`: `var(--linear-sp-linear-2)`
+  - `--deal-card-carousel-padding-bottom`: `var(--linear-sp-linear-1)`
+  - `--deal-card-carousel-radius`: `var(--border-radius-md)`
+  - `--deal-card-carousel-border`: `var(--color-border-subtle)`
+  - `--deal-card-surface`: `var(--color-surface-primary)`
+  - `--deal-card-features-padding-y`: `var(--linear-sp-linear-1)`
+  - `--deal-card-features-gap`: `var(--linear-sp-linear-2)`
+  - `--deal-card-action-inset`: `var(--linear-sp-linear-2)`
+  - `--deal-card-title-text`: `var(--color-text-primary)`
+  - `--deal-card-meta-text`: `var(--color-text-secondary)`
+  - `--deal-card-meta-icon-size`: `var(--pixel-px-14)`
+
+### Docs — `.deal-card` class renamed to `.deal-section`
+
+- The deal-detail layout recipe (`docs/ai-prompts/layouts/deal-detail.md`) and the `create-minis` template used a `.deal-card` CSS class for section panels on the deal detail page. Renamed to `.deal-section` so agents don't confuse it with `<minis-deal-card>`.
+
 ## 2026-11-30
 
 ### Plugin — `minis` 0.1.1: each command checks for its tools first

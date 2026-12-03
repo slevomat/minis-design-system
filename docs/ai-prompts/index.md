@@ -29,6 +29,9 @@ Individual UI elements with props and variants.
 - [Page Header](./components/page-header.md) - Hero banner; first content element under the topbar + navigation; 6 brand themes; layouts `inspirations` (search controls), `content-left` (no controls) and `centric` (no photo, category tags)
 - [Wheel of Fortune](./components/wheel-of-fortune.md) - Kolotoč game wheel, `default | broken | black-friday` × `cz | sk`; **placeholder** until the Rive animation lands — the API is the contract
 - [Accordion](./components/accordion.md) - Expand/collapse list for FAQ sections; bold heading + blue chevron, optional exclusive (`single`) mode
+- [Deal Card](./components/deal-card.md) - **Beta.** One deal in a listing (`usage="list"`, density by container query) or a carousel (`usage="carousel"`); composes the sale and price labels
+- [Sale Label](./components/sale-label.md) - **Beta.** Orange discount / urgency label, optional outlined `detail` segment
+- [Price Label](./components/price-label.md) - **Beta.** Blue price label: price, struck original price, stay segment (`stay-short` in carousels)
 
 [→ All Components](./components/README.md)
 

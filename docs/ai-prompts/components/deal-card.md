@@ -1,0 +1,118 @@
+# `<minis-deal-card>` — AI Agent Reference
+
+> **Beta.** API approved 2026-12-03 (plan `todo-plans/002-deal-card-and-promo-card.md`). Visuals may still change; the API is the contract.
+
+**Custom element**: `minis-deal-card`
+**Package**: `@minis/components`
+**Figma**: [Deal Card](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768) (page `↳ Banners, Cards`)
+**Composes**: [`<minis-sale-label>`](./sale-label.md), [`<minis-price-label>`](./price-label.md), [`<minis-tag>`](./tag.md)
+
+---
+
+## Purpose
+
+Promotes one Slevomat deal: photo, title, rating, sale + price labels, provider / location / distance and feature chips. **The page sends the same markup everywhere**; the card decides what to show for its `usage` and its own width.
+
+| `usage` | Use it for | What changes |
+|---|---|---|
+| `list` (default) | Search results, category pages, any vertical list of deals | No chrome. Container query on the card's width (below). |
+| `carousel` | Inside a carousel / card grid | Bordered text box under the photo, 16px title. Hides `variants`, `distance`, `features`. Sets slotted labels to `size="sm"` (the price label then shows `stay-short`). |
+
+**`list` density follows the card's own width** (container query, not the viewport):
+
+| Card width | Title | Photo | Text and tag inset |
+|---|---|---|---|
+| ≥ 400px | 18px (Heading/md) | rounded 12px | none |
+| < 400px | 16px (Heading/sm) | full-bleed, square corners | 8px left / right |
+
+The card owns **no outer spacing**: gutters and gaps belong to the parent. The photo is always 2:1 (`object-fit: cover`).
+
+---
+
+## API
+
+| Attribute | Type | Default | Description |
+|---|---|---|---|
+| `usage` | `"list" \| "carousel"` | `"list"` | Figma `Card usage`. |
+| `href` | `string` | `""` | Deal URL. Photo + texts become one `<a>`. Without it they are plain content. |
+| `heading-level` | `number` | `3` | `aria-level` of the title (2–6). |
+
+There is **no `type` attribute**: the Figma `Type` variants (Sale, Countdown, Last minute, Bundle…) are just which label components you slot.
+
+### Slots
+
+| Slot | Content | Shown in |
+|---|---|---|
+| `image` | `<img>` / `<picture>` | both |
+| `action` | Favourite: `<minis-tag variant="toggle" icon-only in-color aria-label="…">`. Sits over the photo, **outside the link**. | both |
+| `title` | Deal name (text) | both |
+| `variants` | "3 varianty nabídky" | list |
+| `rating` | Rating line (`<minis-icon name="star-fill">` + text) | both |
+| `labels` | `<minis-sale-label>` then `<minis-price-label>` | both |
+| `provider` | Provider name — never truncated | both |
+| `location` | Location — truncates with "…" when the row is too narrow | both |
+| `distance` | "cca 90 km / 1 h 15 min" | list |
+| `features` | `<minis-tag variant="clickable">` chips, **outside the link**, one row that scrolls sideways | list |
+
+Empty slots collapse with no leftover gap.
+
+---
+
+## Spacing ("Updated spacing vol. 2", 2026-12-03)
+
+| Part | list ≥ 400 | list < 400 | carousel | Token |
+|---|---|---|---|---|
+| Photo → title | 4 | 4 | 4 | `--deal-card-title-padding-top` |
+| Title / variants / rating | 2 | 2 | 2 | `--deal-card-title-gap` |
+| Between title, labels, info blocks | 6 | 6 | 4 | `--deal-card-texts-gap` / `--deal-card-carousel-texts-gap` |
+| Sale label ↔ price label | 4 | 4 | 4 | `--deal-card-labels-gap` |
+| Provider row ↔ distance | 2 | 2 | — | `--deal-card-info-gap` |
+| Text inset (left / right) | 0 | 8 | 8 | `--deal-card-inset` |
+| Carousel text box bottom padding | — | — | 4 | `--deal-card-carousel-padding-bottom` |
+| Feature row padding (top / bottom) | 4 | 4 | — | `--deal-card-features-padding-y` |
+
+Other tokens: `--deal-card-image-radius` (12px), `--deal-card-carousel-radius` (8px), `--deal-card-carousel-border` (`--color-border-subtle`), `--deal-card-surface`, `--deal-card-title-text`, `--deal-card-meta-text`, `--deal-card-meta-icon-size` (14px), `--deal-card-rating-padding-top` (2px), `--deal-card-info-row-gap` (16px), `--deal-card-features-gap` (8px), `--deal-card-action-inset` (8px).
+
+Measured in Storybook against Figma vol. 2: list 304px **415.6** (Figma 415), carousel 288px **280.2** (280), carousel 244px **258.2** (258). At 414px the list card matches 450 when the title fits on one line.
+
+---
+
+## Example
+
+```html
+<minis-deal-card href="/deal/123">
+  <img slot="image" src="resort.webp" alt="">
+  <minis-tag slot="action" variant="toggle" icon-only in-color aria-label="Přidat do oblíbených">
+    <minis-icon slot="icon" name="heart"></minis-icon>
+  </minis-tag>
+  <span slot="title">Moderní resort v polských Beskydech s jídlem a wellness</span>
+  <span slot="variants">3 varianty nabídky</span>
+  <span slot="rating">Skvělé <minis-icon name="star-fill"></minis-icon> 4,7 / 5 (657 hodnocení)</span>
+  <minis-sale-label slot="labels">Až 30 %<span slot="detail">Koupit do 23:12:22</span></minis-sale-label>
+  <minis-price-label slot="labels">
+    2 007 Kč
+    <s slot="original">2 867 Kč</s>
+    <span slot="stay">1 noc / 2 os.</span>
+    <span slot="stay-short">1 noc</span>
+  </minis-price-label>
+  <span slot="provider">Vislow Resort</span>
+  <span slot="location">Wisła - Polsko</span>
+  <span slot="distance">cca 90 km / 1 h 15 min</span>
+  <minis-tag slot="features" variant="clickable">Platba na zálohu</minis-tag>
+</minis-deal-card>
+```
+
+Same markup in a carousel: add `usage="carousel"`. Don't remove the list-only slots.
+
+## Don'ts
+
+- Don't wrap the card in a link or put links / buttons in the `title` slot — the card renders the link itself; `action` and `features` are outside it on purpose.
+- Don't add padding to the card for the page gutter — use the parent (`gap`, `--container-padding`).
+- Don't set `size` on the labels yourself — `usage` does it.
+- Not the same as the `.deal-section` panels in `layouts/deal-detail.md` (renamed from `.deal-card` on 2026-12-03).
+
+## Known gaps (beta)
+
+- Feature chips are `<minis-tag>` at 32px; production / Figma uses 30px (plan 002, phase 4).
+- The carousel container (`<minis-card-grid>` carousel track) is plan 002 question 10.
+- Dark mode follows the Figma bindings: the labels' white-on-orange / white-on-light-blue text is low contrast there. Needs a design decision.
