@@ -380,18 +380,19 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 - [x] API proposal for `<minis-sale-label>` and `<minis-price-label>` — approved 2026-12-03.
 - [x] Check for overlap with `<minis-badge>` / `<minis-tag>` — none. Badge is a decorative seal;
       tag is a single-segment pill. Neither has two segments or a price layout.
+- [x] Built 2026-12-03: `<minis-sale-label>` and `<minis-price-label>` (beta), with `stay-short`.
 - [ ] Figma: the labels are `_`-prefixed. Decide whether that stays once they are reused outside
       the card (question 4).
 
 ### Phase 1 — Deal Card v1 (beta)
 
-- [ ] `deal-card.ts`, `deal-card.styles.ts`, `deal-card.stories.ts`, `deal-card.figma.ts`.
-- [ ] Export from `packages/components/src/index.ts` — same commit as the component directory.
-- [ ] `docs/ai-prompts/components/deal-card.md`, listed in `CLAUDE.md` and `docs/ai-prompts/index.md`.
+- [x] `deal-card.ts`, `deal-card.styles.ts`, `deal-card.stories.ts`, `deal-card.figma.ts` — 2026-12-03, vol. 2 spacing.
+- [x] Export from `packages/components/src/index.ts` — same commit as the component directory.
+- [x] `docs/ai-prompts/components/deal-card.md`, listed in `CLAUDE.md` and `docs/ai-prompts/index.md`.
 - [ ] Stories: `list` and `carousel`, a resizable container demo, inside `<minis-card-grid>` and a
       carousel track. Container-query stories use `layout: 'fullscreen'`.
-- [ ] Beta label in Storybook, the AI doc, and the changelog entry.
-- [ ] `CHANGELOG.md` + Storybook Changelog story.
+- [x] Beta label in Storybook, the AI doc, and the changelog entry.
+- [x] `CHANGELOG.md` + Storybook Changelog story.
 
 ### Phase 2 — Promo Card v1 (beta)
 
@@ -415,7 +416,8 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 
 ### Phase 4 — Visual iteration
 
-- [ ] Updated spacing vol. 2 — code in v1; Figma via the Figma-agent prompt, then checked by Claude.
+- [ ] Updated spacing vol. 2 — **code done 2026-12-03** (measured 415.6 / 280.2 / 258.2px vs 415 / 280 / 258); Figma via the Figma-agent prompt, then checked by Claude.
+- [ ] Dark mode: the labels follow the Figma bindings, which gives white text on orange (sale) and on light blue (price) — low contrast. Needs a design decision.
 
 - [ ] Align carousel radii (12 top vs 8 bottom).
 - [ ] Feature tag height 30px vs `--tag-height` 32px.
