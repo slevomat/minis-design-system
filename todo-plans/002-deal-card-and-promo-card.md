@@ -382,14 +382,14 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
       tag is a single-segment pill. Neither has two segments or a price layout.
 - [x] Built 2026-12-03: `<minis-sale-label>` and `<minis-price-label>` (beta), with `stay-short`.
 - [x] Moved into MiniS DS 2026-12-04 (owner: every subcomponent must be part of Mini*S). Local
-      copies `_Sale Label` `6567:429` and `_Price Label` `6567:492` on `↳ Banners, Cards`, every
+      copies `Sale Label` `6567:429` and `Price Label` `6567:492` (renamed from `_…`, published) on `↳ Banners, Cards`, every
       variable and the `Heading/sm` style rebound to MiniS, the hidden SF Pro "N varianty" layers
       dropped, `Size` renamed `Small | Medium` → `sm | md`. The Deal Card and all its instances in the
       file point at them; Code Connect and the AI docs link them; Storybook dev resources added.
       The icon stays from Slevomat Icons (the Mini*S icon library). The team-library originals
       are untouched; other files keep using them until they swap.
-- [ ] Figma: the labels are `_`-prefixed. Decide whether that stays once they are reused outside
-      the card (question 4).
+- [x] Figma: the labels were `_`-prefixed. *Decided 2026-12-04 (owner):* published as
+      `Sale Label` and `Price Label`, usable outside the card.
 
 ### Phase 1 — Deal Card v1 (beta)
 
