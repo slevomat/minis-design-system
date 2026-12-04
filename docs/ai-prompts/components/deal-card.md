@@ -112,8 +112,12 @@ Same markup in a carousel: add `usage="carousel"`. Don't remove the list-only sl
 - `<minis-sale-label>` and `<minis-price-label>` belong to this card only. Never use them outside a `<minis-deal-card>`.
 - Not the same as the `.deal-section` panels in `layouts/deal-detail.md` (renamed from `.deal-card` on 2026-12-03).
 
-## Known gaps (beta)
+## Open points (beta)
 
-- Feature chips are `<minis-tag>` at 32px; production / Figma uses 30px (plan 002, phase 4).
-- The carousel container (`<minis-card-grid>` carousel track) is plan 002 question 10.
-- Dark mode follows the Figma bindings: the labels' white-on-orange / white-on-light-blue text is low contrast there. Needs a design decision.
+Tracked in `todo-plans/002-deal-card-and-promo-card.md`. Don't work around them silently; mention them when they matter for your task.
+
+- **Feature chips:** `<minis-tag>` is 32px; production / Figma uses 30px (plan 002, phase 4). The Figma tag text is SF Pro Text, not Inter.
+- **Raw colours in the Figma component:** the favourite button (white circle, red `#bc0000` heart), the feature tags (white, `#cbccce` border, black text) and the meta icons (`#006eb9`) are not bound to variables yet. The code uses tokens; Figma catches up in plan 002 phase 3.
+- **Dark mode:** the labels follow the Figma bindings, which gives light text on the fixed orange and blue label surfaces: low contrast. Needs a design decision.
+- **Carousel container:** the carousel track (`<minis-card-grid>`) is plan 002 question 10.
+- **Figma migration:** instances of the 25 Deal Card variants removed on 2026-12-04 in other files need a manual swap to `Usage` × `Width`.

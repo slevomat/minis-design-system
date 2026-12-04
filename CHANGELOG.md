@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 
 - **Figma Promo Card** (`5495:409`): `Breakpoint` (`Desktop | Mobile`) renamed `Width` = `wide | narrow`, matching the Deal Card. Listings only, never in carousels.
 - Spacing matched to the Deal Card list (vol. 2) and bound to variables: text block padding 0 (narrow 0 / 8 / 0 / 8), title ↔ description 6px, photo → title 4px. Narrow photo full-bleed with square corners, narrow title `Heading/sm` (16px). Desktop 316 → 304px, Mobile 306 → 290px. No web component yet; no token changed.
+- The pink shape on the photo is bound to `Color/Branding/pink` (`--color-branding-pink`) instead of the raw `pink-45`.
 
 ### Deal Card, Sale Label, Price Label — Figma cleanup
 

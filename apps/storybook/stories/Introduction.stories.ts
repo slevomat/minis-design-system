@@ -599,6 +599,7 @@ const changelogHTML = `
       <ul>
         <li><strong>Figma Promo Card</strong>: <code>Breakpoint</code> → <code>Width</code> = <code>wide | narrow</code>, like the Deal Card. Listings only, never in carousels.</li>
         <li>Spacing matched to the Deal Card list (vol. 2) and bound to variables; narrow photo full-bleed with a 16px title. Desktop 316 → 304px, Mobile 306 → 290px. No web component yet.</li>
+        <li>The pink shape is bound to <code>Color/Branding/pink</code> (<code>--color-branding-pink</code>) instead of the raw <code>pink-45</code>.</li>
       </ul>
 
       <h3 style="margin-top:1rem">Deal Card, Sale Label, Price Label — Figma cleanup</h3>

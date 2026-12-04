@@ -41,3 +41,11 @@ Figma `Highlight` / `Reverse` are not in v1 (plan 002 question 11).
 ## Tokens
 
 `--price-label-surface` (`--color-feedback-info`), `--price-label-text` (`--color-interaction-primary-accent`), `--price-label-stay-surface` (`--color-surface-primary`), `--price-label-stay-border` / `--price-label-stay-text` (`--color-feedback-info`), `--price-label-border-radius` (8px, outer corners), `--price-label-padding-x` (8px), `--price-label-padding-y` (8px), `--price-label-sm-padding-y` (4px), `--price-label-gap` (4px), `--price-label-stay-gap` (2px), `--price-label-icon-size` (16px).
+
+## Open points (beta)
+
+Tracked in `todo-plans/002-deal-card-and-promo-card.md`.
+
+- **Deal Card only** for now (owner, 2026-12-04).
+- **Figma `Highlight` / `Reverse`** variants have no attribute in v1 (question 11).
+- **Dark mode:** the label follows the Figma bindings, with low contrast on the fixed blue surface. Needs a design decision.

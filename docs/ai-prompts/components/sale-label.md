@@ -35,3 +35,11 @@ Countdown text is static — the page renders and updates it.
 ## Tokens
 
 `--sale-label-surface` (`--color-feedback-warning`), `--sale-label-text` (`--color-text-primary`), `--sale-label-detail-surface` (`--color-surface-primary`), `--sale-label-detail-border` (`--color-feedback-warning`), `--sale-label-border-radius` (8px, outer corners), `--sale-label-padding-x` (8px), `--sale-label-padding-y` (6px), `--sale-label-sm-padding-y` (4px), `--sale-label-gap` (2px), `--sale-label-icon-size` (16px). Text: 14px semibold, line-height 138%.
+
+## Open points (beta)
+
+Tracked in `todo-plans/002-deal-card-and-promo-card.md`.
+
+- **Deal Card only** for now (owner, 2026-12-04). A sale badge anywhere else needs a design decision first.
+- **Dark mode:** the text uses `--color-text-primary`, which turns light in dark mode while the orange surface stays: low contrast. Needs a design decision.
+- **Countdown is static text** (question 7); a live timer would be additive.
