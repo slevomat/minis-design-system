@@ -252,7 +252,7 @@ merged, Desktop/Mobile collapsed, `Type` split into boolean / instance props.
 
 - Container query instead of `Breakpoint`.
 - Semantic surface token instead of `pink-45`.
-- Stretches to the grid row height when placed next to Deal Cards; the image fills.
+- Stretches to the grid row height when placed next to Deal Cards. *Built 2026-12-04 differently:* the photo stays 2:1 and level with the Deal Cards' photos; the spare height goes under the description.
 
 ### Why not the alternatives
 
@@ -414,7 +414,10 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
       `promo-card.md`. Measured 303.9 / 290.2px at 414 / 304px (Figma 304 / 290). `theme` follows
       production's campaign colour schemes; Figma has pink only.
 - [x] Story showing a Promo Card in a row of Deal Cards, both variants — 2026-12-04.
-- [ ] Stretch to the row height next to Deal Cards (not built; the card keeps its own height).
+- [x] Stretch to the row height next to Deal Cards — 2026-12-04: both cards fill a stretching
+      parent (grid / flex row). Promo Card: spare height under the description, photo stays 2:1.
+      Deal Card list: feature chips on the bottom edge; carousel: the bordered text box grows.
+      Measured equal in Storybook (390 / 332px rows; carousel 334px).
 
 ### Phase 3 — Figma cleanup (parallel, does not block code)
 
