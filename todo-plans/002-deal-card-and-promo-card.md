@@ -381,6 +381,13 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 - [x] Check for overlap with `<minis-badge>` / `<minis-tag>` — none. Badge is a decorative seal;
       tag is a single-segment pill. Neither has two segments or a price layout.
 - [x] Built 2026-12-03: `<minis-sale-label>` and `<minis-price-label>` (beta), with `stay-short`.
+- [x] Moved into MiniS DS 2026-12-04 (owner: every subcomponent must be part of Mini*S). Local
+      copies `_Sale Label` `6567:429` and `_Price Label` `6567:492` on `↳ Banners, Cards`, every
+      variable and the `Heading/sm` style rebound to MiniS, the hidden SF Pro "N varianty" layers
+      dropped, `Size` renamed `Small | Medium` → `sm | md`. The Deal Card and all its instances in the
+      file point at them; Code Connect and the AI docs link them; Storybook dev resources added.
+      The icon stays from Slevomat Icons (the Mini*S icon library). The team-library originals
+      are untouched; other files keep using them until they swap.
 - [ ] Figma: the labels are `_`-prefixed. Decide whether that stays once they are reused outside
       the card (question 4).
 
@@ -461,7 +468,7 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
    "1 noc / 2 os.". A component can't shorten text, and "same markup everywhere" (question 3)
    rules out the page sending different text. *Recommendation:* a second slot `stay-short`; the
    price label shows it at `size="sm"`, falling back to `stay`.
-9. ~~**Label `Size` values are full words in Figma**~~ *Answered 2026-12-03:* yes, rename to `sm | md`.
+9. ~~**Label `Size` values are full words in Figma**~~ *Answered 2026-12-03:* yes, rename to `sm | md`. Done in Figma 2026-12-04 on the MiniS copies.
    **Label `Size` values are full words in Figma** (`Small | Medium`), while every other
    component uses `sm | md`. The `CLAUDE.md` rule says the attribute uses the Figma string, which
    would give `size="Small"`. *Recommendation:* rename the Figma values to `sm | md`.
