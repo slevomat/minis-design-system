@@ -86,10 +86,39 @@ an install. They are transition names: use the `/minis:` ones going forward. Don
 - Check the manifest: `claude plugin validate plugins/minis`.
 - Release: bump `version` in `.claude-plugin/plugin.json`, add an entry to `CHANGELOG.md` and the
   Storybook Changelog, commit, then `claude plugin tag plugins/minis` creates the tag
-  `minis--v<version>`. Push the commit and the tag. Then open a PR in `slevomat/claude-marketplace`
-  that moves the `minis` entry's `ref` to the new tag and `sha` to its commit
-  (`git rev-parse 'minis--v<version>^{commit}'`); never add `version` there. That commit is also
-  what makes claude.ai re-sync.
+  `minis--v<version>`. Push the commit and the tag. Then the catalog step below.
+
+### Catalog step: move the pin in `slevomat/claude-marketplace`
+
+Nobody gets a release until the `minis` entry in the Slevomat catalog points at the new tag; that
+commit is also what makes claude.ai re-sync. Anyone signed in to Slevomat's Claude (which has access
+to the catalog repo) can do it: push the tag first, then paste this prompt there with `<VERSION>`,
+the one-line summary and the merge choice filled in.
+
+```text
+Release plugin minis <VERSION> in the GitHub repo slevomat/claude-marketplace.
+
+Source: https://github.com/slevomat/minis-design-system.git, tag minis--v<VERSION>.
+
+1. Look up the commit: git ls-remote https://github.com/slevomat/minis-design-system.git 'refs/tags/minis--v<VERSION>^{}'
+   (if empty, try 'refs/tags/minis--v<VERSION>' for a lightweight tag).
+   If the tag doesn't exist, stop and tell me. Don't guess a sha, and don't use a branch head.
+   Check that the commit is on the source repo's master (git merge-base --is-ancestor <sha> origin/master
+   in a clone); if it isn't, stop and tell me.
+2. In .claude-plugin/marketplace.json, find the "minis" entry and change only
+   source.ref → "minis--v<VERSION>" and source.sha → that commit. No "version" field, no other entries.
+   Follow the repo's CLAUDE.md. If the README table shows the ref, update it to match.
+   Otherwise leave the README alone.
+3. Check that the JSON is valid and run `claude plugin validate .`. Show me the diff.
+4. Branch chore/minis-<VERSION> off the latest main, commit "minis <VERSION>",
+   push, and open a PR to main:
+   Title: "minis <VERSION>"
+   Body: "<ONE-LINE CHANGE SUMMARY>. Changelog: https://github.com/slevomat/minis-design-system/blob/master/CHANGELOG.md"
+5. <Merge it with a merge commit once it's mergeable | Leave it open for me to merge>.
+```
+
+After the merge, check in claude.ai → Organization settings → Plugins & skills → Inventory that
+`minis` shows the new version (owner role), and run `/plugin update` in Claude Code.
 
 ## What doesn't ship
 
