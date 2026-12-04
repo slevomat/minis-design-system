@@ -3,14 +3,13 @@
 import figma, { html } from '@figma/code-connect/html';
 
 // ── Price Label (beta) ───────────────────────────────────────────────────────
-// Figma "_Price Label" lives in a Slevomat team library, not in MiniS DS.
-// TODO: replace the URL with the set in its source file (plan 002, question 11).
+// Figma "_Price Label" set (6567:492) in MiniS DS, page ↳ Banners, Cards.
 // `Content` Price ↔ Sale = whether the `original` slot is filled;
 // `Just Price` / `Just Sale` = no `stay` slot. `Highlight` / `Reverse` are not in v1.
 figma.connect(
-  'https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768',
+  'https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6567-492',
   {
-    variant: { 'Card usage': 'carousel' },
+    variant: { Highlight: 'True', Reverse: 'False' },
     props: {
       size: figma.enum('Size', { sm: 'sm', md: 'md' }),
     },

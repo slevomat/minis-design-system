@@ -3,7 +3,7 @@
 > **Beta.** Built for [`<minis-deal-card>`](./deal-card.md); whether it is reused elsewhere is plan 002 question 4.
 
 **Custom element**: `minis-sale-label` · **Package**: `@minis/components`
-**Figma**: `_Sale Label` — a Slevomat team-library component, used inside the [Deal Card](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768).
+**Figma**: [`_Sale Label`](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6567-429) (page `↳ Banners, Cards`), used inside the [Deal Card](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768).
 
 ## Purpose
 
