@@ -6,7 +6,7 @@ import figma, { html } from '@figma/code-connect/html';
 // Figma set "Deal Card" (5495:768). `Usage` → `usage`. `Width` (wide | narrow)
 // has no attribute: in code it is the card's 400px container query. The
 // `Sale label` boolean is whether a <minis-sale-label> is slotted; the label
-// content is set on the exposed _Sale Label / _Price Label instances.
+// content is set on the exposed Sale Label / Price Label instances.
 figma.connect(
   'https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768',
   {

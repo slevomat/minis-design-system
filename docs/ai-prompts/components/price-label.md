@@ -3,7 +3,7 @@
 > **Beta.** Built for [`<minis-deal-card>`](./deal-card.md); whether it is reused elsewhere is plan 002 question 4.
 
 **Custom element**: `minis-price-label` · **Package**: `@minis/components`
-**Figma**: [`_Price Label`](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6567-492) (page `↳ Banners, Cards`), used inside the [Deal Card](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768).
+**Figma**: [`Price Label`](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6567-492) (page `↳ Banners, Cards`), used inside the [Deal Card](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768).
 
 ## Purpose
 

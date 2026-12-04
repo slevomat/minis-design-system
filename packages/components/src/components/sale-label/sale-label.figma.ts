@@ -3,7 +3,7 @@
 import figma, { html } from '@figma/code-connect/html';
 
 // ── Sale Label (beta) ────────────────────────────────────────────────────────
-// Figma "_Sale Label" set (6567:429) in MiniS DS, page ↳ Banners, Cards.
+// Figma "Sale Label" set (6567:429) in MiniS DS, page ↳ Banners, Cards.
 // `Content` maps to which slots are filled; `Size` is `sm | md` (question 9).
 figma.connect(
   'https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6567-429',
