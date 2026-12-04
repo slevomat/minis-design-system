@@ -599,6 +599,7 @@ const changelogHTML = `
       <ul>
         <li><code>--color-text-on-branding</code>: <code>var(--color-core-white)</code> in light and dark mode — text and icons on a <code>--color-branding-*</code> surface, which doesn't change with the mode. Figma <code>Color/Text/on-branding</code> (Foundation).</li>
         <li>Figma Promo Card headline bound to it instead of a raw <code>#FFFFFF</code>.</li>
+        <li><strong>Page Header</strong>: <code>--page-header-text</code> for <code>pink</code>, <code>green</code>, <code>blue</code> <code>var(--color-core-white)</code> → <code>var(--color-text-on-branding)</code> (same colour); Figma PageHeader rebound too.</li>
       </ul>
 
       <h3 style="margin-top:1rem">Promo Card — Figma: Width property and the Deal Card spacing</h3>
