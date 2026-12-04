@@ -432,9 +432,9 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
       radius 0, title `Heading/sm`. Desktop 316 → 304, Mobile 306 → 290. Docs card `6145:541` rebuilt.
 - [x] Promo Card: pink shape bound to `Color/Branding/pink` (`--color-branding-pink`) instead of
       the raw `pink-45` — 2026-12-04.
-- [ ] Promo Card: the headline text is a raw `#FFFFFF`. No text token for light text on a branding
-      surface exists (`--color-text-*` has only primary, secondary and accents; `<minis-page-header>`
-      uses the primitive `--color-core-white` for the same case). Needs a token decision.
+- [x] Promo Card: the headline text was a raw `#FFFFFF`. *Owner, 2026-12-04:* new semantic token
+      `--color-text-on-branding` (Figma `Color/Text/on-branding`, white in both modes); headline bound
+      to it. `<minis-page-header>` still uses `--color-core-white` for the same case and could switch.
 - [ ] Promo Card: put the headline on a brand text style (manual — Kensington can't be scripted).
 - [x] Fill in the `xxx` placeholders in the doc frames — docs card rebuilt 2026-12-03.
 - [x] Update `.figma.ts` mappings to the cleaned-up props — 2026-12-04 (`Usage`, `Sale label`).
