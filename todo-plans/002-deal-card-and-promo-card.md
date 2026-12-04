@@ -3,7 +3,7 @@ id: 002
 title: Deal Card and Promo Card components
 status: draft
 created: 2026-09-10
-updated: 2026-12-03
+updated: 2026-12-04
 owner: Lexislav
 ---
 
@@ -28,7 +28,7 @@ component gets the same spacing through a Figma-agent prompt, which Claude check
 3. **Question 11** — `Highlight`, `Reverse`, `Just …` on the price label.
 4. **Question 7** — static countdown text in v1 (recommendation taken; a live timer is additive).
 
-**Figma to-dos on the owner's side:** rename `Card usage` → `Usage`; remove the `Content` axis;
+**Figma to-dos on the owner's side:** Deal Card cleanup done 2026-12-04 (see Phase 3);
 Promo Card `Breakpoint` → container query + semantic colour.
 
 **Decided so far:** ship as beta and iterate · `usage="list | carousel"` · the card hides the
@@ -402,17 +402,20 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 ### Phase 3 — Figma cleanup (parallel, does not block code)
 
 - [x] `Card usage` property added (`list | carousel`, default `list`) — 2026-09-10.
-- [ ] Rename `Card usage` → `Usage` (matches the `usage` attribute).
-- [ ] Remove the `Content` axis — it now duplicates `Card usage` (Carousel HP / Výpis always
-      pair with `carousel`, Desktop / Mobile with `list`); merge the two carousels. Brings the set
-      from 28 variants down to 14 before `Type` is split.
-- [ ] Remove Desktop/Mobile from the variant set; document the container-query behaviour instead.
-- [ ] Remove the 8px root padding from Mobile.
-- [ ] Split `Type` into props; fix "Firts" / "Urgen".
+- [x] Rename `Card usage` → `Usage` (matches the `usage` attribute) — 2026-12-04.
+- [x] Remove the `Content` axis — 2026-12-04. Replaced by `Width` = `wide | narrow`, the
+      code's 400px container query (Desktop → `list/wide`, Mobile → `list/narrow`, the two
+      carousels merged into `carousel/narrow`).
+- [x] Remove the 8px root padding from Mobile — done with vol. 2 (2026-12-03).
+- [x] Split `Type` into props — 2026-12-04: a `Sale label` boolean (default off) plus the exposed
+      `_Sale Label` / `_Price Label` instances, where the content is picked. The typos went with
+      `Type`. 28 variants → 3. The kept nodes are the old `Type=Default` ones (`5495:769`,
+      `5495:939`, `5495:1024`), so the 97 homepage-rebuild instances of Carousel HP keep working;
+      instances of the 25 removed variants in other files need a manual swap after publishing.
 - [ ] Bind the unbound text and colour values listed above.
 - [ ] Promo Card: drop `Breakpoint`, replace `pink-45` with a semantic token.
 - [x] Fill in the `xxx` placeholders in the doc frames — docs card rebuilt 2026-12-03.
-- [ ] Update `.figma.ts` mappings to the cleaned-up props.
+- [x] Update `.figma.ts` mappings to the cleaned-up props — 2026-12-04 (`Usage`, `Sale label`).
 
 ### Phase 4 — Visual iteration
 
@@ -420,7 +423,7 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 - [ ] Dark mode: the labels follow the Figma bindings, which gives white text on orange (sale) and on light blue (price) — low contrast. Needs a design decision.
 
 - [ ] Align carousel radii (12 top vs 8 bottom).
-- [ ] Feature tag height 30px vs `--tag-height` 32px.
+- [ ] Feature tag height 30px vs `--tag-height` 32px. The Figma tag text is also SF Pro Text, not Inter.
 - [ ] Feature row that scrolls sideways inside the card, with a chevron button — keep, wrap, or truncate?
 - [ ] Label sizes per Phase 0 findings.
 
