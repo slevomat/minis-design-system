@@ -595,6 +595,12 @@ const changelogHTML = `
         <li>Version 0.1.1 → 0.1.2, tag <code>minis--v0.1.2</code>; it reaches people once the catalog entry moves to that tag.</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Tokens — <code>--color-text-on-branding</code> (new)</h3>
+      <ul>
+        <li><code>--color-text-on-branding</code>: <code>var(--color-core-white)</code> in light and dark mode — text and icons on a <code>--color-branding-*</code> surface, which doesn't change with the mode. Figma <code>Color/Text/on-branding</code> (Foundation).</li>
+        <li>Figma Promo Card headline bound to it instead of a raw <code>#FFFFFF</code>.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Promo Card — Figma: Width property and the Deal Card spacing</h3>
       <ul>
         <li><strong>Figma Promo Card</strong>: <code>Breakpoint</code> → <code>Width</code> = <code>wide | narrow</code>, like the Deal Card. Listings only, never in carousels.</li>

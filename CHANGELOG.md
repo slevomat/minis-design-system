@@ -12,6 +12,11 @@ All notable changes to this project will be documented in this file.
 - "Where each command works" table (plugin README, Storybook Vibe Coding Guide) now has three columns: Claude Code, claude.ai chat with code execution, no shell. Same line in `docs/ai-prompts/index.md`.
 - Version `0.1.1` → `0.1.2`, tag `minis--v0.1.2`. It reaches people once the catalog entry in `slevomat/claude-marketplace` moves to that tag.
 
+### Tokens — `--color-text-on-branding` (new)
+
+- **`--color-text-on-branding`**: `var(--color-core-white)` in light and dark mode. Text and icons on a `--color-branding-*` surface, which keeps its colour in both modes, so the text must not flip like `--color-text-primary` does. Figma: `Color/Text/on-branding` in the Foundation collection (both modes → `Color/core/white`, scopes text + shape fill, WEB syntax set). Not in `tokens.json` / `tokens.rgb.json` until the next Figma export.
+- **Figma Promo Card**: the headline text is bound to it instead of a raw `#FFFFFF`.
+
 ### Promo Card — Figma: Width property and the Deal Card spacing
 
 - **Figma Promo Card** (`5495:409`): `Breakpoint` (`Desktop | Mobile`) renamed `Width` = `wide | narrow`, matching the Deal Card. Listings only, never in carousels.

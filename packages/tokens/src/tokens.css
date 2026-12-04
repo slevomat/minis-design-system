@@ -443,6 +443,7 @@
   --color-text-accent-link: var(--theme-text-accent-link);
   --color-text-accent-link-hover: var(--theme-text-accent-link-hover);
   --color-text-accent-positive: var(--color-green-45);
+  --color-text-on-branding: var(--color-core-white); /* text on --color-branding-*; white in both modes */
   --color-text-primary: var(--color-core-black);
   --color-text-secondary: var(--color-grey-50);
   /* Page background */
