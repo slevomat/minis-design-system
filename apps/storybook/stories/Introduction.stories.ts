@@ -595,6 +595,12 @@ const changelogHTML = `
         <li>Version 0.1.1 → 0.1.2, tag <code>minis--v0.1.2</code>; it reaches people once the catalog entry moves to that tag.</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Promo Card — Figma: Width property and the Deal Card spacing</h3>
+      <ul>
+        <li><strong>Figma Promo Card</strong>: <code>Breakpoint</code> → <code>Width</code> = <code>wide | narrow</code>, like the Deal Card. Listings only, never in carousels.</li>
+        <li>Spacing matched to the Deal Card list (vol. 2) and bound to variables; narrow photo full-bleed with a 16px title. Desktop 316 → 304px, Mobile 306 → 290px. No web component yet.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Deal Card, Sale Label, Price Label — Figma cleanup</h3>
       <ul>
         <li><strong>Figma Deal Card</strong>: 28 variants → 3. <code>Card usage</code> → <code>Usage</code>; <code>Content</code> → <code>Width</code> = <code>wide | narrow</code> (the 400px container query); <code>Type</code> → a <code>Sale label</code> boolean plus the exposed <code>Sale Label</code> / <code>Price Label</code> instances. Instances of removed variants in other files need a swap.</li>
