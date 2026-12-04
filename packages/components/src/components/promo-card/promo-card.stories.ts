@@ -102,15 +102,17 @@ export const Themes: Story = {
   `,
 };
 
+// The grid stretches its items (default align-items): the Promo Card takes the
+// Deal Cards' height, the spare space goes under its description.
 export const InListingRow: Story = {
   name: 'In a listing row with Deal Cards',
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   render: () => html`
     <div style="padding:24px;display:flex;flex-direction:column;gap:32px">
-      <div style="display:grid;grid-template-columns:repeat(3,414px);gap:16px;align-items:start">
+      <div style="display:grid;grid-template-columns:repeat(3,414px);gap:16px">
         ${deal()}${promo()}${deal()}
       </div>
-      <div style="display:grid;grid-template-columns:repeat(2,304px);gap:16px;align-items:start">
+      <div style="display:grid;grid-template-columns:repeat(2,304px);gap:16px">
         ${promo()}${deal()}
       </div>
     </div>

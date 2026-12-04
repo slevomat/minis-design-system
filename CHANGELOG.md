@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-04
 
+### Deal Card, Promo Card — equal heights in a row
+
+- Both cards now fill their host's height, so in a grid or flex row that stretches its items (the default `align-items`) every card in the row is as tall as the tallest one. Before, the host stretched but the card inside kept its own height.
+- **`<minis-deal-card>`**: list — the spare height goes under the info rows and the `features` chips sit on the bottom edge, level across the row; carousel — the bordered text box grows to the bottom, so the borders end on one line.
+- **`<minis-promo-card>`**: next to Deal Cards the spare height goes under the description; the photo stays 2:1 and level with theirs.
+- Outside a stretching parent nothing changes. No token changed.
+- Stories: Deal Card "List — a row keeps one height" (new) and Carousel with a longer title; Promo Card "In a listing row" now stretches.
+
 ### Promo Card — new component (beta)
 
 - **`<minis-promo-card>`**: a campaign banner that takes a Deal Card's place in a listing row. Listings only, never carousels. Attributes `theme` (`pink` default · `brand` · `yellow` · `summer` · `green` · `blue`), `href`, `heading-level`; slots `image`, `headline`, `title`, `description`.

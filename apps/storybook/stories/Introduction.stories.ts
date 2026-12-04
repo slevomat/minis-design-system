@@ -587,6 +587,14 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Deal Card, Promo Card — equal heights in a row</h3>
+      <ul>
+        <li>Both cards fill their host's height: in a grid or flex row that stretches its items (the default <code>align-items</code>), every card is as tall as the tallest one.</li>
+        <li><code>&lt;minis-deal-card&gt;</code>: list — spare height under the info rows, <code>features</code> chips on the bottom edge; carousel — the bordered text box grows to the bottom.</li>
+        <li><code>&lt;minis-promo-card&gt;</code>: spare height under the description; the photo stays level with the Deal Cards'.</li>
+        <li>Outside a stretching parent nothing changes. No token changed.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Promo Card — new component (beta)</h3>
       <ul>
         <li><code>&lt;minis-promo-card&gt;</code>: a campaign banner in a listing row next to Deal Cards. Listings only, never carousels. <code>theme</code> (<code>pink</code> default, <code>brand</code>, <code>yellow</code>, <code>summer</code>, <code>green</code>, <code>blue</code>), <code>href</code>, <code>heading-level</code>; slots <code>image</code>, <code>headline</code>, <code>title</code>, <code>description</code>.</li>

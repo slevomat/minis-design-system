@@ -72,6 +72,8 @@ The badge geometry (66% wide, −10% / −40% offset) and the headline size `cla
 
 In a listing, put it in the same grid as the Deal Cards; give both the same column width.
 
+**Equal heights:** the card fills its host's height, so in a grid or flex row with the default `align-items: stretch` it is as tall as the Deal Cards next to it. The photo and title stay level with theirs; the spare height goes under the description. Don't set `align-items: start` on the row. Outside a stretching parent it keeps its own height (304 / 290px).
+
 ## Don'ts
 
 - Don't use it in a carousel or a card-grid track — listings only.
@@ -86,4 +88,3 @@ Tracked in `todo-plans/002-deal-card-and-promo-card.md`.
 - **Themes in Figma:** Figma has the pink badge only; the other five themes come from production's campaign colour schemes.
 - **Dark text on light themes** is the primitive `--color-blue-25` (no semantic token yet), as in `<minis-page-header>`.
 - **Headline text style:** the Figma headline has no brand text style (Kensington can't be scripted); its letter spacing is 0.32%, the code uses `--typography-spacing-3` (3%) like Page Header.
-- **Row height:** next to taller Deal Cards the card keeps its own height (304 / 290px). Stretching it to the row height (plan 002) is not built.

@@ -54,7 +54,9 @@ const sale: Record<Labels, TemplateResult | string> = {
   bundle: html`<minis-sale-label slot="labels">Výhodný balíček</minis-sale-label>`,
 };
 
-const card = (usage: string, labels: Labels = 'sale', width?: number) => {
+const LONG_TITLE = 'Wellness pobyt v historickém zámku na jižní Moravě s polopenzí, vínem a privátní saunou';
+
+const card = (usage: string, labels: Labels = 'sale', width?: number, title?: string) => {
   const discounted = labels !== 'default' && labels !== 'bundle';
   return html`
     <minis-deal-card usage=${usage} href="#" style=${width ? `width:${width}px` : ''}>
@@ -62,7 +64,7 @@ const card = (usage: string, labels: Labels = 'sale', width?: number) => {
       <minis-tag slot="action" variant="toggle" icon-only in-color aria-label="Přidat do oblíbených">
         <minis-icon slot="icon" name="heart" size="16"></minis-icon>
       </minis-tag>
-      <span slot="title">Moderní resort v polských Beskydech s jídlem a wellness</span>
+      <span slot="title">${title ?? 'Moderní resort v polských Beskydech s jídlem a wellness'}</span>
       <span slot="variants">3 varianty nabídky</span>
       <span slot="rating">Skvělé <minis-icon name="star-fill" size="14" style="color:var(--color-feedback-info)"></minis-icon> 4,7 / 5 (657 hodnocení)</span>
       ${sale[labels]}
@@ -100,14 +102,28 @@ export const ListNarrow: Story = {
   render: () => html`<div style="padding:24px">${card('list', 'urgent', 304)}</div>`,
 };
 
+// The row stretches its items (default align-items), so every card takes the
+// tallest one's height and the bordered text boxes end on one line.
 export const Carousel: Story = {
   name: 'Carousel (288 / 244px)',
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   render: () => html`
-    <div style="padding:24px;display:flex;gap:16px;align-items:flex-start">
+    <div style="padding:24px;display:flex;gap:16px">
       ${card('carousel', 'default', 288)}
       ${card('carousel', 'default', 244)}
-      ${card('carousel', 'sale', 288)}
+      ${card('carousel', 'sale', 288, LONG_TITLE)}
+    </div>
+  `,
+};
+
+export const ListRow: Story = {
+  name: 'List — a row keeps one height',
+  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  render: () => html`
+    <div style="padding:24px;display:grid;grid-template-columns:repeat(3,414px);gap:16px">
+      ${card('list', 'default')}
+      ${card('list', 'urgent', undefined, LONG_TITLE)}
+      ${card('list', 'sale')}
     </div>
   `,
 };

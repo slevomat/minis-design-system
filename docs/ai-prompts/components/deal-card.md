@@ -77,6 +77,14 @@ Measured in Storybook against Figma vol. 2: list 304px **415.6** (Figma 415), ca
 
 ---
 
+## Equal heights in a row
+
+In a listing or a carousel every card in a row is as tall as the tallest one. The card fills its host's height, so this works whenever the parent stretches its items: a CSS grid or a flex row with the default `align-items: stretch`. Don't set `align-items: start` / `flex-start` on the row.
+
+- **list**: the spare height goes under the info rows; the `features` chips sit on the bottom edge, so they line up across the row.
+- **carousel**: the bordered text box grows to the bottom, so the borders end on one line.
+- Outside a stretching parent (a block, `align-items: start`) the card keeps its own height.
+
 ## Example
 
 ```html

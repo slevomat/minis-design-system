@@ -54,7 +54,17 @@ export const promoCardStyles = css`
     flex-direction: column;
   }
 
+  /* Equal heights in a row: when the parent stretches the host (grid or flex
+     row, the default align-items), the card fills it. The spare height goes
+     under the description, so the photo and title stay level with the Deal
+     Cards next to it. */
+  .card {
+    height: 100%;
+    box-sizing: border-box;
+  }
+
   .link {
+    flex: 1 0 auto;
     color: inherit;
     text-decoration: none;
   }
