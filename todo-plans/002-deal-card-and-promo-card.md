@@ -389,7 +389,8 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
       The icon stays from Slevomat Icons (the Mini*S icon library). The team-library originals
       are untouched; other files keep using them until they swap.
 - [x] Figma: the labels were `_`-prefixed. *Decided 2026-12-04 (owner):* published as
-      `Sale Label` and `Price Label`, usable outside the card.
+      `Sale Label` and `Price Label`, but **Deal Card only**: the AI docs, Storybook and the Figma
+      descriptions say never to use them on their own (owner, 2026-12-04).
 
 ### Phase 1 — Deal Card v1 (beta)
 
