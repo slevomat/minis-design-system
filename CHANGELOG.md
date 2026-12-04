@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 - **`<minis-deal-card>`**: list — the spare height goes under the info rows and the `features` chips sit on the bottom edge, level across the row; carousel — the bordered text box grows to the bottom, so the borders end on one line.
 - **`<minis-promo-card>`**: next to Deal Cards the spare height goes under the description; the photo stays 2:1 and level with theirs.
 - Outside a stretching parent nothing changes. No token changed.
+- **Figma** (Deal Card `5495:768`, Promo Card `5495:409`): the inner frames (`article.product`, `a.product__link`, Deal Card `div.product__texts`) are set to fill the height, so a stretched instance behaves like the code; the variants still hug and their heights are unchanged. Both docs cards updated (Promo Card: web component, Storybook link, dev notes).
 - Stories: Deal Card "List — a row keeps one height" (new) and Carousel with a longer title; Promo Card "In a listing row" now stretches.
 
 ### Promo Card — new component (beta)

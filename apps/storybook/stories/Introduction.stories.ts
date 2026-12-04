@@ -593,6 +593,7 @@ const changelogHTML = `
         <li><code>&lt;minis-deal-card&gt;</code>: list — spare height under the info rows, <code>features</code> chips on the bottom edge; carousel — the bordered text box grows to the bottom.</li>
         <li><code>&lt;minis-promo-card&gt;</code>: spare height under the description; the photo stays level with the Deal Cards'.</li>
         <li>Outside a stretching parent nothing changes. No token changed.</li>
+        <li>Figma: the inner frames of both components fill the height, so a stretched instance behaves like the code; natural heights unchanged.</li>
       </ul>
 
       <h3 style="margin-top:1rem">Promo Card — new component (beta)</h3>
