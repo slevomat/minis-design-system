@@ -1469,6 +1469,12 @@
     "oklch": "var(--color-green-75)",
     "heritage": ""
   },
+  "--color-text-on-branding": {
+    "hex": "#ffffff",
+    "rgb": "rgb(255, 255, 255)",
+    "oklch": "var(--color-core-white)",
+    "heritage": "Text and icons on a branding surface (Color/Branding/*). White in light and dark mode, because branding colours do not change with the mode."
+  },
   "--color-text-primary": {
     "hex": "#f1f3f5",
     "rgb": "rgb(241, 243, 245)",

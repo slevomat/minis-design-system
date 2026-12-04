@@ -597,7 +597,7 @@ const changelogHTML = `
 
       <h3 style="margin-top:1rem">Tokens — <code>--color-text-on-branding</code> (new)</h3>
       <ul>
-        <li><code>--color-text-on-branding</code>: <code>var(--color-core-white)</code> in light and dark mode — text and icons on a <code>--color-branding-*</code> surface, which doesn't change with the mode. Figma <code>Color/Text/on-branding</code> (Foundation).</li>
+        <li><code>--color-text-on-branding</code>: <code>var(--color-core-white)</code> in light and dark mode — text and icons on a <code>--color-branding-*</code> surface, which doesn't change with the mode. Figma <code>Color/Text/on-branding</code> (Foundation); in <code>tokens.json</code> / <code>tokens.rgb.json</code> from the 2026-12-04 export.</li>
         <li>Figma Promo Card headline bound to it instead of a raw <code>#FFFFFF</code>.</li>
         <li><strong>Page Header</strong>: <code>--page-header-text</code> for <code>pink</code>, <code>green</code>, <code>blue</code> <code>var(--color-core-white)</code> → <code>var(--color-text-on-branding)</code> (same colour); Figma PageHeader rebound too.</li>
       </ul>

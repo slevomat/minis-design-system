@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ### Tokens — `--color-text-on-branding` (new)
 
-- **`--color-text-on-branding`**: `var(--color-core-white)` in light and dark mode. Text and icons on a `--color-branding-*` surface, which keeps its colour in both modes, so the text must not flip like `--color-text-primary` does. Figma: `Color/Text/on-branding` in the Foundation collection (both modes → `Color/core/white`, scopes text + shape fill, WEB syntax set). Not in `tokens.json` / `tokens.rgb.json` until the next Figma export.
+- **`--color-text-on-branding`**: `var(--color-core-white)` in light and dark mode. Text and icons on a `--color-branding-*` surface, which keeps its colour in both modes, so the text must not flip like `--color-text-primary` does. Figma: `Color/Text/on-branding` in the Foundation collection (both modes → `Color/core/white`, scopes text + shape fill, WEB syntax set). In `tokens.json` / `tokens.rgb.json` from the 2026-12-04 export (exporter 1.3.2; no other token changed).
 - **Figma Promo Card**: the headline text is bound to it instead of a raw `#FFFFFF`.
 - **Page Header**: `--page-header-text` for the `pink`, `green` and `blue` themes `var(--color-core-white)` → `var(--color-text-on-branding)` (same colour). Figma PageHeader: its 45 white text layers rebound from `Color/core/white` to `Color/Text/on-branding`.
 
