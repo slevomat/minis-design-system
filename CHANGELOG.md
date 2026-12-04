@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-04
 
+### CI — marketplace nudge after a plugin release
+
+- New workflow `.github/workflows/marketplace-nudge.yml`: a push of a `minis--v*` tag runs `scripts/marketplace-nudge.sh`, which pushes a stamp commit (`.cowork-sync/minis.stamp`) to `slevomat/claude-marketplace`. The catalog re-syncs in claude.ai only on a new commit there, so the stamp makes sure a release shows up even before the `ref` / `sha` PR is merged.
+- The script is the one from `slevomat/claude-plugin-template`, extended with `PLUGIN_DIR` (default: repo root) because the plugin lives in `plugins/minis`. The workflow sets it.
+- Needs the repo secret `MARKETPLACE_SSH_KEY` (write deploy key `marketplace nudge (plugin CI)` on the catalog repo). Without it the job ends green and does nothing.
+
 ### Plugin — `minis` 0.1.2: `/minis:app` also runs in claude.ai chat with code execution
 
 - Tested 2026-12-04: in claude.ai chat with code execution, `/minis:app` cloned the repo, scaffolded and built a prototype in the cloud sandbox, and returned a zip plus desktop, mobile (390 px) and dark-mode screenshots. The 0.1.1 docs said chat was ✘; that was too strict.

@@ -1,0 +1,32 @@
+name: Marketplace nudge (Cowork re-sync)
+
+# Po release pluginu minis (push tagu minis--v<verze>) šťouchne katalog
+# slevomat/claude-marketplace stamp commitem — Cowork a claude.ai re-syncují
+# katalog jen při NOVÉM commitu v marketplace repu. Detail v
+# scripts/marketplace-nudge.sh (převzato z slevomat/claude-plugin-template,
+# upraveno pro plugin v podsložce).
+#
+# Vyžaduje secret MARKETPLACE_SSH_KEY (private část write deploy keye na
+# claude-marketplace). Bez něj skript tiše skončí úspěchem.
+
+on:
+  push:
+    tags: ['minis--v*']
+
+permissions:
+  contents: read
+
+jobs:
+  nudge:
+    runs-on: ubuntu-latest
+    # Blackholovaný remote by jinak držel runner do defaultních šesti hodin.
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Šťouchni marketplace
+        env:
+          MARKETPLACE_SSH_KEY: ${{ secrets.MARKETPLACE_SSH_KEY }}
+          PLUGIN_DIR: plugins/minis
+        run: bash scripts/marketplace-nudge.sh
