@@ -183,6 +183,9 @@ Current plans:
 - `todo-plans/033-design-patterns.md` — the missing level between components and layouts: pattern pages in
   `docs/ai-prompts/patterns/` (feedback, content states, forms, price and discount, urgency without dark patterns…),
   each grounded in production, then `/minis:pattern` in the plugin. Docs first, skill second.
+- `todo-plans/034-illustration-skills.md` — the illustration designer's drawing and motion skills as
+  `/minis:illustration` and `/minis:animate` (new pieces only as proposals the designer approves), a static
+  `<minis-illustration>`, motion in code later.
 
 ## Changelog rules
 
