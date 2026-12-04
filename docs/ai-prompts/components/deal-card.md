@@ -33,11 +33,11 @@ The card owns **no outer spacing**: gutters and gaps belong to the parent. The p
 
 | Attribute | Type | Default | Description |
 |---|---|---|---|
-| `usage` | `"list" \| "carousel"` | `"list"` | Figma `Card usage`. |
+| `usage` | `"list" \| "carousel"` | `"list"` | Figma `Usage`. |
 | `href` | `string` | `""` | Deal URL. Photo + texts become one `<a>`. Without it they are plain content. |
 | `heading-level` | `number` | `3` | `aria-level` of the title (2–6). |
 
-There is **no `type` attribute**: the Figma `Type` variants (Sale, Countdown, Last minute, Bundle…) are just which label components you slot.
+There is **no `type` or `width` attribute**. Figma `Width` (`wide | narrow`) is the card's own 400px container query in code; Figma `Sale label` and the label content set on the exposed `_Sale Label` / `_Price Label` instances are just which label components you slot.
 
 ### Slots
 

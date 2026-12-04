@@ -3,20 +3,24 @@
 import figma, { html } from '@figma/code-connect/html';
 
 // ── Deal Card (beta) ─────────────────────────────────────────────────────────
-// Figma set "Deal Card" (5495:768). `Card usage` → `usage`. The `Content` axis
-// (Desktop / Mobile / Carousel HP / Carousel Vypis) has no attribute: list
-// density is a container query, and the carousels differ only in width.
-// `Type` has no attribute either — it is which label components are slotted.
+// Figma set "Deal Card" (5495:768). `Usage` → `usage`. `Width` (wide | narrow)
+// has no attribute: in code it is the card's 400px container query. The
+// `Sale label` boolean is whether a <minis-sale-label> is slotted; the label
+// content is set on the exposed _Sale Label / _Price Label instances.
 figma.connect(
   'https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768',
   {
     props: {
-      usage: figma.enum('Card usage', {
+      usage: figma.enum('Usage', {
         list: 'list',
         carousel: 'carousel',
       }),
+      saleLabel: figma.boolean('Sale label', {
+        true: html`<minis-sale-label slot="labels">- 8 %</minis-sale-label>`,
+        false: undefined,
+      }),
     },
-    example: ({ usage }) => html`
+    example: ({ usage, saleLabel }) => html`
       <minis-deal-card usage=${usage} href="/deal/123">
         <img slot="image" src="deal.webp" alt="" />
         <minis-tag slot="action" variant="toggle" icon-only in-color aria-label="Přidat do oblíbených">
@@ -25,7 +29,7 @@ figma.connect(
         <span slot="title">Moderní resort v polských Beskydech s jídlem a wellness</span>
         <span slot="variants">3 varianty nabídky</span>
         <span slot="rating">Skvělé 4,7 / 5 (657 hodnocení)</span>
-        <minis-sale-label slot="labels">- 8 %</minis-sale-label>
+        ${saleLabel}
         <minis-price-label slot="labels">
           2 190 Kč
           <s slot="original">2 390 Kč</s>
