@@ -109,6 +109,7 @@ Same markup in a carousel: add `usage="carousel"`. Don't remove the list-only sl
 - Don't wrap the card in a link or put links / buttons in the `title` slot — the card renders the link itself; `action` and `features` are outside it on purpose.
 - Don't add padding to the card for the page gutter — use the parent (`gap`, `--container-padding`).
 - Don't set `size` on the labels yourself — `usage` does it.
+- `<minis-sale-label>` and `<minis-price-label>` belong to this card only. Never use them outside a `<minis-deal-card>`.
 - Not the same as the `.deal-section` panels in `layouts/deal-detail.md` (renamed from `.deal-card` on 2026-12-03).
 
 ## Known gaps (beta)

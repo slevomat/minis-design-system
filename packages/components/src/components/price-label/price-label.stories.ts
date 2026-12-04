@@ -10,7 +10,7 @@ const meta: Meta = {
   parameters: {
     docs: {
       description: {
-        component: `<p><strong>Beta.</strong> The blue price label on deal cards. Default slot = current price; <code>original</code> (use <code>&lt;s&gt;</code>) turns on the sale look and gets a hidden "Původní cena" for screen readers; <code>stay</code> = outlined stay segment; <code>stay-short</code> replaces it at <code>size="sm"</code> (carousels) and falls back to <code>stay</code>.</p>`,
+        component: `<p><strong>Beta. Deal Card only</strong> — use it only in the <code>labels</code> slot of <code>&lt;minis-deal-card&gt;</code>, never on its own. The blue price label on deal cards. Default slot = current price; <code>original</code> (use <code>&lt;s&gt;</code>) turns on the sale look and gets a hidden "Původní cena" for screen readers; <code>stay</code> = outlined stay segment; <code>stay-short</code> replaces it at <code>size="sm"</code> (carousels) and falls back to <code>stay</code>.</p>`,
       },
     },
   },

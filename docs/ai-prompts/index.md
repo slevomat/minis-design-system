@@ -30,8 +30,8 @@ Individual UI elements with props and variants.
 - [Wheel of Fortune](./components/wheel-of-fortune.md) - Kolotoč game wheel, `default | broken | black-friday` × `cz | sk`; **placeholder** until the Rive animation lands — the API is the contract
 - [Accordion](./components/accordion.md) - Expand/collapse list for FAQ sections; bold heading + blue chevron, optional exclusive (`single`) mode
 - [Deal Card](./components/deal-card.md) - **Beta.** One deal in a listing (`usage="list"`, density by container query) or a carousel (`usage="carousel"`); composes the sale and price labels
-- [Sale Label](./components/sale-label.md) - **Beta.** Orange discount / urgency label, optional outlined `detail` segment
-- [Price Label](./components/price-label.md) - **Beta.** Blue price label: price, struck original price, stay segment (`stay-short` in carousels)
+- [Sale Label](./components/sale-label.md) - **Beta, Deal Card only.** Orange discount / urgency label, optional outlined `detail` segment
+- [Price Label](./components/price-label.md) - **Beta, Deal Card only.** Blue price label: price, struck original price, stay segment (`stay-short` in carousels)
 
 [→ All Components](./components/README.md)
 

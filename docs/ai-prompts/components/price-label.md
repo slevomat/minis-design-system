@@ -1,9 +1,11 @@
 # `<minis-price-label>` — AI Agent Reference
 
-> **Beta.** Built for [`<minis-deal-card>`](./deal-card.md); whether it is reused elsewhere is plan 002 question 4.
+> **Beta.** A part of [`<minis-deal-card>`](./deal-card.md).
+
+> **Deal Card only.** Use `<minis-price-label>` only in the `labels` slot of a `<minis-deal-card>`. Never put it on its own: not in page headers, tables, banners, checkout or a hand-built card. A price or discount shown outside a deal card is not a Mini*S component yet, so say so and ask instead of reaching for this one (owner's decision, 2026-12-04). The card sets `size` for you; don't set it inside a card.
 
 **Custom element**: `minis-price-label` · **Package**: `@minis/components`
-**Figma**: [`Price Label`](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6567-492) (page `↳ Banners, Cards`), used inside the [Deal Card](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768).
+**Figma**: [`Price Label`](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6567-492) (page `↳ Banners, Cards`), only inside the [Deal Card](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768).
 
 ## Purpose
 
