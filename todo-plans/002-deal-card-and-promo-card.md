@@ -172,6 +172,10 @@ is 32px.
 
 ### Promo Card (less investigated)
 
+*Owner, 2026-12-04:* **listings only, never in carousels** (no `usage` attribute). It sits in a
+listing row next to Deal Cards, so it uses the same spacing as the Deal Card `list` (vol. 2): the
+photo and title line up with the Deal Card's. The description is its own block, 6px under the title.
+
 - `Breakpoint` axis (`Desktop` 414×316 / `Mobile` 320×306) — same problem as Deal Card's
   `Content`: should be a container query, not an attribute.
 - Uses the primitive `Color/pink/pink-45` directly instead of a semantic token.
@@ -422,7 +426,12 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
       `5495:939`, `5495:1024`), so the 97 homepage-rebuild instances of Carousel HP keep working;
       instances of the 25 removed variants in other files need a manual swap after publishing.
 - [ ] Bind the unbound text and colour values listed above.
-- [ ] Promo Card: drop `Breakpoint`, replace `pink-45` with a semantic token.
+- [x] Promo Card: drop `Breakpoint` — 2026-12-04, renamed to `Width` = `wide | narrow` (both
+      variant nodes kept, so the 42 instances in the file keep working), vol. 2 spacing applied and
+      bound: texts 0 (narrow 0/8/0/8), texts gap 6, title padding-top 4; narrow photo full-bleed,
+      radius 0, title `Heading/sm`. Desktop 316 → 304, Mobile 306 → 290. Docs card `6145:541` rebuilt.
+- [ ] Promo Card: replace `pink-45` with a semantic token; put the headline on a brand text style
+      (manual — Kensington can't be scripted).
 - [x] Fill in the `xxx` placeholders in the doc frames — docs card rebuilt 2026-12-03.
 - [x] Update `.figma.ts` mappings to the cleaned-up props — 2026-12-04 (`Usage`, `Sale label`).
 
