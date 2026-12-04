@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-04 (minis 0.1.2: /minis:app in claude.ai chat; Deal Card Figma cleanup, labels moved into MiniS) -->
+      <!-- 2026-12-04 (minis 0.1.2: /minis:app in claude.ai chat; Promo Card component; Deal Card Figma cleanup, labels moved into MiniS) -->
       <div class="cl-heading">
         <h2 id="2026-12-04" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-04</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-04">
@@ -586,6 +586,14 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Promo Card — new component (beta)</h3>
+      <ul>
+        <li><code>&lt;minis-promo-card&gt;</code>: a campaign banner in a listing row next to Deal Cards. Listings only, never carousels. <code>theme</code> (<code>pink</code> default, <code>brand</code>, <code>yellow</code>, <code>summer</code>, <code>green</code>, <code>blue</code>), <code>href</code>, <code>heading-level</code>; slots <code>image</code>, <code>headline</code>, <code>title</code>, <code>description</code>.</li>
+        <li>Same spacing and 400px container query as the Deal Card list: 304 / 290px tall at 414 / 304px, as in Figma.</li>
+        <li>Headline: live brand text on the cog-shaped badge; white on pink / green / blue, dark blue on brand / yellow / summer.</li>
+        <li>Tokens: <code>--promo-card-image-radius</code>, <code>--promo-card-texts-gap</code> (6px), <code>--promo-card-title-padding-top</code> (4px), <code>--promo-card-inset</code> (8px), <code>--promo-card-headline-padding-x</code> / <code>-y</code> (16 / 12px), <code>--promo-card-title-text</code>, <code>--promo-card-description-text</code>.</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.1.2: <code>/minis:app</code> also runs in claude.ai chat with code execution</h3>
       <ul>

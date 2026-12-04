@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-04
 
+### Promo Card — new component (beta)
+
+- **`<minis-promo-card>`**: a campaign banner that takes a Deal Card's place in a listing row. Listings only, never carousels. Attributes `theme` (`pink` default · `brand` · `yellow` · `summer` · `green` · `blue`), `href`, `heading-level`; slots `image`, `headline`, `title`, `description`.
+- Same spacing as `<minis-deal-card usage="list">` and the same 400px container query (Figma `Width` = `wide | narrow`): measured 304 / 290px tall at 414 / 304px, as in Figma.
+- The headline is live brand text on production's cog-shaped badge (`--color-branding-*`); white (`--color-text-on-branding`) on pink / green / blue, `--color-blue-25` on brand / yellow / summer.
+- Docs: `docs/ai-prompts/components/promo-card.md`; Storybook Components → Promo Card, including a story in a row of Deal Cards.
+
+#### Tokens
+
+- `--promo-card-image-radius: var(--border-radius-lg)`
+- `--promo-card-texts-gap: var(--pixel-px-6)`
+- `--promo-card-title-padding-top: var(--linear-sp-linear-1)`
+- `--promo-card-inset: var(--linear-sp-linear-2)`
+- `--promo-card-headline-padding-x: var(--linear-sp-linear-4)`
+- `--promo-card-headline-padding-y: var(--linear-sp-linear-3)`
+- `--promo-card-title-text: var(--color-text-primary)`
+- `--promo-card-description-text: var(--color-text-secondary)`
+
 ### Plugin — `minis` 0.1.2: `/minis:app` also runs in claude.ai chat with code execution
 
 - Tested 2026-12-04: in claude.ai chat with code execution, `/minis:app` cloned the repo, scaffolded and built a prototype in the cloud sandbox, and returned a zip plus desktop, mobile (390 px) and dark-mode screenshots. The 0.1.1 docs said chat was ✘; that was too strict.

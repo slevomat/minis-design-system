@@ -401,4 +401,5 @@ Full component references with API tables, token lists, usage examples, and copy
 - `docs/ai-prompts/components/badge.md`
 - `docs/ai-prompts/components/accordion.md`
 - `docs/ai-prompts/components/deal-card.md` — **beta**, with `sale-label.md` and `price-label.md` (Deal Card only — never used on their own)
+- `docs/ai-prompts/components/promo-card.md` — **beta**, listings only (never carousels)
 - `docs/ai-prompts/components/wheel-of-fortune.md` — **placeholder** until the Rive version lands; keep its API stable

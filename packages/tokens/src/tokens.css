@@ -947,6 +947,16 @@
   --deal-card-meta-text: var(--color-text-secondary);
   --deal-card-meta-icon-size: var(--pixel-px-14);                 /* 14px — rating star, location / distance icons */
 
+  /* Promo card (beta) — listings only; same spacing as the Deal Card list (vol. 2) */
+  --promo-card-image-radius: var(--border-radius-lg);             /* 12px — wide; 0 below 400px */
+  --promo-card-texts-gap: var(--pixel-px-6);                      /*  6px — title ↔ description */
+  --promo-card-title-padding-top: var(--linear-sp-linear-1);      /*  4px — image → title */
+  --promo-card-inset: var(--linear-sp-linear-2);                  /*  8px — text inset below 400px */
+  --promo-card-headline-padding-x: var(--linear-sp-linear-4);     /* 16px */
+  --promo-card-headline-padding-y: var(--linear-sp-linear-3);     /* 12px */
+  --promo-card-title-text: var(--color-text-primary);
+  --promo-card-description-text: var(--color-text-secondary);
+
   /* Effects */
   --effect-background-blur-10: blur(var(--blur-blur-10));
   --effect-elevation: 0px 1px 4px 0px rgba(0, 0, 0, 0.08), 0px 4px 24px 0px rgba(0, 0, 0, 0.08);
