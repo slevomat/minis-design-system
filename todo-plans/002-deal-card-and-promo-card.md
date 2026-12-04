@@ -409,8 +409,12 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 
 ### Phase 2 — Promo Card v1 (beta)
 
-- [ ] Same file set and docs as Phase 1.
-- [ ] Story showing a Promo Card in a row of Deal Cards, both variants.
+- [x] Same file set and docs as Phase 1 — 2026-12-04: `<minis-promo-card>` (`theme`, `href`,
+      `heading-level`; slots `image`, `headline`, `title`, `description`), `--promo-card-*` tokens,
+      `promo-card.md`. Measured 303.9 / 290.2px at 414 / 304px (Figma 304 / 290). `theme` follows
+      production's campaign colour schemes; Figma has pink only.
+- [x] Story showing a Promo Card in a row of Deal Cards, both variants — 2026-12-04.
+- [ ] Stretch to the row height next to Deal Cards (not built; the card keeps its own height).
 
 ### Phase 3 — Figma cleanup (parallel, does not block code)
 

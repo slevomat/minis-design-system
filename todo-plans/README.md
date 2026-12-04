@@ -79,7 +79,7 @@ work on the plans in.
 | # | Plan | Status | Updated |
 |---|---|---|---|
 | 001 | [Move the colour ramps onto a curve](001-colour-ramps-to-curve.md) | `draft` | 2026-08-11 |
-| 002 | [Deal Card and Promo Card components](002-deal-card-and-promo-card.md) | `draft` | 2026-12-03 |
+| 002 | [Deal Card and Promo Card components](002-deal-card-and-promo-card.md) | `draft` | 2026-12-04 |
 | 003 | [Mini*S redefinition — overview of the rollout and every plan in it](003-minis-redefinition-overview.md) — **start here** | `draft` | 2026-11-13 |
 | 004 | [Latte UI-building skill for the Nette repo](004-latte-ui-skill.md) | `draft` | 2026-11-13 |
 | 005 | [Contribution skill — reuse, extend, or register as Local](005-contribution-skill.md) | `draft` | 2026-11-13 |
