@@ -598,7 +598,7 @@ const changelogHTML = `
       <h3 style="margin-top:1rem">Deal Card, Sale Label, Price Label — Figma cleanup</h3>
       <ul>
         <li><strong>Figma Deal Card</strong>: 28 variants → 3. <code>Card usage</code> → <code>Usage</code>; <code>Content</code> → <code>Width</code> = <code>wide | narrow</code> (the 400px container query); <code>Type</code> → a <code>Sale label</code> boolean plus the exposed <code>Sale Label</code> / <code>Price Label</code> instances. Instances of removed variants in other files need a swap.</li>
-        <li><strong>Figma labels moved into MiniS DS</strong>: <code>Sale Label</code> and <code>Price Label</code> are now local, published components (no <code>_</code> prefix) bound to MiniS variables, <code>Size</code> = <code>sm | md</code>.</li>
+        <li><strong>Figma labels moved into MiniS DS</strong>: <code>_Sale Label</code> and <code>_Price Label</code> are now local hidden components (Deal Card only) bound to MiniS variables, <code>Size</code> = <code>sm | md</code>.</li>
         <li>Code Connect mappings and Storybook dev-resource links updated. No component API or token changed.</li>
       </ul>
 

@@ -15,7 +15,7 @@ All notable changes to this project will be documented in this file.
 ### Deal Card, Sale Label, Price Label — Figma cleanup
 
 - **Figma Deal Card** (`5495:768`): 28 variants → 3. `Card usage` renamed `Usage` (matches `usage`); `Content` replaced by `Width` = `wide | narrow` (the code's 400px container query; the two carousels merged); `Type` replaced by a `Sale label` boolean plus the exposed `Sale Label` / `Price Label` instances, where the label content is picked. The "Firts" / "Urgen" typos went with `Type`. Instances of the removed variants in other files need a manual swap after publishing.
-- **Figma labels moved into MiniS DS**: `Sale Label` (`6567:429`) and `Price Label` (`6567:492`) were remote team-library components (`_Sale Label`, `_Price Label`); they are now local, published components (no `_` prefix), bound to MiniS variables and the `Heading/sm` style, with `Size` = `sm | md` (was `Small | Medium`). The Deal Card and its instances in the file use them.
+- **Figma labels moved into MiniS DS**: `_Sale Label` (`6567:429`) and `_Price Label` (`6567:492`) were remote team-library components; they are now local hidden components (still `_`-prefixed, Deal Card only), bound to MiniS variables and the `Heading/sm` style, with `Size` = `sm | md` (was `Small | Medium`). The Deal Card and its instances in the file use them.
 - Code Connect: `deal-card.figma.ts` maps `Usage` and `Sale label`; `sale-label.figma.ts` / `price-label.figma.ts` point at the new sets. Storybook dev-resource links added to both label sets. No component API or token changed.
 
 ## 2026-12-03

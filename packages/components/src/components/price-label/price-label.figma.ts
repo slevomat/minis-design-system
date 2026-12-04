@@ -3,7 +3,7 @@
 import figma, { html } from '@figma/code-connect/html';
 
 // ── Price Label (beta) ───────────────────────────────────────────────────────
-// Figma "Price Label" set (6567:492) in MiniS DS, page ↳ Banners, Cards.
+// Figma "_Price Label" set (hidden, Deal Card only) (6567:492) in MiniS DS, page ↳ Banners, Cards.
 // `Content` Price ↔ Sale = whether the `original` slot is filled;
 // `Just Price` / `Just Sale` = no `stay` slot. `Highlight` / `Reverse` are not in v1.
 figma.connect(
