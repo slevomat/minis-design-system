@@ -1,5 +1,5 @@
 ---
-description: Scaffold and build an app or prototype with the Mini*S design system — Slevomat web pages, internal tools, dashboards, admin UIs, client-facing apps. Use when the user wants to create, start, or vibe-code a new app, prototype, page, or demo with Mini*S / minis- components, or asks to "make me an app for X" in this design system. Handles project scaffolding, the mandatory topbar + background rules, building the screens from the component docs, and verifying the result in a browser. Claude Code only — needs a shell, pnpm and a browser preview on the user's computer; elsewhere it only explains how to get there.
+description: Scaffold and build an app or prototype with the Mini*S design system — Slevomat web pages, internal tools, dashboards, admin UIs, client-facing apps. Use when the user wants to create, start, or vibe-code a new app, prototype, page, or demo with Mini*S / minis- components, or asks to "make me an app for X" in this design system. Handles project scaffolding, the mandatory topbar + background rules, building the screens from the component docs, and verifying the result in a browser. Needs a shell — best in Claude Code (live preview), also in claude.ai chat with code execution (builds in a cloud sandbox, returns files and screenshots); without a shell it only explains how to get there.
 ---
 
 # Build an app with Mini*S
@@ -8,11 +8,21 @@ description: Scaffold and build an app or prototype with the Mini*S design syste
 
 ## Step 0 — Check that you can run it here
 
-This skill runs commands on the user's computer: `git`, `pnpm`, a dev server and a browser preview. It works in **Claude Code** only.
+This skill runs commands: `git`, `pnpm`, a dev server and a browser. It needs a shell. Look at the tools you have and pick the case:
 
-Look at the tools you have. If none of them runs shell commands (a Bash or terminal tool), you are in claude.ai chat, Claude Design or another place without a shell. Then **stop**, and don't start any of the steps below. Tell the user, in their language:
+**A. Claude Code on the user's computer** (a shell plus the Browser pane / preview tools): follow the steps as written.
 
-- `/minis:app` needs Claude Code on their computer, with Node 20+ and pnpm.
+**B. A shell in a cloud sandbox** (claude.ai chat with code execution, a cloud session): it works, with three differences. Say them to the user before you start:
+
+- The project is built in the sandbox, not on their computer. They get it as a zip plus screenshots, not a live preview. A live preview needs case A.
+- Step 3's `.claude/launch.json` and `preview_start` don't exist here. Run the dev server or a static server in the background and do step 5 with a headless browser (e.g. Playwright): screenshots at desktop and 390 px width and in dark mode, and the console.
+- The scaffolded page loads Lit from esm.sh, which a sandbox often blocks. That is expected, not a reason to stop: for your own checks, point the browser at a local copy of the same Lit version, and leave the project files unchanged so the page works for the user. Say so in the report.
+
+If cloning from GitHub or `pnpm install` fails for lack of network access, stop there and explain it; don't hand-write the components instead.
+
+**C. No shell at all** (claude.ai chat without code execution, Claude Design and similar): **stop**, and don't start any of the steps below. Tell the user, in their language:
+
+- `/minis:app` needs a shell: Claude Code on their computer (Node 20+ and pnpm), or claude.ai chat with code execution turned on.
 - How to get it there: install Claude Code, sign in with their Slevomat claude.ai account, then run `claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace` and `claude plugin install minis@claudeai-slevomat-claude-marketplace`.
 - What you can do here instead: suggest which Mini*S components and tokens fit their idea, using the docs at https://github.com/slevomat/minis-design-system/tree/master/docs/ai-prompts. Don't write a fake "running" app or claim you checked anything in a browser.
 

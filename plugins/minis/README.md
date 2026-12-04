@@ -47,11 +47,11 @@ one first and stop with a message anywhere else.
 The catalog lists the plugin everywhere, but the commands are built for **Claude Code**. Each one
 checks for its tools first; where they're missing, it says what's needed and stops.
 
-| Command | Claude Code | claude.ai chat / Claude Design |
-|---|---|---|
-| `/minis:app` | ✔ | ✘ needs a local checkout, a shell, pnpm and a dev server. In chat it only explains how to get set up and which components fit |
-| `/minis:page-to-figma` | ✔ | ✘ needs Claude in Chrome on the live page and a shell for the build script |
-| `/minis:figma-docs` | ✔ | Only with the Figma connector turned on and edit access to MiniS DS; not tested there yet |
+| Command | Claude Code | claude.ai chat, code execution on | No shell (chat without code execution, Claude Design) |
+|---|---|---|---|
+| `/minis:app` | ✔ with a live preview | ✔ builds in a cloud sandbox and returns a zip plus desktop, mobile and dark screenshots; no live preview (tested 2026-12-04) | ✘ explains how to get set up and which components fit |
+| `/minis:page-to-figma` | ✔ | ✘ needs Claude in Chrome on the live page | ✘ |
+| `/minis:figma-docs` | ✔ | Only with the Figma connector on and edit access to MiniS DS; not tested yet | Same as left; not tested yet |
 
 ## Update
 
@@ -103,3 +103,4 @@ repo or the plugin; the Slevomat name and marks are not covered by the MIT licen
 |---|---|---|
 | 0.1.0 | 2026-11-26 | `/minis:app`, `/minis:figma-docs`, `/minis:page-to-figma` |
 | 0.1.1 | 2026-11-30 | Same commands; each checks for its tools first and stops with a clear message where they're missing (claude.ai chat, Claude Design) |
+| 0.1.2 | 2026-12-04 | `/minis:app` also runs in claude.ai chat with code execution (cloud sandbox: zip + screenshots, no live preview); docs table corrected |

@@ -20,10 +20,10 @@ This skill works in **Claude Code** only. It needs all three, and checks them be
 If any is missing, **stop** before opening the page and tell the user which one, in their
 language, and how to get it:
 
-- **No shell** → you are in claude.ai chat, Claude Design or similar. The skill needs Claude Code
+- **No shell** → you are in claude.ai chat without code execution, Claude Design or similar. The skill needs Claude Code
   on their computer: sign in with the Slevomat claude.ai account, then run
   `claude plugin marketplace add --claudeai claudeai-slevomat-claude-marketplace` and `claude plugin install minis@claudeai-slevomat-claude-marketplace`.
-- **No Claude in Chrome** → install the extension and connect it to Claude Code. The in-app browser
+- **No Claude in Chrome** → this is also the case in claude.ai chat with code execution, where a shell exists but the user's Chrome doesn't. Install the extension and connect it to Claude Code. The in-app browser
   can't open slevomat.cz (Cloudflare check).
 - **No Figma** → `claude mcp add --transport http figma https://mcp.figma.com/mcp --scope user`,
   with edit access to MiniS DS.

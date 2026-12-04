@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-04
 
+### Plugin — `minis` 0.1.2: `/minis:app` also runs in claude.ai chat with code execution
+
+- Tested 2026-12-04: in claude.ai chat with code execution, `/minis:app` cloned the repo, scaffolded and built a prototype in the cloud sandbox, and returned a zip plus desktop, mobile (390 px) and dark-mode screenshots. The 0.1.1 docs said chat was ✘; that was too strict.
+- `app` skill, Step 0 now has three cases: Claude Code (as before), a shell in a cloud sandbox (go on: tell the user they get files and screenshots, not a live preview; check with a headless browser instead of the Browser pane; a blocked esm.sh, which the scaffolded page loads Lit from, is expected, so check against a local copy of Lit and leave the project files unchanged), and no shell (stop and explain). Its description says so.
+- `page-to-figma` Step 0 notes that chat with code execution has a shell but no Claude in Chrome, so it still stops there.
+- "Where each command works" table (plugin README, Storybook Vibe Coding Guide) now has three columns: Claude Code, claude.ai chat with code execution, no shell. Same line in `docs/ai-prompts/index.md`.
+- Version `0.1.1` → `0.1.2`, tag `minis--v0.1.2`. It reaches people once the catalog entry in `slevomat/claude-marketplace` moves to that tag.
+
 ### Deal Card, Sale Label, Price Label — Figma cleanup
 
 - **Figma Deal Card** (`5495:768`): 28 variants → 3. `Card usage` renamed `Usage` (matches `usage`); `Content` replaced by `Width` = `wide | narrow` (the code's 400px container query; the two carousels merged); `Type` replaced by a `Sale label` boolean plus the exposed `_Sale Label` / `_Price Label` instances, where the label content is picked. The "Firts" / "Urgen" typos went with `Type`. Instances of the removed variants in other files need a manual swap after publishing.

@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-04 (Deal Card Figma cleanup, labels moved into MiniS) -->
+      <!-- 2026-12-04 (minis 0.1.2: /minis:app in claude.ai chat; Deal Card Figma cleanup, labels moved into MiniS) -->
       <div class="cl-heading">
         <h2 id="2026-12-04" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-04</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-04">
@@ -586,6 +586,14 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.1.2: <code>/minis:app</code> also runs in claude.ai chat with code execution</h3>
+      <ul>
+        <li>Tested: in claude.ai chat with code execution, <code>/minis:app</code> built a prototype in the cloud sandbox and returned a zip plus desktop, mobile and dark-mode screenshots. The 0.1.1 docs called chat ✘; that was too strict.</li>
+        <li><code>app</code> skill: Step 0 now tells three cases apart. Claude Code as before; a cloud sandbox goes on, says the user gets files rather than a live preview, checks with a headless browser and treats a blocked esm.sh as expected; with no shell it stops and explains.</li>
+        <li>The "Where each command works" table has three columns: Claude Code, claude.ai chat with code execution, no shell.</li>
+        <li>Version 0.1.1 → 0.1.2, tag <code>minis--v0.1.2</code>; it reaches people once the catalog entry moves to that tag.</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Deal Card, Sale Label, Price Label — Figma cleanup</h3>
       <ul>
@@ -2683,11 +2691,11 @@ claude plugin install minis@claudeai-slevomat-claude-marketplace</code></pre>
       <h4>Where each command works</h4>
       <p>The catalog lists the plugin in claude.ai chat and Claude Design too, but the commands are built for <strong>Claude Code</strong>. Each one checks for its tools first; where they're missing, it says what's needed and stops.</p>
       <table style="width:100%;border-collapse:collapse;margin:1rem 0">
-        <thead><tr style="background:var(--color-surface-faded,#f1f3f5)"><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">Command</th><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">Claude Code</th><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">claude.ai chat / Claude Design</th></tr></thead>
+        <thead><tr style="background:var(--color-surface-faded,#f1f3f5)"><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">Command</th><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">Claude Code</th><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">claude.ai chat, code execution on</th><th style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top;text-align:left">No shell (chat without code execution, Claude Design)</th></tr></thead>
         <tbody>
-          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:app</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘ needs a local checkout, a shell, pnpm and a dev server</td></tr>
-          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:page-to-figma</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘ needs Claude in Chrome on the live page and a shell</td></tr>
-          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:figma-docs</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Only with the Figma connector on; not tested there yet</td></tr>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:app</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ with a live preview</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ builds in a cloud sandbox, returns a zip plus desktop, mobile and dark screenshots; no live preview</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘ explains how to get set up</td></tr>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:page-to-figma</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘ needs Claude in Chrome on the live page</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘</td></tr>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:figma-docs</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Only with the Figma connector on; not tested yet</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Same; not tested yet</td></tr>
         </tbody>
       </table>
 
