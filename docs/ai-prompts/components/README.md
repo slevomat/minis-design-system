@@ -7,6 +7,7 @@ Individual UI components for building interfaces. Every component has a full AI-
 - [Action Row](./action-row.md) - Interactive list row for vertical menus and filters (label · icon · checkbox + optional counter)
 - [Alert](./alert.md) - Contextual feedback: notice, success, error, warning
 - [Badge](./badge.md) - Decorative scalloped seal badge with a white checkmark; three color variants
+- [Illustration](./illustration.md) - **Beta.** Static Slevomat illustration, 16 pieces, optional brand cog
 - [Button](./button.md) - Primary actions, variants, sizes, icon support, counter pill
 - [Card Grid](./card-grid.md) - Responsive grid layouts: navigation (featured), navigation-small (uniform), photogallery (asymmetric)
 - [Checkbox](./checkbox.md) - Binary selection input with checked / unchecked states and hover

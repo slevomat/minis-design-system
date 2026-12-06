@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-06
+
+### Illustration — new component (beta)
+
+- **`<minis-illustration>`**: the 16 pieces of the Slevomat illustration library as a static web component — `lightbulb`, `map`, `compass`, `heart`, `heart-blue`, `coins`, `suitcase`, `bell`, `calendar`, `gift`, `lock`, `no-internet`, `feedback`, `cart`, `email`, `rate-app`. Attributes `name`, `size` (`sm` 64 · `md` 96 default · `lg` 120 · `xl` 224 px, the in-app sizes from the illustration rules), `cog` (`none` default · `centred` · `top`), `label` (empty = decorative).
+- The drawings are the library components' SVG exports (illustration file, frame `2414:1295`), cleaned by `packages/components/scripts/illustration-svg.py`; the cog is the brand cog vector from MiniS DS. Centred-cog offsets and cog-on-top positions are the ones measured in Figma.
+- The cog takes the `-95` tint of the piece's main colour: `--color-yellow-95`, `--color-blue-95`, `--color-red-95` or `--color-green-95`. CSS custom properties `--illustration-size` and `--illustration-cog-color` (component-level overrides, no new tokens).
+- Static only — the approved animations come to code later. New pieces only through `/minis:illustration` and the illustration designer's approval.
+- Code Connect: `illustration.figma.ts` maps each of the 16 library components (kept valid for a possible plan upgrade).
+- Docs: `docs/ai-prompts/components/illustration.md`, new foundation page `docs/ai-prompts/illustrations.md`; Storybook Components → Brand → Illustration.
+
 ## 2026-12-04
 
 ### Deal Card, Promo Card — equal heights in a row
