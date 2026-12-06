@@ -172,3 +172,8 @@ The plugin was loaded from `plugins/minis` into a running session (mods folder l
 5. **Minimum Claude Code version.** The hooks module format needs a recent Claude Code (tested 2.1.335;
    2.1.175's validator rejects it). Does an old client still load the plugin's skills? Check on one, and
    say the minimum version in the plugin README.
+   **Checked 2026-12-06 on 2.1.175** (`--plugin-dir plugins/minis --debug-file`): it logs
+   `Failed to load hooks for minis` / `hook-load-failed`, registers no hooks, and still loads all 6 skills,
+   so `/minis:*` commands work and only the live coach is missing. Not checked: whether `/plugin` shows the
+   error to the user, and which version first accepts `modules`. The release itself needs a current CLI,
+   because `claude plugin validate` and `tag` fail on the old one. Still open: the exact minimum version.
