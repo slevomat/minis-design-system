@@ -184,7 +184,8 @@ Current plans:
   `docs/ai-prompts/patterns/` (feedback, content states, forms, price and discount, urgency without dark patterns…),
   each grounded in production, then `/minis:pattern` in the plugin. Docs first, skill second.
 - `todo-plans/034-illustration-skills.md` — the illustration designer's drawing and motion skills as
-  `/minis:illustration` and `/minis:animate` (new pieces only as proposals the designer approves), a static
+  `/minis:illustration` and `/minis:animate` (new pieces only as proposals the designer approves: users draw in their
+  own Figma file, design-system owners in a MiniS DS proposals section), a static
   `<minis-illustration>`, motion in code later.
 
 ## Changelog rules

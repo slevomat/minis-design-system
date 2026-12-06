@@ -3,7 +3,7 @@ id: 034
 title: Illustrations and animation — /minis:illustration, /minis:animate and <minis-illustration>
 status: draft
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 owner: unassigned
 ---
 
@@ -27,12 +27,20 @@ Nothing of it exists in code: no component, no assets, no `docs/ai-prompts` page
 
 ## Constraints
 
-- **New or changed illustrations are pull requests, never direct edits.** Claude draws only in a
-  *Proposals* section of the illustration file, never in the library, and finishes by asking for
-  review: a Figma comment tagging the illustration designer plus a GitHub issue in this repo with
-  screenshots and the measurement gates. **Only the designer moves a piece into the library**
-  (owner's decision 2026-12-04). Figma branching is not an option: it needs the Organization plan
-  and Slevomat is on Professional.
+- **New or changed illustrations are proposals, never direct edits to the library.** There are no
+  Figma branches (Slevomat's plan has no branching, owner 2026-12-06), so a proposal is a frame plus a
+  review request, and **only the illustration designer (currently Jiří Klíma) moves a piece into the
+  library**. Where the proposal is drawn depends on who runs the skill (owner's decision 2026-12-06):
+  - **Everyone else** (most users — only design-system owners can edit MiniS DS, and the illustration
+    file belongs to the designer): Claude draws **in the user's own current Figma file**, in a section
+    `Illustration proposal — <name>`, imports 2–3 library neighbours next to it by component key for
+    comparison, and ends with a review request: a Figma comment in that file tagging the designer, plus
+    a GitHub issue in this repo with screenshots and the measurement results.
+  - **Design-system owners** (can edit MiniS DS): the proposal goes into **MiniS DS**, page
+    `↳ Illustrations` (`6486:3063`), in a separate section `Illustration proposals` beside the docs card
+    — never into the docs card or the library. Same review request.
+  The skill never writes to the illustration file (`9xKbc2sMwDZS1Tq9Thg5zu`) and never edits a library
+  component in place.
 - **The motion STYLE is fixed** (1.8 s, rigid shapes, static cog, three easing curves). The skill
   refuses to change it and says so; only the *action* of a piece changes, and the user always
   describes it — Claude never invents choreography.
@@ -51,7 +59,7 @@ Nothing of it exists in code: no component, no assets, no `docs/ai-prompts` page
 | One skill or two | Two: `/minis:illustration` (drawing) and `/minis:animate` (motion), as the designer split them |
 | Where they work | Claude Code and claude.ai chat — anywhere the Figma tools are. `/minis:animate`'s video check needs ffmpeg: Claude Code, or chat with code execution; without a shell it stops before the check and says so |
 | Language | Translated to English; Claude answers in the user's language |
-| Review flow | Proposals section + Figma comment + GitHub issue; only the designer merges into the library |
+| Review flow | Proposal frame + Figma comment + GitHub issue; only the designer merges into the library. Users draw in their own file; design-system owners in MiniS DS → `↳ Illustrations` → section `Illustration proposals` (2026-12-06, replaces "Proposals section of the illustration file") |
 | This release | Both skills, `docs/ai-prompts/illustrations.md`, and a **static** `<minis-illustration>` (16 names × 3 versions, sizes 224/120/96/64, cog colour from `--color-{blue,yellow,red,green}-95`). Motion in code comes later |
 | Machine-specific parts | Windows ffmpeg path, Pastelka, the designer's `ilustrace-web` build and memory are removed or kept as designer-only notes |
 | Design coach | A separate tool (Claude Code mods) that gives users recommendations, including how to use illustrations; asked of the parent session on 2026-12-04, its own plan. It points to these skills and docs, it doesn't copy them |
@@ -72,6 +80,12 @@ Nothing of it exists in code: no component, no assets, no `docs/ai-prompts` page
   Cog on top: cog 360 at x 20 (lock x 12), y 0; drawing at 0,57.
 - Cog colour: yellow-95 — lightbulb, compass, coins, bell, lock, email; blue-95 — heart blue,
   suitcase, calendar, no internet, feedback, cart, rate app; red-95 — heart, gift; green-95 — map.
+- **The illustration library is published.** The instances on the MiniS DS card are remote, with the same
+  keys as the components in the illustration file, so a user's file can import them
+  (`figma.importComponentByKeyAsync(key)`) as neighbours for comparison. Keys are in the skill's
+  `references/library.md`.
+- MiniS DS page `↳ Illustrations` is `6486:3063`; it holds only the docs card (2026-12-06). The cog on the
+  card is a plain vector whose fill is bound to a Mini*S variable.
 - The yellow `.message` on the Figma card renders in a monospace font (missing `.docs/*` style).
 
 ## Phases
@@ -100,4 +114,5 @@ Nothing of it exists in code: no component, no assets, no `docs/ai-prompts` page
 3. Motion export format for code (phase 6): Lottie (designer exports by hand today) or sampled JSON?
 4. The three conflicts the designer left open (short "arrival" versions, cog arriving first,
    colour changes via overlay) — keep as open points inside `/minis:animate` until he decides.
-5. Do everyone's Slevomat accounts have edit access to the illustration file's Proposals section?
+5. ~~Edit access to a Proposals section in the illustration file~~ — answered 2026-12-06: users draw in their own file, design-system owners in MiniS DS.
+6. CLAUDE.md says Slevomat's Figma plan is Professional (why Code Connect publishing was impossible); the owner said Organization on 2026-12-06. If it is Organization, Code Connect publishing (CLAUDE.md → "Plan limitation") may be worth re-checking.
