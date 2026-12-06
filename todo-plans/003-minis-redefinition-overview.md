@@ -3,7 +3,7 @@ id: 003
 title: Mini*S redefinition — overview of the rollout and every plan in it
 status: draft
 created: 2026-11-13
-updated: 2026-11-26
+updated: 2026-12-06
 owner: Lexislav
 ---
 
@@ -424,6 +424,8 @@ Status as of 2026-11-20. "Open" counts unticked phase checkboxes.
 | 030 | Layout guides | draft | 17 / 20 | phases 1, 3, 4 done and merged 2026-11-26 (PR #32); phase 6 Figma page templates built 2026-11-27 (six templates, Layout-mode driven, exporter 1.3.2 skips `figma-only/`); open: page-to-figma filling templates (exporter 1.3.2 merged and its first export checked 2026-11-27), footer / breadcrumbs / mobile TopBar, phase 5 hand-over |
 | 031 | Production page → Figma (with findings frames: missing in Mini*S, conflicts) | draft | 5 / 7 | homepage pilot rebuilt and documented, skill `minis-page-to-figma` written; designer review of the rebuild and the findings-card template still to do; listings and deal detail next |
 | 032 | Logged-in page layouts (nice to have) | draft | 0 / 6 | not scheduled; split from 030 phase 2 on 2026-11-27; code-only pass first, live measurement only with the owner's sign-in |
+| 033 | Design patterns, then `/minis:pattern` | draft | 0 / ? | grounded in production (031, 017) |
+| 034 | Illustrations and animation — `/minis:illustration`, `/minis:animate`, static `<minis-illustration>` | draft | 1 / 7 | the illustration designer as reviewer of every proposal; motion export format for code (phase 6) |
 
 **The three blockers that hold most of the rest:**
 
