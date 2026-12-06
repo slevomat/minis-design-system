@@ -121,7 +121,7 @@ assets. In Figma scripts: writing into the illustration library, illustration fr
 - [x] **Phase 1 — Engine + illustrations set.** *(2026-12-06: `hooks/coach.ts`, `hooks/engine.ts`, `skills/coach/rules/`; 11 tests.)* Schema, detectors, the hooks module, the illustrations
       rule set, `claude plugin test` tests, `claude plugin validate`.
 - [x] **Phase 2 — `/minis:coach` skill** reading the same data, with a tool check.
-- [x] **Phase 3 — Docs.** *(2026-12-06, minis 0.3.0; the Figma READ-ME card still to do.)* Plugin README (commands, "Where each command works", how the coach behaves
+- [x] **Phase 3 — Docs.** *(2026-12-06, minis 0.3.0, including the Figma READ-ME card `6136:146`.)* Plugin README (commands, "Where each command works", how the coach behaves
       and how to turn it off), `docs/ai-prompts/index.md`, the illustrations page, the Storybook Vibe
       Coding Guide → Skills, both changelogs ("Plugin"), plugin version.
 - [x] **Phase 4 — Live test** *(2026-12-06, below)* in a Claude Code session: edit a prototype with two illustrations and a cog
