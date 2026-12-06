@@ -426,7 +426,7 @@ Status as of 2026-11-20. "Open" counts unticked phase checkboxes.
 | 032 | Logged-in page layouts (nice to have) | draft | 0 / 6 | not scheduled; split from 030 phase 2 on 2026-11-27; code-only pass first, live measurement only with the owner's sign-in |
 | 033 | Design patterns, then `/minis:pattern` | draft | 0 / ? | grounded in production (031, 017) |
 | 034 | Illustrations and animation — `/minis:illustration`, `/minis:animate`, static `<minis-illustration>` | draft | 1 / 7 | the illustration designer as reviewer of every proposal; motion export format for code (phase 6) |
-| 035 | Design coach — advice after edits and Figma writes, `/minis:coach`; absorbs 026 | draft | 0 / 7 | owner decisions 2026-12-06 (in the plugin, edit hook + toast + skill, panel later); `tokens` set waits on 011 / 013 like 026 did |
+| 035 | Design coach — advice after edits and Figma writes, `/minis:coach`; absorbs 026 | draft | 4 / 3 | owner decisions 2026-12-06 (in the plugin, edit hook + toast + skill, panel later); phases 1–4 done 2026-12-06 (minis 0.3.0, live-tested); `tokens` set waits on 011 / 013 like 026 did |
 
 **The three blockers that hold most of the rest:**
 

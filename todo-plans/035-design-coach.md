@@ -118,13 +118,13 @@ assets. In Figma scripts: writing into the illustration library, illustration fr
 
 ## Phases
 
-- [ ] **Phase 1 — Engine + illustrations set.** Schema, detectors, the hooks module, the illustrations
+- [x] **Phase 1 — Engine + illustrations set.** *(2026-12-06: `hooks/coach.ts`, `hooks/engine.ts`, `skills/coach/rules/`; 11 tests.)* Schema, detectors, the hooks module, the illustrations
       rule set, `claude plugin test` tests, `claude plugin validate`.
-- [ ] **Phase 2 — `/minis:coach` skill** reading the same data, with a tool check.
-- [ ] **Phase 3 — Docs.** Plugin README (commands, "Where each command works", how the coach behaves
+- [x] **Phase 2 — `/minis:coach` skill** reading the same data, with a tool check.
+- [x] **Phase 3 — Docs.** *(2026-12-06, minis 0.3.0; the Figma READ-ME card still to do.)* Plugin README (commands, "Where each command works", how the coach behaves
       and how to turn it off), `docs/ai-prompts/index.md`, the illustrations page, the Storybook Vibe
       Coding Guide → Skills, both changelogs ("Plugin"), plugin version.
-- [ ] **Phase 4 — Live test** in a Claude Code session: edit a prototype with two illustrations and a cog
+- [x] **Phase 4 — Live test** *(2026-12-06, below)* in a Claude Code session: edit a prototype with two illustrations and a cog
       at `sm`, check the note, the toast, and the once-per-file rule; a `use_figma` call on the library.
 - [ ] **Phase 5 — Side panel (todo, owner 2026-12-06).** A pane listing this session's notes per file, with
       the rule, the source and the command; opened from `/minis:coach panel` or a toast.
@@ -132,6 +132,25 @@ assets. In Figma scripts: writing into the illustration library, illustration fr
       component that the registry already has. Needs 011's config runnable on one file and 013's registry;
       until then a regex-based subset with the same wording 025 settles.
 - [ ] **Phase 7 — More sets:** layout (030), patterns (033) once their pages exist.
+
+## Live test (2026-12-06, Claude Code 2.1.335, desktop app)
+
+The plugin was loaded from `plugins/minis` into a running session (mods folder link) and used for real:
+
+- **Write** of an offline screen with two illustrations, `size="large"`, a cog at `sm` and a 3 s infinite
+  animation → one note with 7 findings, attached after the tool result. ✔
+- **Edit** of the same file → no note (each rule once per file per session). ✔ Adding confetti in a later
+  edit → one new note for that rule only. ✔
+- **`use_figma`** (read-only, MiniS DS) → the note arrived, so the Figma path is wired. ✔
+- **Two false positives found and fixed** (commit after the test, regression tests added): the cog rule
+  matched from a `cog=` attribute across the HTML to an unrelated CSS `animation`; and the cog and library
+  rules fired on a read-only Figma script. Now: a cog selector or an animated `<minis-illustration>` that
+  has a cog; Figma rules need a script that writes.
+- **Not seen by Claude:** the toast itself (the person sees it; the hook calls `$.ui.toast` once per noted
+  edit, checked in the tests). The owner to confirm how it reads (question 1).
+- **Older Claude Code:** the terminal CLI here is 2.1.175; its `claude plugin validate` rejects
+  `hooks/hooks.json` (`{ "modules": [...] }`), and it couldn't be run headless to see whether the skills
+  still load. Release validation must use a current Claude Code (README, CLAUDE.md).
 
 ## Dependencies
 
@@ -142,10 +161,14 @@ assets. In Figma scripts: writing into the illustration library, illustration fr
 ## Open questions
 
 1. **Toast or not in claude.ai/desktop?** The desktop app draws toasts; check that one per edit isn't
-   too much in practice (phase 4), else only on the first note per file.
+   too much in practice (phase 4), else only on the first note per file. *Built: one toast per edit that
+   has new notes; the owner to judge it in use.*
 2. **Turning it off.** A `userConfig` option (`coach: on | quiet | off`) in the plugin, or is
    uninstalling the plugin enough? Proposed: the option, default `on`.
 3. **The proposal rule's source.** The Figma card doesn't state it; it lives in
    `docs/ai-prompts/illustrations.md` and the `/minis:illustration` skill. Add a line to the card so all
    rules have one source?
 4. **026's open questions** (Latte parsing, production use, noise, auto-fix) move to phase 6 unchanged.
+5. **Minimum Claude Code version.** The hooks module format needs a recent Claude Code (tested 2.1.335;
+   2.1.175's validator rejects it). Does an old client still load the plugin's skills? Check on one, and
+   say the minimum version in the plugin README.
