@@ -132,6 +132,86 @@ assets. In Figma scripts: writing into the illustration library, illustration fr
       component that the registry already has. Needs 011's config runnable on one file and 013's registry;
       until then a regex-based subset with the same wording 025 settles.
 - [ ] **Phase 7 — More sets:** layout (030), patterns (033) once their pages exist.
+- [ ] **Next phases come from the backlog below**, in the order the owner picks.
+
+## Backlog — ideas (2026-12-06, not scheduled)
+
+The owner's priority: **guide people through contributing to Mini*S, and through using it properly on
+each platform.** These are ideas, not commitments. Each one becomes a phase only when the owner picks it.
+Every idea keeps the coach's rules: advice only, rule text quoted from one source, and it points to the
+command or plan that does the work.
+
+### A. Contribution: reuse, extend, or register as Local (plan 005, 013, 021)
+
+1. **"Does this already exist?"** When someone starts something new, the coach stops them before they
+   build a second copy: a new `@customElement` or component folder, a new Latte partial, or a
+   `createComponent` in Figma. It names the nearest existing piece and quotes 005's path: use it → extend
+   it with a variant or tokens, and flag the gap → only then build new as Local. Until the registry (013)
+   exists, it searches `docs/ai-prompts/components/` and `packages/components/src/index.ts`.
+2. **Near-copy warning.** A new name or structure that resembles an existing component (`my-card`,
+   `deal-tile`, a hand-rolled header bar) → "extend `<minis-deal-card>` with a variant, don't fork it";
+   a hand-rolled header → `<minis-topbar>`.
+3. **Contribution checklist in this repo.** At the end of a turn that touched a component, one note
+   listing what is still missing: the three files plus `.figma.ts`, the `index.ts` export, the
+   `docs/ai-prompts/components/` page, both changelogs, the Storybook dev-resource link in Figma. Source:
+   CLAUDE.md. It needs a per-turn review (C1), and this repo has everything it needs today.
+4. **Token changes go through the procedure.** A hand edit of `tokens.css`, `tokens.json` or a
+   typography value → "use the `minis-token-update` skill". Also: heritage values stay unchanged (001),
+   there is no `-default` in a name and no bare `--spacing-{n}`, and every token change is logged in both
+   changelogs.
+5. **Register what was built.** After new work in a sandbox prototype (`/minis:app`, plan 006), the
+   coach offers the Local registry entry and the "flag the gap" text, ready to paste. Needs 013.
+6. **`/minis:coach contribute`: a guided walk on request.** What are you adding → search → extend or
+   new → which files and docs → who decides (the tiers Local / Recipe / Core, the monthly review, 021).
+   It works in claude.ai and Claude Design too, because it is a skill reading the same data.
+7. **Contributing in Figma.** A `use_figma` write that adds a component or variable in MiniS DS outside
+   the proposal flow → the naming rules (Figma `Size` names = code `size` values; no `default`
+   segment), "add a docs card with `/minis:figma-docs`", and the Storybook link once code exists.
+
+### B. Using Mini*S properly on each platform (plan 014, 025, 023, 029)
+
+The coach works out the platform from the file (extension and path) or the tool call, and applies that
+platform's set. Shared rules come from 014's `common.md`; platform rules come from its pages.
+
+1. **Web components and vibe apps: the most useful next set.** Every source exists today
+   (CLAUDE.md, `principles.md`, the component docs), and most checks are regex:
+   - the page background is `var(--color-background)`;
+   - the page opens with `<minis-topbar>` (`web` or `vibe-apps` + `app-name`);
+   - on a Slevomat web page the main nav appears exactly once, at the top;
+   - `size` uses `sm`/`md`/`lg`, never `small`/`large`;
+   - `disabled` → an explanation with `<minis-alert>` instead;
+   - borders wrap, separators divide;
+   - dark mode only via `data-mode="dark"`, and never link `dark.css`;
+   - no hex or px where a token exists;
+   - no `var(--a, 1px 2px)` fallbacks.
+2. **Latte and Stylus (production).** The heritage → Mini*S token map, recipes through `{embedTemplate}`
+   plus KSS (023), icons via the webfont (028), no web components in Nette templates (if 014 decides so).
+   The coach can't run in Copilot, so this set's text is also **generated into the Copilot instructions
+   and `AGENTS.md`** (025). The rule data stays the one source; the hook is only one of its readers.
+3. **Figma.** Bound variables instead of raw colours and numbers, text styles instead of raw fonts,
+   library instances instead of detached copies, Size variant names that match code. These are checked on
+   `use_figma` writes, and in `/minis:coach` on a frame.
+4. **"How do I do X on platform Y?"** `/minis:coach` answers from that platform's porting page and says
+   where platforms differ and which side wins (014's reference/conflict rule).
+5. **Known divergences.** When someone touches a value where platforms disagree, the coach warns. One
+   example is the brand heading weight: 700 in Figma and production, 400 in Mini*S (014, question 5).
+   The list lives with 014; the coach only reads it.
+6. **Mobile** (029): later, once there are mobile outputs.
+
+### C. Coach mechanics these ideas need
+
+1. **Per-turn review** (`turn.complete`): one note per turn over everything the turn changed, for
+   checklist rules (A3) that need the whole change rather than one edit.
+2. **Platform in the scope.** Add `scope.platforms` to `RuleSet`, so one file can belong to the web set
+   and the shared set without the sets repeating each other.
+3. **Rule export to text** for Copilot, `AGENTS.md` and claude.ai Projects. It is generated, never
+   hand-copied (025).
+4. **On / quiet / off** (open question 2), which matters more as the sets grow.
+5. **Local counts of which rules fire most.** They are kept on the person's machine, and that person
+   shares them as input to the monthly review (021) if they choose. Nothing is sent anywhere.
+
+**Proposed order:** B1 (works today, covers the most people) → A3 + C1 (contributors in this repo) → A1,
+A2 and A4 → A6 → the rest, which waits on 013 (registry), 014 (porting pages) and 023 (recipes).
 
 ## Live test (2026-12-06, Claude Code 2.1.335, desktop app)
 
