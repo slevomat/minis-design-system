@@ -33,6 +33,8 @@ This reads the catalog through claude.ai, so you need no GitHub access. Start a 
 | `/minis:app` | Beta | Anyone prototyping | Scaffolds an app or prototype on the Mini*S web components, picks the topbar variant, builds the screens from the component docs, checks the result in a browser (desktop, mobile, dark) | A checkout of this repo (the skill offers to clone it), Node 20+, pnpm |
 | `/minis:figma-docs` | Beta | Design-system team | Writes and updates the documentation cards in the MiniS DS Figma file from the internal docs kit | Figma MCP, edit access to the MiniS DS file |
 | `/minis:page-to-figma` | Beta | Design-system team, designers | Rebuilds a live slevomat.cz page in the MiniS DS Figma file from Mini*S library instances and bound variables (1280 / 768 / 375), with findings cards beside it: what Mini*S is missing, where it conflicts with production. `/minis:page-to-figma / skip-audit` = rebuild only. Read-only on production. Plan 031 | Claude in Chrome connected (the in-app browser can't open slevomat.cz), Figma MCP with edit access to MiniS DS |
+| `/minis:illustration` | Beta | Anyone needing an illustration; the illustration designer | Draws a new piece for the Slevomat illustration set (empty states, offline, onboarding, bottom sheets) so it matches the 16 in the library: contour, light, gloss, Mini*S token palette, size. Measures it against library neighbours and hands it in as a **proposal**: drawn in your own Figma file (design-system owners: a proposals section in MiniS DS), with a ready Figma comment and GitHub issue for the illustration designer, who alone moves it into the library. Plan 034 | Figma MCP or connector, the Slevomat Illustration library enabled in your file |
+| `/minis:animate` | Beta | The illustration designer, design-system owners | Animates an illustration in Figma Motion in the fixed style (1.8 s, last frame = the static drawing, rigid shapes, static cog), on a copy, after asking you what it should do; checks it on video and hands it in as a proposal. Plan 034 | Figma MCP or connector; ffmpeg in a shell for the video check |
 
 You can also just describe the task ("build me an app for refund requests"); Claude picks the skill
 from its description. Options go after the command: `/minis:app a refund-requests admin tool`, `/minis:page-to-figma /cestovani skip-audit`.
@@ -52,6 +54,8 @@ checks for its tools first; where they're missing, it says what's needed and sto
 | `/minis:app` | ✔ with a live preview | ✔ builds in a cloud sandbox and returns a zip plus desktop, mobile and dark screenshots; no live preview (tested 2026-12-04) | ✘ explains how to get set up and which components fit |
 | `/minis:page-to-figma` | ✔ | ✘ needs Claude in Chrome on the live page | ✘ |
 | `/minis:figma-docs` | ✔ | Only with the Figma connector on and edit access to MiniS DS; not tested yet | Same as left; not tested yet |
+| `/minis:illustration` | ✔ | ✔ with the Figma connector on; the review issue as text unless `gh` is set up; not tested yet | ✔ with the Figma connector on (no shell needed; the issue is handed over as text); not tested yet |
+| `/minis:animate` | ✔ | Builds with the Figma connector on; the video check needs ffmpeg in the sandbox; not tested yet | Builds, but stops before the video check and says so |
 
 ## Update
 
@@ -71,9 +75,9 @@ phase 7).
 
 ## Inside this repo: `/minis-app` and friends still work
 
-`.claude/skills/minis-app`, `minis-figma-docs` and `minis-page-to-figma` are symlinks to the plugin's
-skill folders, so `/minis-app`, `/minis-figma-docs` and `/minis-page-to-figma` keep working here without
-an install. They are transition names: use the `/minis:` ones going forward. Don't copy a skill into
+`.claude/skills/minis-app`, `minis-figma-docs`, `minis-page-to-figma`, `minis-illustration` and
+`minis-animate` are symlinks to the plugin's skill folders, so `/minis-app`, `/minis-figma-docs`,
+`/minis-page-to-figma`, `/minis-illustration` and `/minis-animate` keep working here without an install. They are transition names: use the `/minis:` ones going forward. Don't copy a skill into
 `~/.claude/skills/` any more; a copy goes stale on the first token change.
 
 ## Working on the plugin
@@ -133,3 +137,4 @@ repo or the plugin; the Slevomat name and marks are not covered by the MIT licen
 | 0.1.0 | 2026-11-26 | `/minis:app`, `/minis:figma-docs`, `/minis:page-to-figma` |
 | 0.1.1 | 2026-11-30 | Same commands; each checks for its tools first and stops with a clear message where they're missing (claude.ai chat, Claude Design) |
 | 0.1.2 | 2026-12-04 | `/minis:app` also runs in claude.ai chat with code execution (cloud sandbox: zip + screenshots, no live preview); docs table corrected |
+| 0.2.0 | 2026-12-06 | New: `/minis:illustration` and `/minis:animate` — illustrations and their animation as proposals the illustration designer approves (users in their own Figma file, design-system owners in MiniS DS) |
