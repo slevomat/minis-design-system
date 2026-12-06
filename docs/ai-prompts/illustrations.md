@@ -10,6 +10,9 @@ The picture only accompanies; the text and the button carry the message.
   docs card in MiniS DS (page `↳ Illustrations`, `6486:3063`).
 - **New pieces and motion:** `/minis:illustration` and `/minis:animate` from the `minis` plugin —
   always as proposals the illustration designer approves (below).
+- **Advice while you build:** the design coach (`/minis:coach`, plan 035) checks screens and Figma
+  writes against these rules. Its copy of them is `plugins/minis/skills/coach/rules/illustrations.ts`,
+  quoted from the Figma card; when a rule changes, change the card, this page and that file together.
 
 ---
 

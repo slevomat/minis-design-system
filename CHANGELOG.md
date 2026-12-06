@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-06
 
+### Plugin — `minis` 0.3.0: the design coach (`/minis:coach`)
+
+- **Design coach** (beta, plan 035): Mini*S design advice while you work. A hooks module in the plugin (`hooks/coach.ts`, Claude Code function hooks) checks every `Edit` / `Write` and every `use_figma` call against the rule sets. When a rule applies, Claude gets a short note after the tool result (the rule quoted from its source, what was seen, the fix, the command that does the work) and the person gets one toast. Advice, never a block; each rule once per file per session; silent on files no rule set covers.
+- **`/minis:coach`** (beta): the same rules on request — reviews a screen, file, diff, Figma frame or pasted snippet and answers what to change, what's fine and which command to use. A skill, so it also works in claude.ai chat and Claude Design (no live coach there).
+- **First rule set: illustrations**, quoted from the Figma card "Illustrations docs" (MiniS DS `6490:1026`, read 2026-12-06) and `docs/ai-prompts/illustrations.md`: one per screen, sizes 224 / 120 / 96 / 64, cog rules, no illustrations in list rows or cards, no recolouring or stretching, motion (once, 1.8 s, no loop, a static cog, Reduce Motion), proposals only. It points to `/minis:illustration` and `/minis:animate` instead of repeating them.
+- Rule sets are data (`skills/coach/rules/<set>.ts`, shape in `schema.ts`), read by both the hook and the skill, so later sets plug in the same way: tokens (absorbs plan 026), layout (030), patterns (033). A side panel is a later phase.
+- Needs a current Claude Code (tested on 2.1.335): older CLIs don't know the hooks module format, and `claude plugin validate` must run on a current one. Tests: `claude plugin test plugins/minis` (7). The root `tsconfig.json` excludes the plugin's `hooks/`, `tests/` and `types/`.
+- Plugin README (commands, "Where each command works", "The design coach"), `README.md`, `docs/ai-prompts/index.md`, `docs/ai-prompts/illustrations.md` and Storybook Vibe Coding Guide → Skills updated. Symlink `.claude/skills/minis-coach` (transition name `/minis-coach`).
+- Version `0.2.0` → `0.3.0`. It reaches people once the catalog entry in `slevomat/claude-marketplace` moves to tag `minis--v0.3.0`.
+
 ### Plugin — `minis` 0.2.0: `/minis:illustration` and `/minis:animate`
 
 - **`/minis:illustration`** (beta): draws a new piece for the Slevomat illustration set from the illustration designer's rules (400 × 400 canvas, 6 px tonal contour, gloss, rim light, Mini*S tokens only, optical size B ≈ 284), measured against 2–3 library neighbours with `scripts/measure.js`. Every new or changed piece is a **proposal**: anyone draws in their own Figma file (no branches on the Organization plan, and only design-system owners can edit MiniS DS); design-system owners draw in MiniS DS → `↳ Illustrations` → section `Illustration proposals`. It ends with a review request — a note on the canvas, a ready Figma comment for the illustration designer (currently Jiří Klíma), and a GitHub issue after the user agrees. Only the designer moves a piece into the library.
