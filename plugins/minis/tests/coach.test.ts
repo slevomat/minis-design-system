@@ -131,3 +131,67 @@ test('a refused call gets no note', async ($, on) => {
   expect(ran.deny).toBe('no');
   expect(toasts).toEqual([]);
 });
+
+test('the cog rule fires on an animated element that has a cog, not on any cog attribute', async ($, on) => {
+  const toasts: Toasts = [];
+  const plain = `<minis-illustration name="bell" size="xl"></minis-illustration>
+<style>minis-illustration { animation: pop 1.8s ease-out forwards; } @media (prefers-reduced-motion: reduce) { minis-illustration { animation: none; } }</style>`;
+  const withCog = plain.replace('size="xl"', 'size="xl" cog="centred"');
+  const cogClass = `<minis-illustration name="bell" size="xl" cog="centred"></minis-illustration>
+<style>.illustration-cog { animation: spin 1s linear; }</style>`;
+  engine(on, { '/a/plain.html': plain, '/a/cog.html': withCog, '/a/class.html': cogClass }, toasts);
+
+  const quiet = await $.tool.call({ tool: 'Write', file_path: '/a/plain.html', content: plain });
+  const loud = await $.tool.call({ tool: 'Write', file_path: '/a/cog.html', content: withCog });
+  const byClass = await $.tool.call({ tool: 'Write', file_path: '/a/class.html', content: cogClass });
+
+  expect(quiet.context ?? []).toEqual([]);
+  expect((loud.context ?? []).join('\n')).toContain('The cog never moves');
+  expect((byClass.context ?? []).join('\n')).toContain('The cog never moves');
+});
+
+test('the live-test screen from 2026-12-06 no longer matches the cog rule across HTML and CSS', async ($, on) => {
+  const toasts: Toasts = [];
+  const screen = `<minis-illustration name="no-internet" size="xl" cog="none"></minis-illustration><h2>Offline</h2>
+<style>minis-illustration { animation: bob 1.8s; } @media (prefers-reduced-motion: reduce) { minis-illustration { animation: none } }</style>`;
+  engine(on, { '/a/s.html': screen }, toasts);
+
+  const ran = await $.tool.call({ tool: 'Write', file_path: '/a/s.html', content: screen });
+
+  expect((ran.context ?? []).join('\n')).not.toContain('The cog never moves');
+});
+
+test('reading the illustration library is fine; changing it gets the proposal rule', async ($, on) => {
+  const toasts: Toasts = [];
+  engine(on, {}, toasts);
+
+  const read = await $.tool.call({
+    tool: 'mcp__figma__use_figma',
+    fileKey: '9xKbc2sMwDZS1Tq9Thg5zu',
+    code: "return figma.currentPage.findAll(n => n.name.startsWith('illu /')).map(n => n.name);",
+    description: 'list the pieces',
+  });
+  const write = await $.tool.call({
+    tool: 'mcp__figma__use_figma',
+    fileKey: '9xKbc2sMwDZS1Tq9Thg5zu',
+    code: "const f = figma.createFrame(); f.name = 'new piece';",
+    description: 'add a piece',
+  });
+
+  expect(read.context ?? []).toEqual([]);
+  expect((write.context ?? []).join('\n')).toContain('always a proposal');
+});
+
+test('a read-only Figma script that mentions the cog and motion stays quiet (live test 2026-12-06)', async ($, on) => {
+  const toasts: Toasts = [];
+  engine(on, {}, toasts);
+
+  const ran = await $.tool.call({
+    tool: 'mcp__figma__use_figma',
+    fileKey: 'mfiAVMWkxiBRGnegjqLMNW',
+    code: "// Read-only: the cog / motion rules on the illustration card.\nconst card = await figma.getNodeByIdAsync('6490:1026');\nreturn card.findAll(n => n.type === 'TEXT').map(n => n.characters);",
+    description: 'read',
+  });
+
+  expect(ran.context ?? []).toEqual([]);
+});

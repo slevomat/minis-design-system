@@ -37,8 +37,8 @@ export type Detector =
   | { kind: 'tag-inside'; tag: string; inside: string[]; where?: AttrFilter }
   /** A tag (matching `where`) with `near` (a regex) within `window` characters. */
   | { kind: 'tag-near'; tag: string; near: string; window: number; where?: AttrFilter }
-  /** `re` matches the file's text. */
-  | { kind: 'pattern'; re: string; flags?: string }
+  /** `re` matches the file's text (and so does `also`, when given). */
+  | { kind: 'pattern'; re: string; also?: string; flags?: string }
   /** `when` matches the file's text and `missing` does not. */
   | { kind: 'absent'; when: string; missing: string; flags?: string }
   /** A number captured by `re` (group 1 = number, group 2 = 'ms' | 's') is above `maxMs`. */

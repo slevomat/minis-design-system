@@ -20,6 +20,8 @@ const DOCS = {
 
 const TAG = 'minis-illustration';
 const HAS_COG = { attr: 'cog', notIn: ['none'], missing: 'none' };
+/** A use_figma script that changes the file: assignments, creation, removal, structure. */
+const WRITES = String.raw`\.(fills|strokes|effects|name|characters|opacity|visible)\s*=[^=]|\bcreate[A-Z]\w*\(|\.(remove|appendChild|insertChild|resize|rescale|clone|detachInstance|swapComponent|setProperties|combineAsVariants)\(|figma\.(group|flatten|union|subtract)\(`;
 /** Any animation in the file: CSS, Web Animations API, or a motion library. */
 const ANIMATES = String.raw`@keyframes|animation(-name)?\s*:|\.animate\(|lottie|rive`;
 
@@ -146,11 +148,20 @@ export const illustrations = {
       id: 'illustrations/cog-static',
       group: 'motion',
       text: 'The cog never moves, spins or pulses',
-      advice: 'Animate the drawing only; the cog stays exactly where it is, at full opacity, from the first frame.',
+      advice:
+        'Animate the drawing only; the cog stays exactly where it is, at full opacity, from the first frame. <minis-illustration> moves as a whole, cog included, so don\'t animate an element that has a cog: motion comes to code later, from /minis:animate.',
       skill: '/minis:animate',
       detect: [
-        { kind: 'pattern', re: String.raw`(cog|kolo)[\w-]*[^{};]*\{[^}]*\b(animation|transition)\s*:` },
-        { kind: 'figma', all: [String.raw`\b(cog|kolo)\b`, String.raw`keyframe|animation|motion|rotat`] },
+        // A CSS rule on a cog selector (`.cog`, `.illustration-cog`…) that animates.
+        { kind: 'pattern', re: String.raw`(^|[\s,>}])[.#]?[\w-]*(cog|kolo)[\w-]*\s*\{[^}]*\b(animation|transition)\s*:` },
+        // The whole component animates while one of them carries a cog.
+        {
+          kind: 'pattern',
+          re: String.raw`minis-illustration[^{}<>"]*\{[^}]*\b(animation(-name)?|transition)\s*:`,
+          also: String.raw`<minis-illustration[^>]*\bcog\s*=\s*["']?(centred|top)`,
+        },
+        // A Figma script that changes a cog while working on motion (reading is fine).
+        { kind: 'figma', all: [String.raw`\b(cog|kolo)\b`, String.raw`keyframe|animation|motion|rotat`, WRITES] },
       ],
     },
     {
@@ -200,7 +211,9 @@ export const illustrations = {
       detect: [
         { kind: 'path', re: String.raw`(^|/)(illustrations?|ilustrace)/.*\.(svg|png|webp|json|lottie|riv)$` },
         { kind: 'path', re: String.raw`illustration-registry\.ts$` },
-        { kind: 'figma', all: ['9xKbc2sMwDZS1Tq9Thg5zu'] },
+        // A script that changes something in the illustration library file (reading it is fine).
+        { kind: 'figma', all: ['9xKbc2sMwDZS1Tq9Thg5zu', WRITES] },
+        // Recolouring or resizing a library piece (`illu / <name>`) in any file.
         { kind: 'figma', all: [String.raw`illu /`, String.raw`\.fills\s*=|\.strokes\s*=|\.resize\(|\.rescale\(`] },
       ],
     },

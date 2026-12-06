@@ -117,7 +117,9 @@ export const detect = (detector: Detector, subject: Subject): string | undefined
     }
     case 'pattern': {
       const m = text.match(rx(detector.re, detector.flags));
-      return m ? short(m[0]) : undefined;
+      if (!m) return undefined;
+      if (detector.also !== undefined && !rx(detector.also, detector.flags).test(text)) return undefined;
+      return short(m[0]);
     }
     case 'absent':
       return rx(detector.when, detector.flags).test(text) && !rx(detector.missing, detector.flags).test(text)
