@@ -103,7 +103,7 @@ work on the plans in.
 | 023 | [The first three recipes — Latte + Stylus pairs with an AI description](023-latte-recipes.md) | `draft` | 2026-11-13 |
 | 024 | [Automatic token export — Figma to a pull request, so no copy lags](024-automatic-token-export.md) | `draft` | 2026-11-13 |
 | 025 | [AGENTS.md and the AI-doc layer — core rules for every tool, parts per environment](025-agents-md-and-ai-docs.md) | `draft` | 2026-11-13 |
-| 026 | [Rules hook — explain the broken rule while the AI is still editing](026-rules-hook.md) | `draft` | 2026-11-13 |
+| 026 | [Rules hook — explain the broken rule while the AI is still editing](026-rules-hook.md) — absorbed by 035 | `draft` | 2026-12-06 |
 | 027 | [Runtime tokens in production — CSS custom properties for themes and dark mode](027-runtime-tokens.md) | `draft` | 2026-11-13 |
 | 028 | [Icons — one path from the Figma library to the production webfonts](028-icons-to-production.md) | `draft` | 2026-11-13 |
 | 029 | [Mobile app — Mini*S token names and structure as the third porting target](029-mobile-app-tokens.md) | `draft` | 2026-11-13 |
@@ -112,3 +112,4 @@ work on the plans in.
 | 032 | [Logged-in page layouts — check that the layout rules hold behind login (nice to have)](032-logged-in-page-layouts.md) | `draft` | 2026-11-27 |
 | 033 | [Design patterns — how to solve a common situation with Mini*S, then /minis:pattern](033-design-patterns.md) | `draft` | 2026-11-30 |
 | 034 | [Illustrations and animation — /minis:illustration, /minis:animate and <minis-illustration>](034-illustration-skills.md) | `draft` | 2026-12-06 |
+| 035 | [Design coach — Mini*S design advice while you work, in the minis plugin](035-design-coach.md) (absorbs 026) | `draft` | 2026-12-06 |

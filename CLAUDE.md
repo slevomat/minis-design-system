@@ -163,7 +163,8 @@ Current plans:
 - `todo-plans/025-agents-md-and-ai-docs.md` — gap G4 / decision 4: `AGENTS.md` with the core rules for every
   tool, parts per environment, `CLAUDE.md` slimmed, component docs generated from the registry.
 - `todo-plans/026-rules-hook.md` — gap G5: Claude Code hooks that explain a broken rule in session, reusing
-  011's and 013's checks; shipped in the plugin. Copilot users rely on production's Stylelint.
+  011's and 013's checks; shipped in the plugin. Copilot users rely on production's Stylelint. **Absorbed by 035**
+  (2026-12-06): its checks become the coach's `tokens` rule set.
 - `todo-plans/027-runtime-tokens.md` — gap G8: semantic tokens as CSS custom properties in production, after
   product confirms the need; maps `.brand-theme--*` to Mini*S schemas.
 - `todo-plans/028-icons-to-production.md` — gap G10: one icon list (Figma, Mini*S, webfont names) and hand-over
@@ -187,6 +188,10 @@ Current plans:
   `/minis:illustration` and `/minis:animate` (new pieces only as proposals the designer approves: users draw in their
   own Figma file, design-system owners in a MiniS DS proposals section), a static
   `<minis-illustration>`, motion in code later.
+- `todo-plans/035-design-coach.md` — the **design coach**: a hooks module in the `minis` plugin that adds Mini*S design
+  advice after edits and Figma writes (a note the agent reads + a toast), plus `/minis:coach` on request; rule sets are
+  data files (`plugins/minis/skills/coach/rules/`), illustrations first. **Absorbs plan 026** (its checks become the
+  `tokens` set); side panel later.
 
 ## Changelog rules
 
