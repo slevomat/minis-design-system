@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-06 (Illustration component) -->
+      <!-- 2026-12-06 (minis 0.2.0: /minis:illustration, /minis:animate; Illustration component) -->
       <div class="cl-heading">
         <h2 id="2026-12-06" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-06</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-06">
@@ -586,6 +586,14 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.2.0: <code>/minis:illustration</code> and <code>/minis:animate</code></h3>
+      <ul>
+        <li><code>/minis:illustration</code> (beta): draws a new piece for the Slevomat illustration set from the designer's rules and measures it against library neighbours. Always a <strong>proposal</strong>: anyone in their own Figma file, design-system owners in MiniS DS → Illustrations → <em>Illustration proposals</em>. Ends with a review request for the illustration designer; only the designer moves a piece into the library.</li>
+        <li><code>/minis:animate</code> (beta): animates an illustration in Figma Motion in the fixed style (1.8 s, last frame = the static picture), on a copy, after the user says what it should do; checked on video (needs ffmpeg).</li>
+        <li>Tested end to end on 2026-12-06 in MiniS DS. Fixes from the test: neighbours are cloned or pasted (the illustration file isn't a published library), and a rotated gloss gets its gradient reset after import.</li>
+        <li>Version <code>0.1.2</code> → <code>0.2.0</code>, tag <code>minis--v0.2.0</code>; reaches people once the catalog entry moves to that tag.</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Illustration — new component (beta)</h3>
       <ul>

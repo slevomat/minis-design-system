@@ -71,8 +71,10 @@ go; drawing and animation go round in loops.
    keep its composition and proportions exactly (measure, don't estimate). **Don't ask** about the
    placement in the app, the target size, animation or cog versions (section 2).
 2. **Set up the proposal section** (section 1) with
-   [scripts/proposal-section.js](scripts/proposal-section.js): it creates the section and imports
-   2–3 library neighbours next to the draft slot as instances, by component key.
+   [scripts/proposal-section.js](scripts/proposal-section.js): it creates the section and places
+   2–3 library neighbours under the draft slot as instances. The library isn't published, so the
+   script clones instances already in the file; for any piece in `failed`, ask the user to paste it
+   from the illustration file (see [references/library.md](references/library.md) → Component keys).
 3. **Pick the neighbours**: 2–3 pieces with the same material and a similar build. Read their layers
    and colours with [scripts/tree.js](scripts/tree.js) on the imported instances and look at them
    with `get_screenshot`.
@@ -292,6 +294,9 @@ return { createdNodeIds: [f.id] };
 
 - SVG `rotate(-40)` = Figma rotation 40. Group and path `id`s become layer names.
 - `clipPath` imports as a group with a mask; keep helper shapes inside the silhouette.
+- **A rotated gloss ellipse's radial gradient drifts on import** (it turns into a clipped leaf). After
+  the import, reset it to the ellipse's own box: copy the paint, set
+  `gradientTransform = [[1, 0, 0], [0, 1, 0]]`, reassign `fills`. Check the gloss at 2× every time.
 - Give gradients `gradientUnits="userSpaceOnUse"` and bake transforms into the coordinates, not into
   `<g transform>` (a gradient inside a transformed group drifts).
 - A `<clipPath>` and a gradient must not share an `id`.

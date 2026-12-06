@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-06
 
+### Plugin — `minis` 0.2.0: `/minis:illustration` and `/minis:animate`
+
+- **`/minis:illustration`** (beta): draws a new piece for the Slevomat illustration set from the illustration designer's rules (400 × 400 canvas, 6 px tonal contour, gloss, rim light, Mini*S tokens only, optical size B ≈ 284), measured against 2–3 library neighbours with `scripts/measure.js`. Every new or changed piece is a **proposal**: anyone draws in their own Figma file (no branches on the Organization plan, and only design-system owners can edit MiniS DS); design-system owners draw in MiniS DS → `↳ Illustrations` → section `Illustration proposals`. It ends with a review request — a note on the canvas, a ready Figma comment for the illustration designer (currently Jiří Klíma), and a GitHub issue after the user agrees. Only the designer moves a piece into the library.
+- **`/minis:animate`** (beta): animates an illustration in Figma Motion in the fixed style (1.8 s, last frame = the static illustration, rigid objects, a static cog, three curves), always on a copy and only after the user says what it should do; checked on video with `scripts/contact-sheet.sh` (needs ffmpeg).
+- Tested end to end on 2026-12-06 in MiniS DS (owner mode): a ticket proposal and its animation in the `Illustration proposals` section. The test found that the illustration file is **not a published library**, so `scripts/proposal-section.js` now clones neighbour instances already in the file and asks the user to paste missing ones; and that a rotated gloss loses its radial gradient on SVG import (fix now in the skill).
+- Plugin README, `README.md`, `docs/ai-prompts/index.md`, Storybook Vibe Coding Guide → Skills and the Figma READ-ME card list both commands. Symlinks `.claude/skills/minis-illustration` and `minis-animate` (transition names `/minis-illustration`, `/minis-animate`).
+- Version `0.1.2` → `0.2.0`, tag `minis--v0.2.0`. It reaches people once the catalog entry in `slevomat/claude-marketplace` moves to that tag.
+
 ### Illustration — new component (beta)
 
 - **`<minis-illustration>`**: the 16 pieces of the Slevomat illustration library as a static web component — `lightbulb`, `map`, `compass`, `heart`, `heart-blue`, `coins`, `suitcase`, `bell`, `calendar`, `gift`, `lock`, `no-internet`, `feedback`, `cart`, `email`, `rate-app`. Attributes `name`, `size` (`sm` 64 · `md` 96 default · `lg` 120 · `xl` 224 px, the in-app sizes from the illustration rules), `cog` (`none` default · `centred` · `top`), `label` (empty = decorative).

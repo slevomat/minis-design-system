@@ -20,11 +20,19 @@ with Figma, Figma is right — say so in your summary so this page gets fixed.
 Node IDs drift — the library section `2765:1654` and cog components `2888:1487 / 2888:1494` that
 older notes mention no longer exist. Look things up by name when an ID fails.
 
-## Component keys (the library is published)
+## Component keys
 
-Import into any file with `await figma.importComponentByKeyAsync(key)`. If the import fails, the
-"Slevomat Illustration" library is not enabled for that file: ask the user to enable it in
-Assets → Libraries, or compare with `get_screenshot` of the component in the illustration file.
+**The illustration file is not a published library** (checked 2026-12-06: `importComponentByKeyAsync`
+fails in MiniS DS, and `search_design_system` doesn't find the pieces). The instances on the MiniS DS
+docs card were pasted in. So getting a neighbour into a file works in this order
+([scripts/proposal-section.js](../scripts/proposal-section.js) does 1 and 2):
+
+1. `importComponentByKeyAsync(key)` — works only if the file is published one day;
+2. clone an instance of that piece already in the file (matched by main-component key) — in MiniS DS
+   the docs card has bell, rate app, gift and heart blue;
+3. otherwise ask the user to copy the piece from the illustration file
+   (`https://www.figma.com/design/9xKbc2sMwDZS1Tq9Thg5zu`, frame `2414:1295`) and paste it into the
+   section, then run the script again — it finds the pasted instance by key.
 
 | Piece | Key in code | Component | Component key |
 |---|---|---|---|

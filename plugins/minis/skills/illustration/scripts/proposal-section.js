@@ -23,16 +23,30 @@ const neighbours = [];
 const failed = [];
 let x = row.x;
 for (const key of KEYS) {
+  // The illustration library is not published (checked 2026-12-06), so importing by key usually
+  // fails. Fallback: clone an instance of that piece already in this file (e.g. pasted from the
+  // illustration file, or the MiniS DS Illustrations docs card). If neither works, the piece is
+  // listed in `failed` — ask the user to paste it into the section (copy from the illustration file).
+  let inst = null, how = '';
   try {
     const comp = await figma.importComponentByKeyAsync(key);
-    const inst = comp.createInstance();
+    inst = comp.createInstance(); how = 'imported';
+  } catch (e) {
+    for (const cand of page.findAllWithCriteria({ types: ['INSTANCE'] })) {
+      const mc = await cand.getMainComponentAsync();
+      if (mc && mc.key === key) { inst = cand.clone(); how = 'cloned from ' + cand.id;
+        if (Math.abs(inst.width - 400) > 0.5) inst.rescale(400 / inst.width); // docs cards show them smaller
+        break; }
+    }
+    if (!inst) failed.push({ key, error: String(e) });
+  }
+  if (inst) {
+    const mc = await inst.getMainComponentAsync();
     section.appendChild(inst);
     inst.x = x; inst.y = row.y + 500; // neighbours sit under the draft row
-    inst.name = 'neighbour / ' + comp.name;
-    neighbours.push(inst.id); created.push(inst.id);
+    inst.name = 'neighbour / ' + (mc ? mc.name : key);
+    neighbours.push({ id: inst.id, how }); created.push(inst.id);
     x += 500;
-  } catch (e) {
-    failed.push({ key, error: String(e) });
   }
 }
 const need = Math.max(section.width, x + 100, row.x + 600);

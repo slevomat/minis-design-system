@@ -34,8 +34,9 @@ illustration designer (currently Jiří Klíma) takes it into the illustration f
 
 - **Never animate a library component or an approved animation frame.** Work on a copy.
 - **Where:** in the **user's own current Figma file** (ask for its link), in a section
-  `Animation proposal — <name>`; import the component by key ([`/minis:illustration` →
-  references/library.md](../illustration/references/library.md) has the keys), place an instance in a
+  `Animation proposal — <name>`; get an instance of the piece (the library isn't published: clone one
+  already in the file, or ask the user to paste it from the illustration file — `/minis:illustration`'s
+  `references/library.md` → Component keys), place it in a
   new top-level frame `anim / <name> / bez pozadi` (400 × 400) and **detach** it there. A
   **design-system owner** works in MiniS DS (`mfiAVMWkxiBRGnegjqLMNW`), page `↳ Illustrations`
   (`6486:3063`), section `Illustration proposals`. If a write to MiniS DS fails with a permission
