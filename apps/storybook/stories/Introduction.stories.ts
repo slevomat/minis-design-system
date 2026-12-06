@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-06 (minis 0.2.0: /minis:illustration, /minis:animate; Illustration component) -->
+      <!-- 2026-12-06 (minis 0.3.0: /minis:coach and the design coach; minis 0.2.0: /minis:illustration, /minis:animate; Illustration component) -->
       <div class="cl-heading">
         <h2 id="2026-12-06" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-06</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-06">
@@ -586,6 +586,14 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.0: the design coach (<code>/minis:coach</code>)</h3>
+      <ul>
+        <li><strong>Design coach</strong> (beta): Mini*S design advice while you work. In Claude Code a hooks module checks every edit and every Figma write against the rule sets; when a rule applies, Claude gets a short note (the rule quoted from its source, what was seen, the fix, the command to use) and you get one toast. Advice, never a block; each rule once per file per session.</li>
+        <li><code>/minis:coach</code> (beta): the same rules on request — reviews a screen, file, diff, Figma frame or pasted snippet. Also works in claude.ai chat and Claude Design (no live coach there).</li>
+        <li>First rule set: <strong>illustrations</strong>, from the Figma Illustrations docs card — one per screen, sizes 224 / 120 / 96 / 64, cog rules, motion, proposals only. It points to <code>/minis:illustration</code> and <code>/minis:animate</code>. Tokens, layout and patterns come as further rule sets (plan 035).</li>
+        <li>Needs a current Claude Code (tested on 2.1.335). Version <code>0.2.0</code> → <code>0.3.0</code>, tag <code>minis--v0.3.0</code>; reaches people once the catalog entry moves to that tag.</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.2.0: <code>/minis:illustration</code> and <code>/minis:animate</code></h3>
       <ul>
@@ -2735,6 +2743,12 @@ export const VibeCodingGuide: Story = {
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><em>"Animate the bell: it swings, then the badge pops"</em></td>
           </tr>
           <tr>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><strong><code>/minis:coach</code></strong> <span style="display:inline-block;margin-left:.25rem;padding:0 .4rem;border-radius:4px;font-size:.75rem;font-weight:600;background:var(--color-surface-faded,#f1f3f5);border:1px solid var(--color-border,#cbccce)">Beta</span></td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Anyone building with Mini*S</td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">The <strong>design coach</strong>. In Claude Code it watches live: after an edit or a Figma write that breaks a Mini*S design rule, Claude gets a short note with the rule and the fix, and you get a toast. Advice, never a block; each rule once per file per session. <code>/minis:coach</code> reviews a screen, file, diff or Figma frame on request, anywhere. First rule set: illustrations (one per screen, sizes, the brand cog, motion, proposals only).</td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><em>"Review my empty state against Mini*S"</em><br/><br/><code>/minis:coach src/offline.html</code></td>
+          </tr>
+          <tr>
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><strong><code>minis-token-update</code></strong> <span style="display:inline-block;margin-left:.25rem;padding:0 .4rem;border-radius:4px;font-size:.75rem;font-weight:600;background:var(--color-surface-faded,#f1f3f5);border:1px solid var(--color-border,#cbccce)">Beta</span></td>
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Design-system team</td>
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Turns a Figma token export into repo changes: checks the export, shows what changed, proposes the <code>tokens.css</code> merge for review, then drives the build, both changelogs and the note for production. <strong>Required for every typography change.</strong> It never edits Figma and never pushes.</td>
@@ -2755,7 +2769,8 @@ claude plugin install minis@claudeai-slevomat-claude-marketplace</code></pre>
         <li><strong><code>/minis:figma-docs</code></strong> only works on the Mini*S Figma file and needs the Figma MCP connection described in <strong>AI &amp; Figma integration</strong>.</li>
         <li><strong><code>/minis:page-to-figma</code></strong> needs Claude in Chrome connected (the in-app browser can't open slevomat.cz) and the Figma MCP with edit access to the Mini*S file.</li>
         <li><strong><code>/minis:illustration</code></strong> and <strong><code>/minis:animate</code></strong> work in <em>your own</em> Figma file (only design-system owners can edit MiniS DS, and they use a proposals section there). Enable the Slevomat Illustration library in that file so the skill can lay library pieces next to your proposal. Everything they make is a proposal for the illustration designer.</li>
-        <li><strong>Inside the design system repo</strong>, <code>/minis-app</code>, <code>/minis-figma-docs</code>, <code>/minis-page-to-figma</code>, <code>/minis-illustration</code> and <code>/minis-animate</code> keep working without the install. They are transition names; prefer the <code>/minis:</code> ones. Don't copy skills into <code>~/.claude/skills/</code> any more: a copy goes stale on the first token change.</li>
+        <li><strong><code>/minis:coach</code></strong> works anywhere on request. The <strong>live coach</strong> (notes after edits and Figma writes, plus a toast) needs a current Claude Code; it is advice only and stays silent on files no rule set covers. To turn it off, disable the plugin.</li>
+        <li><strong>Inside the design system repo</strong>, <code>/minis-app</code>, <code>/minis-figma-docs</code>, <code>/minis-page-to-figma</code>, <code>/minis-illustration</code>, <code>/minis-animate</code> and <code>/minis-coach</code> keep working without the install. They are transition names; prefer the <code>/minis:</code> ones. Don't copy skills into <code>~/.claude/skills/</code> any more: a copy goes stale on the first token change.</li>
         <li>More commands join one at a time, each once its skill works. Full install, update and project-setup notes: <code>plugins/minis/README.md</code> in the repo.</li>
       </ul>
 
@@ -2769,6 +2784,7 @@ claude plugin install minis@claudeai-slevomat-claude-marketplace</code></pre>
           <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:figma-docs</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Only with the Figma connector on; not tested yet</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Same; not tested yet</td></tr>
           <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:illustration</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ with the Figma connector on; not tested yet</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ with the Figma connector on (the review issue is handed over as text); not tested yet</td></tr>
           <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:animate</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Builds with the Figma connector on; the video check needs ffmpeg in the sandbox; not tested yet</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Builds, but stops before the video check and says so</td></tr>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:coach</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ on request, plus the live coach (current Claude Code)</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ on request (files, pasted code; Figma frames with the connector); no live coach; not tested yet</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ on request for pasted code or a description; no live coach; not tested yet</td></tr>
         </tbody>
       </table>
 

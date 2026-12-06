@@ -1,0 +1,16 @@
+{
+  // Type-checks the design coach's hooks module (plan 035) against the Claude Code
+  // function-hooks API. Claude Code lays the API types in .claude-plugin/types/
+  // (git-ignored) whenever it loads the plugin from this folder; run
+  // `tsc -p plugins/minis` after that. The root tsconfig excludes these folders.
+  "compilerOptions": {
+    "target": "es2023", "lib": ["es2023"], "types": [],
+    "module": "esnext", "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "strict": true, "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true, "noUnusedParameters": true,
+    "noEmit": true, "skipLibCheck": true,
+    "jsx": "react", "jsxFactory": "h", "jsxFragmentFactory": "Fragment"
+  },
+  "include": [".claude-plugin/types", "hooks", "types", "tests", "skills/coach/rules"]
+}

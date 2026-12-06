@@ -3,11 +3,16 @@ id: 026
 title: Rules hook — explain the broken rule while the AI is still editing
 status: draft
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-06
 owner: Lexislav
 ---
 
 # 026 — Rules hook: explain the broken rule while the AI is still editing
+
+> **Absorbed by plan 035, the design coach** (owner, 2026-12-06). The coach is the one in-session hook
+> engine in the `minis` plugin; this plan's checks become its `tokens` rule set (035 phase 6), still
+> calling 011's config and 013's registry. Everything below stays valid as the content of that rule
+> set; the hook mechanics (where it runs, how it speaks) are 035's. Status stays the owner's call.
 
 > **Gap G5 in plan 003, turned into a plan** (2026-11-13). Rollout phase 3 ("Registry and
 > skills", January 2027). Complements CI (plans 011, 022); doesn't replace it.
