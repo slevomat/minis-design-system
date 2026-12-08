@@ -5,7 +5,7 @@ import type { On } from 'claude-code';
 import { expect, test } from 'claude-code/testing';
 
 const GOOD = `<section class="empty">
-  <minis-illustration name="no-internet" size="xl" cog="centred"></minis-illustration>
+  <minis-illustration name="no-internet" size="xl" cog="top"></minis-illustration>
   <h2>You're offline</h2>
   <minis-button>Try again</minis-button>
 </section>`;
@@ -55,6 +55,7 @@ test('broken illustration rules come back as one note and one toast', async ($, 
   expect(note).toContain('3 × <minis-illustration>');
   expect(note).toContain('size="large"');
   expect(note).toContain('No cog at 64 pt');
+  expect(note).toContain('centred cog (500 × 500) was dropped');
   expect(note).toContain('inside <li>');
   expect(note).toContain('Plays once');
   expect(note).toContain('Full animation 1.8 s');
@@ -136,7 +137,7 @@ test('the cog rule fires on an animated element that has a cog, not on any cog a
   const toasts: Toasts = [];
   const plain = `<minis-illustration name="bell" size="xl"></minis-illustration>
 <style>minis-illustration { animation: pop 1.8s ease-out forwards; } @media (prefers-reduced-motion: reduce) { minis-illustration { animation: none; } }</style>`;
-  const withCog = plain.replace('size="xl"', 'size="xl" cog="centred"');
+  const withCog = plain.replace('size="xl"', 'size="xl" cog="top"');
   const cogClass = `<minis-illustration name="bell" size="xl" cog="centred"></minis-illustration>
 <style>.illustration-cog { animation: spin 1s linear; }</style>`;
   engine(on, { '/a/plain.html': plain, '/a/cog.html': withCog, '/a/class.html': cogClass }, toasts);

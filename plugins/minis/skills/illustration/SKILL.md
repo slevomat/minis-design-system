@@ -15,7 +15,9 @@ description: >-
 > shell is optional: it's only used to file the review issue with `gh`.
 
 Answer in the language the user writes in. Figma layer and frame names stay as they are in the files
-(some are Czech: `bez pozadi`, `kolo stred`, `kolo nahore`).
+(some are Czech: `bez pozadi`, `kolo nahore`). Every piece has two versions: no background
+(400 × 400) and the cog on top (400 × 457). The centred cog (`kolo stred`, 500 × 500) was dropped on
+2026-12-08; never make it.
 
 The goal: **a new piece laid next to the sixteen in the library must not stand out.** The numbers
 here were measured on the final library (2026-11-27); the measured tables, component keys and
@@ -31,9 +33,11 @@ Every new or changed illustration is a **proposal**. There are no Figma branches
 proposal is a frame plus a review request, and **only the illustration designer (currently Jiří
 Klíma) moves a piece into the library.** The skill:
 
-- **never writes to the illustration file** (`9xKbc2sMwDZS1Tq9Thg5zu`) and never edits a library
-  component in place — not even "just to fix a colour". The one exception: the illustration designer
-  working in their own file at their explicit request;
+- **never writes to the illustration file** (`9xKbc2sMwDZS1Tq9Thg5zu`, the designer's WIP file) and
+  never edits a library component in place — not even "just to fix a colour". The library's main
+  components live in MiniS DS (page `↳ Illustrations`, `6486:3063`) and **only the illustration
+  designer (Jiří Klíma) changes them**. The one exception: the illustration designer working at
+  their explicit request;
 - never calls a proposal finished, approved or "in the library";
 - always ends with the review request (step 8).
 
@@ -72,9 +76,10 @@ go; drawing and animation go round in loops.
    placement in the app, the target size, animation or cog versions (section 2).
 2. **Set up the proposal section** (section 1) with
    [scripts/proposal-section.js](scripts/proposal-section.js): it creates the section and places
-   2–3 library neighbours under the draft slot as instances. The library isn't published, so the
-   script clones instances already in the file; for any piece in `failed`, ask the user to paste it
-   from the illustration file (see [references/library.md](references/library.md) → Component keys).
+   2–3 library neighbours under the draft slot as instances. It imports them by key, uses the main
+   component directly when the section is on the MiniS DS Illustrations page, or clones an instance
+   already in the file; for any piece in `failed`, ask the user to paste it from MiniS DS (see
+   [references/library.md](references/library.md) → Component keys).
 3. **Pick the neighbours**: 2–3 pieces with the same material and a similar build. Read their layers
    and colours with [scripts/tree.js](scripts/tree.js) on the imported instances and look at them
    with `get_screenshot`.

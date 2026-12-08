@@ -8,29 +8,32 @@ Times are measured from the tracks in Figma ("no background" frames). Notation: 
 from–to`. TY/TX = translation px, ROT = degrees, S = scale, OP = opacity. Every frame has a 1.8 s
 timeline; the cog has no tracks. Each piece also lists what the designer **rejected — never repeat it**.
 
-All of these live in the designer's illustration file (`9xKbc2sMwDZS1Tq9Thg5zu`, page `794:1253`,
-sections `<Name> – animace`, three frames each: `bez pozadi` / `kolo stred` / `kolo nahore`). Read
-them, export them to video, never edit them.
+All of these live in **MiniS DS** (`mfiAVMWkxiBRGnegjqLMNW`, page `↳ Illustrations` `6486:3063`,
+moved there 2026-12-07/08), in sections `<Name> – animace` (Czech names: Žárovka, Mapa, Kompas…):
+the documentation frame with the main component first, then two animation frames, `bez pozadi` and
+`kolo nahore`. Only the illustration designer (Jiří Klíma) changes them. Read them, export them to
+video, never edit them. The older copies in the designer's WIP file (`9xKbc2sMwDZS1Tq9Thg5zu`, page
+`794:1253`) still carry the dropped `kolo stred` frames; ignore those.
 
-| Piece | Section | no bg / centred cog / cog on top | Cog |
+| Piece | Section | no bg / cog on top | Cog |
 |---|---|---|---|
-| Lightbulb | 2965:1747 | 2963:1739 / 2963:1965 / 2958:1739 | `#FFF3E0` |
-| Map | 2982:1826 | 2995:1826 / 3001:1826 / 3001:2272 | `#E9FCE9` |
-| Compass | 3013:1955 | 3013:1956 / 3015:2012 / 3015:2329 | `#FFF3E0` |
-| Heart | 3021:2030 | 3021:2031 / 3021:2114 / 3021:2302 | `#FFEFEC` |
-| Heart blue | 3261:4573 | 3261:5356 / 3261:5371 / 3261:5389 | `#E6F7FC` |
-| Coins | 3031:2108 | 3031:2317 / 3031:2590 / 3031:2874 | `#FFF3E0` |
-| Suitcase | 3052:2231 | 3052:2464 / 3052:3986 / 3052:5519 | `#E6F7FC` |
-| Bell | 3067:2357 | 3067:2404 / 3067:2449 / 3067:2497 | `#FFF3E0` |
-| Calendar | 3077:2444 | 3077:2491 / 3077:2527 / 3077:2566 | `#E6F7FC` |
-| Gift | 3131:2756 | 3131:2803 / 3131:2839 / 3131:2878 | `#FFEFEC` |
-| Lock | 3213:2819 | 3213:2866 / 3213:2916 / 3213:2969 | `#FFF3E0` |
-| No internet | 3226:2894 | 3226:2941 / 3226:2973 / 3226:3006 | `#E6F7FC` |
-| Feedback | 3234:2947 | 3234:2994 / 3234:3037 / 3234:3081 | `#E6F7FC` |
-| Rate app | 3270:3351 | 3270:3398 / 3270:3432 / 3270:3467 | `#E6F7FC` |
-| Cart | 3243:599 | 3243:646 / 3243:680 / 3243:715 — **no animation** | `#E6F7FC` |
-| Email | — | no animation yet | — |
-| Sushi set (new piece) | Section 11 `3310:5198` | 3332:4838 (no background only) | — |
+| Lightbulb | 6667:110227 | 6667:110303 / 6667:110394 | `#FFF3E0` |
+| Map | 6667:110441 | 6667:110531 / 6667:110664 | `#E9FCE9` |
+| Compass | 6667:110732 | 6667:110804 / 6667:110865 | `#FFF3E0` |
+| Heart | 6667:110897 | 6667:110957 / 6667:110990 | `#FFEFEC` |
+| Heart blue | 6667:111008 | 6667:111068 / 6667:111101 | `#E6F7FC` |
+| Coins | 6667:111119 | 6667:111207 / 6667:111300 | `#FFF3E0` |
+| Suitcase | 6667:111348 | 6667:111416 / 6667:111477 | `#E6F7FC` |
+| Bell | 6667:111509 | 6667:111585 / 6667:111660 | `#FFF3E0` |
+| Calendar | 6667:111699 | 6667:111795 / 6667:112102 | `#E6F7FC` |
+| Gift | 6667:112257 | 6667:112328 / 6667:112431 | `#FFEFEC` |
+| Lock | 6667:112484 | 6667:112556 / 6667:112621 | `#FFF3E0` |
+| No internet | 6667:112654 | 6667:112736 / 6667:112823 | `#E6F7FC` |
+| Feedback | 6667:112867 | 6667:112937 / 6667:113006 | `#E6F7FC` |
+| Rate app | 6667:113273 | 6667:113340 / 6667:113437 | `#E6F7FC` |
+| Cart | 6667:113041 | 6667:113121 / 6667:113222 — **no animation** | `#E6F7FC` |
+| Email | — | no animation yet (component only in the WIP file, `3129:3056`) | — |
+| Sushi set (new piece) | WIP file, Section 11 `3310:5198` | 3332:4838 (no background only) | — |
 
 IDs drift; if one fails, find the section by name.
 

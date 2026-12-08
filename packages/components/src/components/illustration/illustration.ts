@@ -7,8 +7,11 @@ import { cog } from './svg/cog.js';
 export type { IllustrationName } from './illustration-registry.js';
 /** xl 224 px (full screen) · lg 120 px (bottom sheet) · md 96 px (light sheet, default) · sm 64 px (card) */
 export type IllustrationSize = 'sm' | 'md' | 'lg' | 'xl';
-/** none = drawing only · centred = drawing on a 500 × 500 cog · top = cog above, frame 400 × 457 */
-export type IllustrationCog = 'none' | 'centred' | 'top';
+/**
+ * none = drawing only, frame 400 × 400 · top = cog above the drawing, frame 400 × 457.
+ * `centred` is a deprecated alias of `top`: the centred-cog version (500 × 500) was dropped on 2026-12-08.
+ */
+export type IllustrationCog = 'none' | 'top' | 'centred';
 
 /** Cog scale: the cog path is drawn in a 184 × 184 box. */
 const COG_BOX = 184;
@@ -30,7 +33,10 @@ export class MinisIllustration extends LitElement {
   @property({ type: String, reflect: true })
   size: IllustrationSize = 'md';
 
-  /** Brand cog: none (default), centred behind the drawing, or on top of it. No cog at sm. */
+  /**
+   * Brand cog: none (default) or on top of the drawing (`top`). No cog at sm.
+   * The value `centred` is @deprecated — the centred-cog version is no longer in the library; it renders as `top`.
+   */
   @property({ type: String, reflect: true })
   cog: IllustrationCog = 'none';
 
@@ -41,18 +47,10 @@ export class MinisIllustration extends LitElement {
   private renderArt() {
     const entry = illustrations[this.name];
     if (!entry) return null;
-    const { drawing, tint, centred, topCogX } = entry;
+    const { drawing, tint, topCogX } = entry;
 
-    if (this.cog === 'centred') {
-      const s = 500 / COG_BOX;
-      return {
-        viewBox: '0 0 500 500',
-        tint,
-        body: svg`<g transform="scale(${s})">${cog}</g>
-          <g transform="translate(${centred[0]} ${centred[1]})">${drawing}</g>`,
-      };
-    }
-    if (this.cog === 'top') {
+    // `centred` is a deprecated alias of `top` (see IllustrationCog).
+    if (this.cog === 'top' || this.cog === 'centred') {
       const s = 360 / COG_BOX;
       return {
         viewBox: '0 0 400 457',

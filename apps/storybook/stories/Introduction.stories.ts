@@ -600,7 +600,7 @@ const changelogHTML = `
         <li>No new tokens — the selected trigger reads <code>--navigation-item-active-accent</code>, <code>--navigation-item-active-border-color</code> and <code>--color-text-accent-positive</code>.</li>
       </ul>
 
-      <!-- 2026-12-08 (Deal Card + Price Label: 8px blocks, wide inset, larger list price) -->
+      <!-- 2026-12-08 (Deal Card + Price Label: 8px blocks, wide inset, larger list price; Illustration: two versions; minis 0.3.1) -->
       <div class="cl-heading">
         <h2 id="2026-12-08" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-08</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-08">
@@ -625,6 +625,21 @@ const changelogHTML = `
         <li><code>--promo-card-texts-gap</code>: <code>var(--pixel-px-6)</code> (6px) → <code>var(--linear-sp-linear-2)</code> (8px)</li>
         <li><code>--promo-card-inset</code>: unchanged (8px), now at both widths</li>
         <li>Figma <code>.Components</code>: new <code>Deal-card/texts-gap</code>, <code>Deal-card/carousel-texts-gap</code>, <code>Deal-card/inset</code> (→ <code>linear/sp-linear-2</code>) and <code>Deal-card/features-padding-y</code> (→ <code>linear/sp-linear-1</code>), plus <code>Promo-card/texts-gap</code> and <code>Promo-card/inset</code> (→ <code>linear/sp-linear-2</code>), exported as the existing <code>--deal-card-*</code> / <code>--promo-card-*</code> names. Fixed on purpose, not the responsive <code>--spacing-layout-*</code> scale.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Illustration — two versions; main components moved to MiniS DS</h3>
+      <ul>
+        <li><strong>The centred-cog version is dropped.</strong> Every piece has two versions: no background (400 × 400) and cog on top (400 × 457).</li>
+        <li><code>&lt;minis-illustration&gt;</code>: <code>cog</code> is <code>none</code> · <code>top</code>. <code>cog="centred"</code> is a <strong>deprecated alias</strong> that now renders the cog on top — replace it with <code>cog="top"</code>.</li>
+        <li>Main components moved from the designer's WIP file to <strong>MiniS DS</strong>, page ↳ Illustrations (<code>6486:3063</code>), each the first illustration in its <em>&lt;Name&gt; – animace</em> section, next to its animations. Only the illustration designer changes them; <code>email</code> is still only in the WIP file. Code Connect points to the new components.</li>
+        <li>Storybook: Playground defaults to <code>cog="top"</code>; "All on the centred cog" is now "All with the cog on top". Docs examples use <code>cog="top"</code>.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.1: illustration skills follow the two decisions</h3>
+      <ul>
+        <li><code>/minis:illustration</code> and <code>/minis:animate</code>: two versions only; references point to the MiniS DS components and approved animations (new node IDs and component keys).</li>
+        <li>Design coach: advice says <code>cog="top"</code>, and a new rule flags <code>cog="centred"</code>.</li>
+        <li>Version <code>0.3.0</code> → <code>0.3.1</code>; reaches people once tagged and the catalog entry moves to that tag.</li>
       </ul>
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>

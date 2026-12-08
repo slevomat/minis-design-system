@@ -23,16 +23,18 @@ const neighbours = [];
 const failed = [];
 let x = row.x;
 for (const key of KEYS) {
-  // The illustration library is not published (checked 2026-12-06), so importing by key usually
-  // fails. Fallback: clone an instance of that piece already in this file (e.g. pasted from the
-  // illustration file, or the MiniS DS Illustrations docs card). If neither works, the piece is
-  // listed in `failed` — ask the user to paste it into the section (copy from the illustration file).
+  // The main components live in MiniS DS (page 6486:3063). Importing by key works only once MiniS DS
+  // is published with them. Fallbacks: the local main component (when this is that page), then an
+  // instance of that piece already in this file (e.g. pasted from MiniS DS, or the docs card). If
+  // nothing works, the piece is listed in `failed` — ask the user to paste it from MiniS DS.
   let inst = null, how = '';
   try {
     const comp = await figma.importComponentByKeyAsync(key);
     inst = comp.createInstance(); how = 'imported';
   } catch (e) {
-    for (const cand of page.findAllWithCriteria({ types: ['INSTANCE'] })) {
+    const local = page.findAllWithCriteria({ types: ['COMPONENT'] }).find(c => c.key === key);
+    if (local) { inst = local.createInstance(); how = 'local main component ' + local.id; }
+    if (!inst) for (const cand of page.findAllWithCriteria({ types: ['INSTANCE'] })) {
       const mc = await cand.getMainComponentAsync();
       if (mc && mc.key === key) { inst = cand.clone(); how = 'cloned from ' + cand.id;
         if (Math.abs(inst.width - 400) > 0.5) inst.rescale(400 / inst.width); // docs cards show them smaller

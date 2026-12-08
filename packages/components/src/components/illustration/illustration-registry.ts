@@ -27,30 +27,28 @@ export interface IllustrationEntry {
   /** The drawing, in a 400 × 400 frame (may overflow it slightly, like in Figma). */
   drawing: SVGTemplateResult;
   tint: IllustrationCogTint;
-  /** Where the 400 × 400 drawing sits in the 500 × 500 centred-cog frame (optically centred). */
-  centred: [number, number];
   /** x of the 360 px cog in the 400 × 457 cog-on-top frame (20, lock 12). */
   topCogX: number;
 }
 
-/** The 16 pieces of the Slevomat illustration library (Figma: illustration file, frame 2414:1295). */
+/** The 16 pieces of the Slevomat illustration library (Figma: MiniS DS, page 6486:3063 "↳ Illustrations"). */
 export const illustrations: Record<IllustrationName, IllustrationEntry> = {
-  lightbulb: { drawing: lightbulb, tint: 'yellow', centred: [50, 60], topCogX: 20 },
-  map: { drawing: map, tint: 'green', centred: [50, 42], topCogX: 20 },
-  compass: { drawing: compass, tint: 'yellow', centred: [50, 50], topCogX: 20 },
-  heart: { drawing: heart, tint: 'red', centred: [50, 62], topCogX: 20 },
-  'heart-blue': { drawing: heartBlue, tint: 'blue', centred: [50, 62], topCogX: 20 },
-  coins: { drawing: coins, tint: 'yellow', centred: [50, 50], topCogX: 20 },
-  suitcase: { drawing: suitcase, tint: 'blue', centred: [50, 50], topCogX: 20 },
-  bell: { drawing: bell, tint: 'yellow', centred: [47, 44], topCogX: 20 },
-  calendar: { drawing: calendar, tint: 'blue', centred: [50, 55], topCogX: 20 },
-  gift: { drawing: gift, tint: 'red', centred: [50, 46], topCogX: 20 },
-  lock: { drawing: lock, tint: 'yellow', centred: [58, 38], topCogX: 12 },
-  'no-internet': { drawing: noInternet, tint: 'blue', centred: [50, 60], topCogX: 20 },
-  feedback: { drawing: feedback, tint: 'blue', centred: [50, 58], topCogX: 20 },
-  cart: { drawing: cart, tint: 'blue', centred: [50, 39], topCogX: 20 },
-  email: { drawing: email, tint: 'yellow', centred: [50, 60], topCogX: 20 },
-  'rate-app': { drawing: rateApp, tint: 'blue', centred: [50, 58], topCogX: 20 },
+  lightbulb: { drawing: lightbulb, tint: 'yellow', topCogX: 20 },
+  map: { drawing: map, tint: 'green', topCogX: 20 },
+  compass: { drawing: compass, tint: 'yellow', topCogX: 20 },
+  heart: { drawing: heart, tint: 'red', topCogX: 20 },
+  'heart-blue': { drawing: heartBlue, tint: 'blue', topCogX: 20 },
+  coins: { drawing: coins, tint: 'yellow', topCogX: 20 },
+  suitcase: { drawing: suitcase, tint: 'blue', topCogX: 20 },
+  bell: { drawing: bell, tint: 'yellow', topCogX: 20 },
+  calendar: { drawing: calendar, tint: 'blue', topCogX: 20 },
+  gift: { drawing: gift, tint: 'red', topCogX: 20 },
+  lock: { drawing: lock, tint: 'yellow', topCogX: 12 },
+  'no-internet': { drawing: noInternet, tint: 'blue', topCogX: 20 },
+  feedback: { drawing: feedback, tint: 'blue', topCogX: 20 },
+  cart: { drawing: cart, tint: 'blue', topCogX: 20 },
+  email: { drawing: email, tint: 'yellow', topCogX: 20 },
+  'rate-app': { drawing: rateApp, tint: 'blue', topCogX: 20 },
 };
 
 export const illustrationNames = Object.keys(illustrations) as IllustrationName[];

@@ -181,3 +181,4 @@ repo or the plugin; the Slevomat name and marks are not covered by the MIT licen
 | 0.1.2 | 2026-12-04 | `/minis:app` also runs in claude.ai chat with code execution (cloud sandbox: zip + screenshots, no live preview); docs table corrected |
 | 0.2.0 | 2026-12-06 | New: `/minis:illustration` and `/minis:animate` — illustrations and their animation as proposals the illustration designer approves (users in their own Figma file, design-system owners in MiniS DS) |
 | 0.3.0 | 2026-12-06 | New: `/minis:coach` and the live design coach (Claude Code hooks module): advice after edits and Figma writes, first rule set illustrations |
+| 0.3.1 | 2026-12-08 | Illustrations: two versions only (centred cog dropped), main components and animations now in MiniS DS; `/minis:illustration`, `/minis:animate` and the coach updated |

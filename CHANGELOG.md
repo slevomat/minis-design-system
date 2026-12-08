@@ -35,6 +35,22 @@ All notable changes to this project will be documented in this file.
 - `--promo-card-inset`: value unchanged (8px); now applies at both widths
 - Figma `.Components`: new variables `Deal-card/texts-gap`, `Deal-card/carousel-texts-gap`, `Deal-card/inset` (→ `linear/sp-linear-2`) and `Deal-card/features-padding-y` (→ `linear/sp-linear-1`), plus `Promo-card/texts-gap` and `Promo-card/inset` (→ `linear/sp-linear-2`), exported as the existing `--deal-card-*` / `--promo-card-*` names. Fixed on purpose: the responsive `--spacing-layout-*` scale would grow the card with the viewport.
 
+### Illustration — two versions; main components moved to MiniS DS
+
+- **The centred-cog version is dropped** (illustration designer's decision, 2026-12-08). Every piece now has two versions: **no background** (400 × 400) and **cog on top** (400 × 457). Already done in Figma (MiniS DS) and on the "Ilustrace Slevomat" page.
+- **`<minis-illustration>`**: `cog` is `none | top`. `cog="centred"` is a **deprecated alias** — it still parses and now renders the cog on top (400 × 457) instead of the 500 × 500 centred cog; `IllustrationCog` keeps the value with an `@deprecated` note so existing markup doesn't break. Replace it with `cog="top"`. The registry's `centred` offsets are removed.
+- **Main components moved** from the designer's WIP file (`9xKbc2sMwDZS1Tq9Thg5zu`, frame `2414:1295`) to **MiniS DS**, page `↳ Illustrations` (`6486:3063`): each is the first illustration in its `<Name> – animace` section, next to its Figma Motion animations. Only the illustration designer (Jiří Klíma) changes them. The WIP file stays the designer's working file; `email` is still only there (`3129:3056`).
+- Code Connect (`illustration.figma.ts`): 15 pieces now map to the MiniS DS components (`6667:110239` …); `email` stays on the WIP file.
+- Storybook: the Playground defaults to `cog: 'top'`, the cog select offers `none` / `top`, and "All on the centred cog" is now "All with the cog on top".
+- Docs: `docs/ai-prompts/components/illustration.md`, `docs/ai-prompts/illustrations.md` and `docs/ai-prompts/index.md` — every `cog="centred"` example (full screen, bottom sheets 120 / 96) is now `cog="top"`.
+
+### Plugin — `minis` 0.3.1: illustration skills follow the two decisions
+
+- **`/minis:illustration`**: two versions only (no `kolo stred`); `references/library.md` points to the MiniS DS components with their new node IDs and component keys (email stays in the WIP file), and drops the centred-cog offsets. `scripts/proposal-section.js` also uses the local main component when the proposal section is on the MiniS DS Illustrations page. The rule "never write to the illustration file" stays, plus: the main components are in MiniS DS and only the illustration designer changes them.
+- **`/minis:animate`**: "The two versions" (`bez pozadi` 400 × 400, `kolo nahore` 400 × 457), the checklist and the video export (always 400 wide) updated; `references/choreographies.md` lists the approved animations in MiniS DS (sections and frames `6667:…`).
+- **Design coach** (`skills/coach/rules/illustrations.ts`, read 2026-12-08): advice says `cog="top"`; new rule `illustrations/cog-centred-dropped` flags `cog="centred"`; the "cog never moves" check matches any cog value but `none`. Tests updated (`claude plugin test plugins/minis`: 11 pass).
+- Version `0.3.0` → `0.3.1`. It reaches people once it is tagged (`minis--v0.3.1`) and the catalog entry in `slevomat/claude-marketplace` moves to that tag.
+
 ## 2026-12-06
 
 ### Plugin — `minis` 0.3.0: the design coach (`/minis:coach`)
@@ -58,7 +74,7 @@ All notable changes to this project will be documented in this file.
 ### Illustration — new component (beta)
 
 - **`<minis-illustration>`**: the 16 pieces of the Slevomat illustration library as a static web component — `lightbulb`, `map`, `compass`, `heart`, `heart-blue`, `coins`, `suitcase`, `bell`, `calendar`, `gift`, `lock`, `no-internet`, `feedback`, `cart`, `email`, `rate-app`. Attributes `name`, `size` (`sm` 64 · `md` 96 default · `lg` 120 · `xl` 224 px, the in-app sizes from the illustration rules), `cog` (`none` default · `centred` · `top`), `label` (empty = decorative).
-- The drawings are the library components' SVG exports (illustration file, frame `2414:1295`), cleaned by `packages/components/scripts/illustration-svg.py`; the cog is the brand cog vector from MiniS DS. Centred-cog offsets and cog-on-top positions are the ones measured in Figma.
+- The drawings are the library components' SVG exports (then in the illustration file; the main components are in MiniS DS, page `6486:3063`, since 2026-12-08), cleaned by `packages/components/scripts/illustration-svg.py`; the cog is the brand cog vector from MiniS DS. Centred-cog offsets and cog-on-top positions are the ones measured in Figma.
 - The cog takes the `-95` tint of the piece's main colour: `--color-yellow-95`, `--color-blue-95`, `--color-red-95` or `--color-green-95`. CSS custom properties `--illustration-size` and `--illustration-cog-color` (component-level overrides, no new tokens).
 - Static only — the approved animations come to code later. New pieces only through `/minis:illustration` and the illustration designer's approval.
 - Code Connect: `illustration.figma.ts` maps each of the 16 library components (kept valid for a possible plan upgrade).

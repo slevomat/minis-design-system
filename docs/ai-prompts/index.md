@@ -31,7 +31,7 @@ Individual UI elements with props and variants.
 - [Wheel of Fortune](./components/wheel-of-fortune.md) - Kolotoč game wheel, `default | broken | black-friday` × `cz | sk`; **placeholder** until the Rive animation lands — the API is the contract
 - [Accordion](./components/accordion.md) - Expand/collapse list for FAQ sections; bold heading + blue chevron, optional exclusive (`single`) mode
 - [Deal Card](./components/deal-card.md) - **Beta.** One deal in a listing (`usage="list"`, density by container query) or a carousel (`usage="carousel"`); composes the sale and price labels
-- [Illustration](./components/illustration.md) - **Beta.** Static Slevomat illustration (16 pieces), `size` sm 64 · md 96 · lg 120 · xl 224, optional brand `cog` (`centred` / `top`); decorative unless `label` is set
+- [Illustration](./components/illustration.md) - **Beta.** Static Slevomat illustration (16 pieces), `size` sm 64 · md 96 · lg 120 · xl 224, optional brand `cog="top"` (cog above, 400 × 457); decorative unless `label` is set
 - [Promo Card](./components/promo-card.md) - **Beta.** Campaign banner in a listing row next to Deal Cards (listings only, never carousels); `theme` sets the badge colour
 - [Sale Label](./components/sale-label.md) - **Beta, Deal Card only.** Orange discount / urgency label, optional outlined `detail` segment
 - [Price Label](./components/price-label.md) - **Beta, Deal Card only.** Blue price label: price, struck original price, stay segment (`stay-short` in carousels)
