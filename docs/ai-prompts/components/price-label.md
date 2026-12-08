@@ -26,12 +26,12 @@ The blue price label: current price, optionally the struck-through original pric
 
 | Attribute | Type | Default | Description |
 |---|---|---|---|
-| `size` | `"sm" \| "md"` | `"md"` | Figma `Size` (`sm` 30px, `md` 38px tall). Inside a deal card the card sets it. |
+| `size` | `"sm" \| "md"` | `"md"` | Figma `Size` (`sm` 30px, `md` 40px tall). Inside a deal card the card sets it. |
 | `original-label` | `string` | `"Původní cena"` | Screen-reader text read before the original price (a strikethrough alone is not announced). |
 
 | Slot | Content | Figma |
 |---|---|---|
-| default | Current price, 16px semibold | `Price` |
+| default | Current price, semibold: 18px / 133% at `md` (Figma Heading/md), 16px / 138% at `sm` (Heading/sm). Fixed sizes, not the responsive heading scale. | `Price` |
 | `original` | Original price, use `<s>`; filled → sale look | `Content` `Price` ↔ `Sale` |
 | `stay` | Stay configuration + optional icon; empty → price only | `Just Price` / `Just Sale` |
 | `stay-short` | Shorter stay text shown at `size="sm"` (carousels); falls back to `stay` | — |

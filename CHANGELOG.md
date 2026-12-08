@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-08
+
+### Deal Card, Price Label — 8 px blocks, wide inset, larger list price (beta)
+
+- **`<minis-deal-card>` list, wide (≥ 400px):** the texts and the feature chips now have the 8px inset too; the photo still spans the card. Wide and narrow differ only in title size and photo corners. A long title can wrap one line earlier.
+- **Gap between the title, labels and info blocks:** 8px in list (was 6) and carousel (was 4). Cards are 6px (list) / 8px (carousel) taller.
+- **`<minis-price-label size="md">`:** the price is 18px / 133% (Figma Heading/md, was 16px Heading/sm); the label is 40px tall (was 38). `size="sm"` unchanged.
+- Source: Marian's approved target in the *Paní Výhodnost* file; the Figma components (`5495:768`, `_Price Label` `6567:492`) and the Deal Card docs card were updated the same day. Plan 002 → "Spacing vol. 3".
+- **`<minis-promo-card>` follows (same day):** 8px between title and description (was 6) and the 8px text inset at both widths (was below 400px only); the photo still spans the card. Cards are 2px taller (306 / 292px standalone); in a listing row the photo and title stay level with the Deal Card. Figma Promo Card (`5495:409`) and its docs card updated.
+
+#### Tokens
+
+- `--deal-card-texts-gap`: `var(--pixel-px-6)` (6px) → `var(--linear-sp-linear-2)` (8px)
+- `--deal-card-carousel-texts-gap`: `var(--linear-sp-linear-1)` (4px) → `var(--linear-sp-linear-2)` (8px)
+- `--deal-card-inset`: value unchanged (8px); now applies to the list card at both widths
+- `--promo-card-texts-gap`: `var(--pixel-px-6)` (6px) → `var(--linear-sp-linear-2)` (8px)
+- `--promo-card-inset`: value unchanged (8px); now applies at both widths
+- Figma `.Components`: new variables `Deal-card/texts-gap`, `Deal-card/carousel-texts-gap`, `Deal-card/inset` (→ `linear/sp-linear-2`) and `Deal-card/features-padding-y` (→ `linear/sp-linear-1`), plus `Promo-card/texts-gap` and `Promo-card/inset` (→ `linear/sp-linear-2`), exported as the existing `--deal-card-*` / `--promo-card-*` names. Fixed on purpose: the responsive `--spacing-layout-*` scale would grow the card with the viewport.
+
 ## 2026-12-06
 
 ### Plugin — `minis` 0.3.0: the design coach (`/minis:coach`)

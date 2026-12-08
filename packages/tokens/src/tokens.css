@@ -927,15 +927,15 @@
 
   /* Deal card (beta) — spacing = "Updated spacing vol. 2" (2026-12-03) */
   --deal-card-image-radius: var(--border-radius-lg);              /* 12px — list wide; carousel top corners */
-  --deal-card-texts-gap: var(--pixel-px-6);                       /*  6px — title / labels / info blocks (list) */
-  --deal-card-carousel-texts-gap: var(--linear-sp-linear-1);      /*  4px — same, carousel */
+  --deal-card-texts-gap: var(--linear-sp-linear-2);               /*  8px — title / labels / info blocks (list) */
+  --deal-card-carousel-texts-gap: var(--linear-sp-linear-2);      /*  8px — same, carousel */
   --deal-card-title-padding-top: var(--linear-sp-linear-1);       /*  4px — image → title */
   --deal-card-title-gap: var(--pixel-px-2);                       /*  2px — title / variants / rating */
   --deal-card-rating-padding-top: var(--pixel-px-2);             /*  2px — unchanged from DS */
   --deal-card-labels-gap: var(--linear-sp-linear-1);              /*  4px — sale label ↔ price label */
   --deal-card-info-gap: var(--pixel-px-2);                        /*  2px — provider row ↔ distance row */
   --deal-card-info-row-gap: var(--linear-sp-linear-4);            /* 16px — provider ↔ location */
-  --deal-card-inset: var(--linear-sp-linear-2);                   /*  8px — text inset (narrow list, carousel) */
+  --deal-card-inset: var(--linear-sp-linear-2);                   /*  8px — text + feature row inset (list, both widths; carousel) */
   --deal-card-carousel-padding-bottom: var(--linear-sp-linear-1); /*  4px */
   --deal-card-carousel-radius: var(--border-radius-md);           /*  8px — text box bottom corners */
   --deal-card-carousel-border: var(--color-border-subtle);
@@ -947,11 +947,11 @@
   --deal-card-meta-text: var(--color-text-secondary);
   --deal-card-meta-icon-size: var(--pixel-px-14);                 /* 14px — rating star, location / distance icons */
 
-  /* Promo card (beta) — listings only; same spacing as the Deal Card list (vol. 2) */
+  /* Promo card (beta) — listings only; same spacing as the Deal Card list (vol. 3, 2026-12-08) */
   --promo-card-image-radius: var(--border-radius-lg);             /* 12px — wide; 0 below 400px */
-  --promo-card-texts-gap: var(--pixel-px-6);                      /*  6px — title ↔ description */
+  --promo-card-texts-gap: var(--linear-sp-linear-2);              /*  8px — title ↔ description */
   --promo-card-title-padding-top: var(--linear-sp-linear-1);      /*  4px — image → title */
-  --promo-card-inset: var(--linear-sp-linear-2);                  /*  8px — text inset below 400px */
+  --promo-card-inset: var(--linear-sp-linear-2);                  /*  8px — text inset (both widths) */
   --promo-card-headline-padding-x: var(--linear-sp-linear-4);     /* 16px */
   --promo-card-headline-padding-y: var(--linear-sp-linear-3);     /* 12px */
   --promo-card-title-text: var(--color-text-primary);

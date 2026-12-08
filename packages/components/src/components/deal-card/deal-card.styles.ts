@@ -167,6 +167,12 @@ export const dealCardStyles = css`
     flex: none;
   }
 
+  /* ── list: the photo spans the card, texts and chips are inset ── */
+  :host(:not([usage="carousel"])) .texts,
+  :host(:not([usage="carousel"])) .features {
+    padding-inline: var(--deal-card-inset);
+  }
+
   /* ── list, narrow: below 400px of card width ───────────
      Hardcoded: custom properties can't be used in @container conditions. */
   @container deal-card (max-width: 399.98px) {
@@ -177,11 +183,6 @@ export const dealCardStyles = css`
 
     :host(:not([usage="carousel"])) .media {
       border-radius: var(--border-radius-none);
-    }
-
-    :host(:not([usage="carousel"])) .texts,
-    :host(:not([usage="carousel"])) .features {
-      padding-inline: var(--deal-card-inset);
     }
   }
 
