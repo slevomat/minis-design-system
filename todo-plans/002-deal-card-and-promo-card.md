@@ -3,7 +3,7 @@ id: 002
 title: Deal Card and Promo Card components
 status: draft
 created: 2026-09-10
-updated: 2026-12-04
+updated: 2026-12-08
 owner: Lexislav
 ---
 
@@ -69,6 +69,38 @@ colleague's values are unbound in their file. The Figma update binds them.
 Drift noticed: the colleague's table gives the library Mobile variant as 320 wide with 8/8 root
 padding; the Mini*S main component already reads 304 / 0. Their file most likely shows an older
 library version. The target is unaffected.
+
+## Spacing vol. 3 — 8 px blocks, wide inset, larger list price (adopted 2026-12-08)
+
+Source: Marian's working file *Paní Výhodnost* (`oRKWNtkNijRvblVSA84FdO`), sections `3658:13892`
+("state z DS") and `3658:14182` ("kam se chceme dostat"). Claude compared the four instance pairs
+on 2026-12-08; they matched the brief.
+
+- **List wide:** the texts and the feature row get the 8 px inset too (photo stays full width,
+  radius `lg`). Wide and narrow now differ only in title size and photo corners.
+- **Gap between title / labels / info blocks:** 8 px in list (was 6) and carousel (was 4).
+- **Price Label `md`:** the amount is Heading/md, 18 / 24 (was Heading/sm 16 / 22); the label is
+  40 px tall (was 38). `sm` (carousel) unchanged.
+- Heights in Figma (main components): wide 415 → 421, narrow 380 → 386, carousel 280 → 288. A
+  long title can wrap one line earlier on wide (16 px less text width).
+
+**Token decision (owner, 2026-12-08):** the brief asked for `spacing/layout/sm`, but that token is
+responsive (8 / 12 from 360 / 16 from 600 px), which would make the card grow with the viewport.
+Instead the Deal Card got fixed component variables in `.Components`: `Deal-card/texts-gap`,
+`Deal-card/carousel-texts-gap`, `Deal-card/inset` (→ `linear/sp-linear-2`) and
+`Deal-card/features-padding-y` (→ `linear/sp-linear-1`). The group is `Deal-card` (hyphen) because
+the exporter strips spaces; they export as the `--deal-card-*` names `tokens.css` already has.
+Check them by name after the next token export.
+
+**Promo Card followed the same day (2026-12-08):** title ↔ description 8 px (`--promo-card-texts-gap`
+`var(--pixel-px-6)` → `var(--linear-sp-linear-2)`) and the 8 px text inset at both widths
+(`--promo-card-inset`, was below 400 px only); the photo still spans the card. Nothing else in the
+Promo Card copied a changed vol. 2 value (it has no Price Label; image → title stays 4 px). Heights:
+wide 304 → 306, narrow 290 → 292 (Figma main components and Storybook agree). In a listing row its
+photo and title stay level with the Deal Card at both widths. Figma: new `.Components` variables
+`Promo-card/texts-gap` (`VariableID:6720:146`) and `Promo-card/inset` (`VariableID:6720:147`)
+→ `linear/sp-linear-2`, bound on `div.product__texts` of both variants (`5495:418`, `5495:432`);
+Promo Card docs card (`6145:541`) and the `.Components` changelog card updated.
 
 ## The problem
 
