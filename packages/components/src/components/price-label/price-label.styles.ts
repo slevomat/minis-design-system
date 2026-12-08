@@ -34,14 +34,20 @@ export const priceLabelStyles = css`
     border-radius: var(--price-label-border-radius);
   }
 
-  /* Figma text style Heading/sm, kept at 16px: the label sits inside a
-     card, so it must not follow the viewport-responsive heading scale. */
+  /* Figma text style Heading/md (size md) / Heading/sm (size sm), kept at
+     18px / 16px: the label sits inside a card, so it must not follow the
+     viewport-responsive heading scale. Line height re-declared so the %
+     resolves against the amount's own size, not the inherited 14px. */
   .current {
-    font-size: var(--typography-size-md);
+    font-size: var(--typography-size-lg);
     font-weight: var(--typography-weight-semibold);
-    /* Re-declared so the % resolves against 16px, not the inherited 14px. */
-    line-height: var(--typography-line-height-138);
+    line-height: var(--typography-line-height-133);
     letter-spacing: var(--typography-spacing-n2);
+  }
+
+  :host([size="sm"]) .current {
+    font-size: var(--typography-size-md);
+    line-height: var(--typography-line-height-138);
   }
 
   ::slotted([slot="stay"]),

@@ -17,7 +17,7 @@ const meta: Meta = {
 <p><strong>Beta.</strong> A campaign banner that takes a Deal Card's place in a <strong>listing</strong> row. <strong>Listings only — never in carousels.</strong></p>
 <ul>
   <li>Same spacing as <code>&lt;minis-deal-card usage="list"&gt;</code>, so the photo and title line up with the Deal Cards next to it.</li>
-  <li>Container query on the card's own width (Figma <code>Width</code>): from 400px an 18px title and a rounded photo; below 400px a 16px title, a full-bleed square photo and an 8px text inset.</li>
+  <li>Container query on the card's own width (Figma <code>Width</code>): from 400px an 18px title and a rounded photo; below 400px a 16px title and a full-bleed square photo. The texts have an 8px inset at both widths, with 8px between title and description.</li>
   <li>The <code>headline</code> is live brand text on a cog-shaped badge. <code>theme</code> sets the badge colour (default <code>pink</code>, the only one in Figma); the text colour follows it.</li>
 </ul>
 <p>The card owns no outer spacing.</p>`,

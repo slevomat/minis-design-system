@@ -14,7 +14,7 @@ const meta: Meta = {
         component: `<p><a href="https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768" target="_blank" rel="noopener noreferrer">Open in Figma ↗</a></p>
 <p><strong>Beta.</strong> Promotes a deal in listings and carousels. The page sends the same markup everywhere; the card decides what to show.</p>
 <ul>
-  <li><strong>usage="list"</strong> (default) — search results, category pages, any vertical list of deals. Container query on the card's own width: from 400px an 18px title and a rounded photo; below 400px a 16px title, a full-bleed square photo and an 8px text inset.</li>
+  <li><strong>usage="list"</strong> (default) — search results, category pages, any vertical list of deals. Container query on the card's own width: from 400px an 18px title and a rounded photo; below 400px a 16px title and a square photo. The photo always spans the card; the texts and feature chips have an 8px inset at both widths.</li>
   <li><strong>usage="carousel"</strong> — inside a carousel / card grid. Bordered text box, 16px title; hides <code>variants</code>, <code>distance</code> and <code>features</code>, and sets the slotted labels to <code>size="sm"</code>.</li>
 </ul>
 <p>Spacing follows "Updated spacing vol. 2" (2026-12-03). The card owns no outer spacing.</p>`,

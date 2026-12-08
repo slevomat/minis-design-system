@@ -15,14 +15,14 @@ A campaign banner that takes a Deal Card's place in a **listing** row: a photo w
 
 **Listings only, never carousels** (owner, 2026-12-04). There is no `usage` attribute.
 
-It uses the same spacing as `<minis-deal-card usage="list">`, so in a row the photos and titles line up. Density follows **the card's own width** (container query, not the viewport):
+It uses the same spacing as `<minis-deal-card usage="list">` (vol. 3, 2026-12-08: 8px between title and description, 8px text inset at both widths), so in a row the photos and titles line up. Density follows **the card's own width** (container query, not the viewport):
 
 | Card width | Figma `Width` | Title | Photo | Text inset |
 |---|---|---|---|---|
-| ≥ 400px | `wide` | 18px (Heading/md) | rounded 12px | none |
+| ≥ 400px | `wide` | 18px (Heading/md) | rounded 12px | 8px left / right |
 | < 400px | `narrow` | 16px (Heading/sm) | full-bleed, square corners | 8px left / right |
 
-The card owns **no outer spacing**. The photo is always 2:1 (`object-fit: cover`).
+The photo always spans the card. The spacing tokens are fixed (Figma `.Components` → `Promo-card/*`), never the responsive `--spacing-layout-*` scale. The card owns **no outer spacing**. The photo is always 2:1 (`object-fit: cover`).
 
 ---
 
@@ -50,9 +50,9 @@ There is **no `width` attribute**: Figma `Width` is the 400px container query.
 | Token | Value |
 |---|---|
 | `--promo-card-image-radius` | `var(--border-radius-lg)` (12px) |
-| `--promo-card-texts-gap` | `var(--pixel-px-6)` |
+| `--promo-card-texts-gap` | `var(--linear-sp-linear-2)` (8px, title ↔ description) |
 | `--promo-card-title-padding-top` | `var(--linear-sp-linear-1)` |
-| `--promo-card-inset` | `var(--linear-sp-linear-2)` |
+| `--promo-card-inset` | `var(--linear-sp-linear-2)` (8px, text inset at both widths) |
 | `--promo-card-headline-padding-x` / `-y` | `var(--linear-sp-linear-4)` / `var(--linear-sp-linear-3)` |
 | `--promo-card-title-text` | `var(--color-text-primary)` |
 | `--promo-card-description-text` | `var(--color-text-secondary)` |
@@ -72,7 +72,7 @@ The badge geometry (66% wide, −10% / −40% offset) and the headline size `cla
 
 In a listing, put it in the same grid as the Deal Cards; give both the same column width.
 
-**Equal heights:** the card fills its host's height, so in a grid or flex row with the default `align-items: stretch` it is as tall as the Deal Cards next to it. The photo and title stay level with theirs; the spare height goes under the description. Don't set `align-items: start` on the row. Outside a stretching parent it keeps its own height (304 / 290px).
+**Equal heights:** the card fills its host's height, so in a grid or flex row with the default `align-items: stretch` it is as tall as the Deal Cards next to it. The photo and title stay level with theirs; the spare height goes under the description. Don't set `align-items: start` on the row. Outside a stretching parent it keeps its own height (306 / 292px).
 
 ## Don'ts
 

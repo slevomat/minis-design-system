@@ -22,8 +22,8 @@ Promotes one Slevomat deal: photo, title, rating, sale + price labels, provider 
 
 | Card width | Title | Photo | Text and tag inset |
 |---|---|---|---|
-| ≥ 400px | 18px (Heading/md) | rounded 12px | none |
-| < 400px | 16px (Heading/sm) | full-bleed, square corners | 8px left / right |
+| ≥ 400px | 18px (Heading/md) | full width, rounded 12px | 8px left / right |
+| < 400px | 16px (Heading/sm) | full width, square corners | 8px left / right |
 
 The card owns **no outer spacing**: gutters and gaps belong to the parent. The photo is always 2:1 (`object-fit: cover`).
 
@@ -58,22 +58,25 @@ Empty slots collapse with no leftover gap.
 
 ---
 
-## Spacing ("Updated spacing vol. 2", 2026-12-03)
+## Spacing ("Updated spacing vol. 2", 2026-12-03; 8px blocks and wide inset, 2026-12-08)
 
 | Part | list ≥ 400 | list < 400 | carousel | Token |
 |---|---|---|---|---|
 | Photo → title | 4 | 4 | 4 | `--deal-card-title-padding-top` |
 | Title / variants / rating | 2 | 2 | 2 | `--deal-card-title-gap` |
-| Between title, labels, info blocks | 6 | 6 | 4 | `--deal-card-texts-gap` / `--deal-card-carousel-texts-gap` |
+| Between title, labels, info blocks | 8 | 8 | 8 | `--deal-card-texts-gap` / `--deal-card-carousel-texts-gap` |
 | Sale label ↔ price label | 4 | 4 | 4 | `--deal-card-labels-gap` |
 | Provider row ↔ distance | 2 | 2 | — | `--deal-card-info-gap` |
-| Text inset (left / right) | 0 | 8 | 8 | `--deal-card-inset` |
+| Text inset (left / right) | 8 | 8 | 8 | `--deal-card-inset` |
 | Carousel text box bottom padding | — | — | 4 | `--deal-card-carousel-padding-bottom` |
 | Feature row padding (top / bottom) | 4 | 4 | — | `--deal-card-features-padding-y` |
+| Feature row inset (left / right) | 8 | 8 | — | `--deal-card-inset` |
+
+The spacing is **fixed**, not the responsive `--spacing-layout-*` scale: the card sits in a grid, so it must not grow with the viewport. In Figma the same values are the `.Components` variables `Deal-card/texts-gap`, `Deal-card/carousel-texts-gap`, `Deal-card/inset` and `Deal-card/features-padding-y` (→ `linear/sp-linear-2` / `-1`); the group is named `Deal-card` so the exporter writes `--deal-card-*`.
 
 Other tokens: `--deal-card-image-radius` (12px), `--deal-card-carousel-radius` (8px), `--deal-card-carousel-border` (`--color-border-subtle`), `--deal-card-surface`, `--deal-card-title-text`, `--deal-card-meta-text`, `--deal-card-meta-icon-size` (14px), `--deal-card-rating-padding-top` (2px), `--deal-card-info-row-gap` (16px), `--deal-card-features-gap` (8px), `--deal-card-action-inset` (8px).
 
-Measured in Storybook against Figma vol. 2: list 304px **415.6** (Figma 415), carousel 288px **280.2** (280), carousel 244px **258.2** (258). At 414px the list card matches 450 when the title fits on one line.
+Measured in Storybook against the 2026-12-08 target (Paní Výhodnost `3658:14182`): carousel 288px **288.2** (Figma 288), carousel 244px **266.2** (266); list 304px **423.4** (421) and 414px with a two-line title **482.1** (480). The 2px over on list is the feature row: `<minis-tag>` is 32px, Figma 30px (see Known gaps).
 
 ---
 

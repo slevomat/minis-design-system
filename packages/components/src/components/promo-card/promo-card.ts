@@ -14,9 +14,10 @@ type SlotName = (typeof SLOTS)[number];
  * only, never carousels. It uses the same spacing as `<minis-deal-card>` in
  * `usage="list"`, so the photo and title line up with the Deal Cards next to it.
  *
+ * - The texts sit 8px in from both sides at every width; the photo spans the card.
  * - A container query on the card's own width: from 400px an 18px title and a
- *   rounded photo; below 400px a 16px title, a full-bleed square photo and an
- *   8px text inset (Figma `Width` = `wide | narrow`).
+ *   rounded photo; below 400px a 16px title and a full-bleed square photo
+ *   (Figma `Width` = `wide | narrow`).
  * - The `headline` is live brand text (Kensington / Bebas Neue, uppercase) on a
  *   cog-shaped badge in the corner of the photo. `theme` picks the badge colour;
  *   the text colour follows it (white on pink / green / blue, dark blue on brand /

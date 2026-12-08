@@ -124,12 +124,14 @@ export const promoCardStyles = css`
     color: var(--promo-card-headline-text);
   }
 
-  /* ── Texts (= Deal Card list, vol. 2) ──────────────── */
+  /* ── Texts (= Deal Card list, vol. 3) ──────────────── */
 
+  /* The photo spans the card; the texts are inset at both widths. */
   .texts {
     display: flex;
     flex-direction: column;
     gap: var(--promo-card-texts-gap);
+    padding-inline: var(--promo-card-inset);
   }
 
   .title-block {
@@ -165,10 +167,6 @@ export const promoCardStyles = css`
     .media,
     a.link:focus-visible {
       border-radius: var(--border-radius-none);
-    }
-
-    .texts {
-      padding-inline: var(--promo-card-inset);
     }
   }
 `;

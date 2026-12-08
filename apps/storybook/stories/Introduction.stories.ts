@@ -578,6 +578,35 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
+      <!-- 2026-12-08 (Deal Card + Price Label: 8px blocks, wide inset, larger list price) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-08" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-08</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-08">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Deal Card, Price Label — 8px blocks, wide inset, larger list price (beta)</h3>
+      <ul>
+        <li><code>&lt;minis-deal-card&gt;</code> list, wide (≥ 400px): the texts and feature chips now have the 8px inset too; the photo still spans the card. A long title can wrap one line earlier.</li>
+        <li>Gap between the title, labels and info blocks: 8px in list (was 6) and carousel (was 4). Cards are 6px (list) / 8px (carousel) taller.</li>
+        <li><code>&lt;minis-price-label size="md"&gt;</code>: the price is 18px / 133% (Figma Heading/md, was 16px); the label is 40px tall (was 38). <code>size="sm"</code> unchanged.</li>
+        <li>Figma components and the Deal Card docs card updated the same day.</li>
+        <li><code>&lt;minis-promo-card&gt;</code> follows: 8px between title and description (was 6) and the 8px text inset at both widths (was below 400px only). Cards are 2px taller; in a listing row the photo and title stay level with the Deal Card. Figma Promo Card and its docs card updated.</li>
+      </ul>
+      <h4 style="margin-top:.75rem">Tokens</h4>
+      <ul>
+        <li><code>--deal-card-texts-gap</code>: <code>var(--pixel-px-6)</code> (6px) → <code>var(--linear-sp-linear-2)</code> (8px)</li>
+        <li><code>--deal-card-carousel-texts-gap</code>: <code>var(--linear-sp-linear-1)</code> (4px) → <code>var(--linear-sp-linear-2)</code> (8px)</li>
+        <li><code>--deal-card-inset</code>: unchanged (8px), now on the list card at both widths</li>
+        <li><code>--promo-card-texts-gap</code>: <code>var(--pixel-px-6)</code> (6px) → <code>var(--linear-sp-linear-2)</code> (8px)</li>
+        <li><code>--promo-card-inset</code>: unchanged (8px), now at both widths</li>
+        <li>Figma <code>.Components</code>: new <code>Deal-card/texts-gap</code>, <code>Deal-card/carousel-texts-gap</code>, <code>Deal-card/inset</code> (→ <code>linear/sp-linear-2</code>) and <code>Deal-card/features-padding-y</code> (→ <code>linear/sp-linear-1</code>), plus <code>Promo-card/texts-gap</code> and <code>Promo-card/inset</code> (→ <code>linear/sp-linear-2</code>), exported as the existing <code>--deal-card-*</code> / <code>--promo-card-*</code> names. Fixed on purpose, not the responsive <code>--spacing-layout-*</code> scale.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
       <!-- 2026-12-06 (minis 0.3.0: /minis:coach and the design coach; minis 0.2.0: /minis:illustration, /minis:animate; Illustration component) -->
       <div class="cl-heading">
         <h2 id="2026-12-06" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-06</h2>
