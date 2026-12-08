@@ -39,8 +39,7 @@ object's main colour (`--color-yellow-95`, `-blue-95`, `-red-95`, `-green-95`).
 - **No:** at 64 and smaller, on colour or photo backgrounds, in rows of illustrations, next to another
   brand object (Badge, checkmark).
 - Two versions of every piece: **no background** (400 × 400) and **cog on top** (360 cog above the
-  drawing, frame 400 × 457). The centred cog (500 × 500) was dropped on 2026-12-08. The cog never
-  moves or pulses.
+  drawing, frame 400 × 457). There are no other versions. The cog never moves or pulses.
 
 ## The library (16 pieces)
 

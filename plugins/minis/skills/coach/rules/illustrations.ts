@@ -80,13 +80,13 @@ export const illustrations = {
       advice: 'Full screens and bottom sheets get cog="top"; a dashboard card gets none.',
     },
     {
-      id: 'illustrations/cog-centred-dropped',
+      id: 'illustrations/cog-versions',
       group: 'usage',
-      text: 'Two versions of every piece: no background (400 × 400) and cog on top (400 × 457). The centred cog (500 × 500) was dropped on 2026-12-08',
+      text: 'Two versions of every piece: no background (400 × 400) and cog on top (400 × 457). There are no other versions',
       source: DOCS,
       advice:
-        'Use cog="top" (or "none"). cog="centred" is deprecated: it still renders, but as the cog on top. In Figma, use the `kolo nahore` frame, never build a `kolo stred` one.',
-      detect: [{ kind: 'attr-match', tag: TAG, where: [{ attr: 'cog', in: ['centred'] }] }],
+        'Use cog="top" or cog="none" (the default). Any other value renders no cog. In Figma, use the `bez pozadi` or `kolo nahore` frame.',
+      detect: [{ kind: 'attr-not-in', tag: TAG, attr: 'cog', values: ['none', 'top'] }],
     },
     {
       id: 'illustrations/not-in-lists',
@@ -167,8 +167,7 @@ export const illustrations = {
         {
           kind: 'pattern',
           re: String.raw`minis-illustration[^{}<>"]*\{[^}]*\b(animation(-name)?|transition)\s*:`,
-          // Any cog value but none (the deprecated alias of `top` draws a cog too).
-          also: String.raw`<minis-illustration[^>]*\bcog\s*=\s*["']?(?!none\b)[a-z]`,
+          also: String.raw`<minis-illustration[^>]*\bcog\s*=\s*["']?top`,
         },
         // A Figma script that changes a cog while working on motion (reading is fine).
         { kind: 'figma', all: [String.raw`\b(cog|kolo)\b`, String.raw`keyframe|animation|motion|rotat`, WRITES] },

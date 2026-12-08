@@ -104,8 +104,7 @@ Stroke align is CENTER. OUTSIDE only in older pieces; INSIDE on two rectangles (
 ## Cog versions and colours
 
 Each library piece has exactly two versions: no background and the cog on top. Draw the cog version
-only when the designer asks. The centred cog (500 × 500, frames `kolo stred`) was dropped on
-2026-12-08 — never make it.
+only when the designer asks. There are no other versions.
 
 | Version | Frame | Cog | Drawing (400 × 400) |
 |---|---|---|---|

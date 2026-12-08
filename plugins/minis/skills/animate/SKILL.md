@@ -18,8 +18,7 @@ description: >-
 
 Answer in the language the user writes in. Figma layer and frame names stay as they are
 (`bez pozadi`, `kolo nahore`). Every animation has two versions: no background (400 × 400) and the
-cog on top (400 × 457). The centred cog (`kolo stred`, 500 × 500) was dropped on 2026-12-08; never
-make it.
+cog on top (400 × 457). There are no other versions.
 
 Follows on from `/minis:illustration` (drawing). Times and values here were **measured on 15
 animations in Figma on 2026-11-27** (14 approved including the sushi set; rate app awaits approval;
@@ -209,8 +208,8 @@ Without a shell, say plainly which of these you couldn't check.
 ## 8. The two versions
 
 Every animation exists in two frames with **the same action and the same keys**:
-`anim / <name> / bez pozadi` 400 × 400 · `… / kolo nahore` 400 × 457. The centred cog
-(`kolo stred`, 500 × 500) was dropped on 2026-12-08 — never build it. The cog doesn't move. Build the
+`anim / <name> / bez pozadi` 400 × 400 · `… / kolo nahore` 400 × 457. No other version is
+built. The cog doesn't move. Build the
 no-background version and get it approved, then duplicate it into the cog-on-top frame (duplicating a
 frame carries the keyframes), add the cog (copy it from a cog frame; offsets
 and colours in [`/minis:illustration` → references/library.md](../illustration/references/library.md)),

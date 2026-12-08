@@ -16,8 +16,7 @@ description: >-
 
 Answer in the language the user writes in. Figma layer and frame names stay as they are in the files
 (some are Czech: `bez pozadi`, `kolo nahore`). Every piece has two versions: no background
-(400 × 400) and the cog on top (400 × 457). The centred cog (`kolo stred`, 500 × 500) was dropped on
-2026-12-08; never make it.
+(400 × 400) and the cog on top (400 × 457). There are no other versions.
 
 The goal: **a new piece laid next to the sixteen in the library must not stand out.** The numbers
 here were measured on the final library (2026-11-27); the measured tables, component keys and

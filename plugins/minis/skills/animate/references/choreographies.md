@@ -13,7 +13,7 @@ moved there 2026-12-07/08), in sections `<Name> – animace` (Czech names: Žár
 the documentation frame with the main component first, then two animation frames, `bez pozadi` and
 `kolo nahore`. Only the illustration designer (Jiří Klíma) changes them. Read them, export them to
 video, never edit them. The older copies in the designer's WIP file (`9xKbc2sMwDZS1Tq9Thg5zu`, page
-`794:1253`) still carry the dropped `kolo stred` frames; ignore those.
+`794:1253`) still carry a third, dropped version; ignore it.
 
 | Piece | Section | no bg / cog on top | Cog |
 |---|---|---|---|

@@ -11,7 +11,7 @@ const GOOD = `<section class="empty">
 </section>`;
 
 const BAD = `<section>
-  <minis-illustration name="gift" size="large" cog="centred"></minis-illustration>
+  <minis-illustration name="gift" size="large" cog="center"></minis-illustration>
   <minis-illustration name="calendar" size="sm" cog="top"></minis-illustration>
 </section>
 <ul><li><minis-illustration name="bell" size="sm"></minis-illustration></li></ul>
@@ -55,7 +55,7 @@ test('broken illustration rules come back as one note and one toast', async ($, 
   expect(note).toContain('3 × <minis-illustration>');
   expect(note).toContain('size="large"');
   expect(note).toContain('No cog at 64 pt');
-  expect(note).toContain('centred cog (500 × 500) was dropped');
+  expect(note).toContain('There are no other versions');
   expect(note).toContain('inside <li>');
   expect(note).toContain('Plays once');
   expect(note).toContain('Full animation 1.8 s');
@@ -89,7 +89,7 @@ test('an edit is judged on the whole file, or on the edit when the file is unrea
     tool: 'Edit',
     file_path: '/app/card.html',
     old_string: 'x',
-    new_string: '<minis-illustration name="coins" size="sm" cog="centred"></minis-illustration>',
+    new_string: '<minis-illustration name="coins" size="sm" cog="top"></minis-illustration>',
   });
 
   expect((ran.context ?? []).join('\n')).toContain('No cog at 64 pt');
@@ -138,7 +138,7 @@ test('the cog rule fires on an animated element that has a cog, not on any cog a
   const plain = `<minis-illustration name="bell" size="xl"></minis-illustration>
 <style>minis-illustration { animation: pop 1.8s ease-out forwards; } @media (prefers-reduced-motion: reduce) { minis-illustration { animation: none; } }</style>`;
   const withCog = plain.replace('size="xl"', 'size="xl" cog="top"');
-  const cogClass = `<minis-illustration name="bell" size="xl" cog="centred"></minis-illustration>
+  const cogClass = `<minis-illustration name="bell" size="xl" cog="top"></minis-illustration>
 <style>.illustration-cog { animation: spin 1s linear; }</style>`;
   engine(on, { '/a/plain.html': plain, '/a/cog.html': withCog, '/a/class.html': cogClass }, toasts);
 

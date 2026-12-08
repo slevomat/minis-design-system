@@ -630,15 +630,15 @@ const changelogHTML = `
       <h3 style="margin-top:1rem">Illustration — two versions; main components moved to MiniS DS</h3>
       <ul>
         <li><strong>The centred-cog version is dropped.</strong> Every piece has two versions: no background (400 × 400) and cog on top (400 × 457).</li>
-        <li><code>&lt;minis-illustration&gt;</code>: <code>cog</code> is <code>none</code> · <code>top</code>. <code>cog="centred"</code> is a <strong>deprecated alias</strong> that now renders the cog on top — replace it with <code>cog="top"</code>.</li>
+        <li><code>&lt;minis-illustration&gt;</code>: <strong>breaking:</strong> <code>cog="centred"</code> is removed; <code>cog</code> is <code>none</code> · <code>top</code>. Nobody used it; leftover markup renders without a cog — use <code>cog="top"</code>.</li>
         <li>Main components moved from the designer's WIP file to <strong>MiniS DS</strong>, page ↳ Illustrations (<code>6486:3063</code>), each the first illustration in its <em>&lt;Name&gt; – animace</em> section, next to its animations. Only the illustration designer changes them; <code>email</code> is still only in the WIP file. Code Connect points to the new components.</li>
-        <li>Storybook: Playground defaults to <code>cog="top"</code>; "All on the centred cog" is now "All with the cog on top". Docs examples use <code>cog="top"</code>.</li>
+        <li>Storybook: Playground defaults to <code>cog="top"</code>; the cog select offers none / top; the story "All on the centred cog" is removed. Docs examples use <code>cog="top"</code>.</li>
       </ul>
 
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.1: illustration skills follow the two decisions</h3>
       <ul>
         <li><code>/minis:illustration</code> and <code>/minis:animate</code>: two versions only; references point to the MiniS DS components and approved animations (new node IDs and component keys).</li>
-        <li>Design coach: advice says <code>cog="top"</code>, and a new rule flags <code>cog="centred"</code>.</li>
+        <li>Design coach: advice says <code>cog="top"</code>, and a new rule flags any <code>cog</code> value other than none / top.</li>
         <li>Version <code>0.3.0</code> → <code>0.3.1</code>; reaches people once tagged and the catalog entry moves to that tag.</li>
       </ul>
 

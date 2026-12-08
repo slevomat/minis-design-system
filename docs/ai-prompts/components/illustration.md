@@ -35,7 +35,7 @@ Dashboard card (64 px, never a cog at this size):
 |---|---|---|---|
 | `name` | see the list below | `'lightbulb'` | Which illustration |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Width of the whole illustration, cog included: sm 64 · md 96 · lg 120 · xl 224 px |
-| `cog` | `'none' \| 'top'` | `'none'` | Brand cog: none (frame 400 × 400) or a 360 px cog above the drawing (frame 400 × 457). `'centred'` is **deprecated** — the centred-cog version was dropped on 2026-12-08; it still parses but renders as `top` |
+| `cog` | `'none' \| 'top'` | `'none'` | Brand cog: none (frame 400 × 400) or a 360 px cog above the drawing (frame 400 × 457) |
 | `label` | `string` | `''` | Accessible name. Empty = decorative (`aria-hidden`); set = `role="img"` |
 
 **Names:** `lightbulb` · `map` · `compass` · `heart` · `heart-blue` · `coins` · `suitcase` · `bell` ·

@@ -38,17 +38,17 @@ All notable changes to this project will be documented in this file.
 ### Illustration — two versions; main components moved to MiniS DS
 
 - **The centred-cog version is dropped** (illustration designer's decision, 2026-12-08). Every piece now has two versions: **no background** (400 × 400) and **cog on top** (400 × 457). Already done in Figma (MiniS DS) and on the "Ilustrace Slevomat" page.
-- **`<minis-illustration>`**: `cog` is `none | top`. `cog="centred"` is a **deprecated alias** — it still parses and now renders the cog on top (400 × 457) instead of the 500 × 500 centred cog; `IllustrationCog` keeps the value with an `@deprecated` note so existing markup doesn't break. Replace it with `cog="top"`. The registry's `centred` offsets are removed.
+- **`<minis-illustration>` — breaking: `cog="centred"` removed.** `cog` is now `none | top` (`IllustrationCog = 'none' | 'top'`), and the registry's `centred` offsets are gone. Nobody used the value; markup that still says `cog="centred"` renders without a cog — use `cog="top"`.
 - **Main components moved** from the designer's WIP file (`9xKbc2sMwDZS1Tq9Thg5zu`, frame `2414:1295`) to **MiniS DS**, page `↳ Illustrations` (`6486:3063`): each is the first illustration in its `<Name> – animace` section, next to its Figma Motion animations. Only the illustration designer (Jiří Klíma) changes them. The WIP file stays the designer's working file; `email` is still only there (`3129:3056`).
 - Code Connect (`illustration.figma.ts`): 15 pieces now map to the MiniS DS components (`6667:110239` …); `email` stays on the WIP file.
-- Storybook: the Playground defaults to `cog: 'top'`, the cog select offers `none` / `top`, and "All on the centred cog" is now "All with the cog on top".
+- Storybook: the Playground defaults to `cog: 'top'`, the cog select offers `none` / `top`, "Cog versions" shows none and top, "Sizes" uses `top`, and the story "All on the centred cog" is removed.
 - Docs: `docs/ai-prompts/components/illustration.md`, `docs/ai-prompts/illustrations.md` and `docs/ai-prompts/index.md` — every `cog="centred"` example (full screen, bottom sheets 120 / 96) is now `cog="top"`.
 
 ### Plugin — `minis` 0.3.1: illustration skills follow the two decisions
 
 - **`/minis:illustration`**: two versions only (no `kolo stred`); `references/library.md` points to the MiniS DS components with their new node IDs and component keys (email stays in the WIP file), and drops the centred-cog offsets. `scripts/proposal-section.js` also uses the local main component when the proposal section is on the MiniS DS Illustrations page. The rule "never write to the illustration file" stays, plus: the main components are in MiniS DS and only the illustration designer changes them.
 - **`/minis:animate`**: "The two versions" (`bez pozadi` 400 × 400, `kolo nahore` 400 × 457), the checklist and the video export (always 400 wide) updated; `references/choreographies.md` lists the approved animations in MiniS DS (sections and frames `6667:…`).
-- **Design coach** (`skills/coach/rules/illustrations.ts`, read 2026-12-08): advice says `cog="top"`; new rule `illustrations/cog-centred-dropped` flags `cog="centred"`; the "cog never moves" check matches any cog value but `none`. Tests updated (`claude plugin test plugins/minis`: 11 pass).
+- **Design coach** (`skills/coach/rules/illustrations.ts`, read 2026-12-08): advice says `cog="top"`; new rule `illustrations/cog-versions` flags any `cog` value other than `none` / `top`; the "cog never moves" check matches `cog="top"`. Tests updated (`claude plugin test plugins/minis`: 11 pass).
 - Version `0.3.0` → `0.3.1`. It reaches people once it is tagged (`minis--v0.3.1`) and the catalog entry in `slevomat/claude-marketplace` moves to that tag.
 
 ## 2026-12-06
