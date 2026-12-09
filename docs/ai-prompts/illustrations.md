@@ -6,8 +6,10 @@ The picture only accompanies; the text and the button carry the message.
 
 - **In code:** [`<minis-illustration>`](./components/illustration.md) (beta) — the 16 library pieces,
   static, with an optional brand cog.
-- **In Figma:** the published illustration library (file `9xKbc2sMwDZS1Tq9Thg5zu`); the Illustrations
-  docs card in MiniS DS (page `↳ Illustrations`, `6486:3063`).
+- **In Figma:** MiniS DS, page `↳ Illustrations` (`6486:3063`): the library's main components (each
+  the first illustration in its `<Name> – animace` section), their Figma Motion animations and the
+  Illustrations docs card. Only the illustration designer (Jiří Klíma) changes the main components.
+  The designer's WIP file `9xKbc2sMwDZS1Tq9Thg5zu` stays the working file; `email` is still only there.
 - **New pieces and motion:** `/minis:illustration` and `/minis:animate` from the `minis` plugin —
   always as proposals the illustration designer approves (below).
 - **Advice while you build:** the design coach (`/minis:coach`, plan 035) checks screens and Figma
@@ -30,14 +32,14 @@ or make one bigger than the text and the button. One illustration per screen.
 
 ## The brand cog
 
-The cog is the Slevomat brand shape behind or above a piece. Its colour is the `-95` tint of the
+The cog is the Slevomat brand shape above a piece. Its colour is the `-95` tint of the
 object's main colour (`--color-yellow-95`, `-blue-95`, `-red-95`, `-green-95`).
 
 - **Yes:** full screens, bottom sheets, an illustration standing alone on white or light grey.
 - **No:** at 64 and smaller, on colour or photo backgrounds, in rows of illustrations, next to another
   brand object (Badge, checkmark).
-- Two versions: **centred** (500 × 500 cog, the drawing optically centred on it) and **on top**
-  (360 cog above the drawing, frame 400 × 457). The cog never moves or pulses.
+- Two versions of every piece: **no background** (400 × 400) and **cog on top** (360 cog above the
+  drawing, frame 400 × 457). There are no other versions. The cog never moves or pulses.
 
 ## The library (16 pieces)
 

@@ -9,9 +9,10 @@ with Figma, Figma is right — say so in your summary so this page gets fixed.
 
 | What | Where |
 |---|---|
-| Illustration file (the designer's, **never write here**) | `9xKbc2sMwDZS1Tq9Thg5zu` "WIP – Slevomat – Illustration" |
-| Library components (16 × 400 × 400) | frame `2414:1295` on page `1741:530` "AI Playground" |
-| Animation sections | page `794:1253` "🖼️ Illustration library", sections `<Name> – animace` |
+| Library main components (400 × 400) | **MiniS DS** `mfiAVMWkxiBRGnegjqLMNW`, page `↳ Illustrations` `6486:3063`: each is the first illustration in its section `<Name> – animace` (moved there 2026-12-07/08). Only the illustration designer (Jiří Klíma) changes them |
+| Animations (Figma Motion) | MiniS DS, page `6486:3063`, the same `<Name> – animace` sections |
+| Illustration file (the designer's WIP, **never write here**) | `9xKbc2sMwDZS1Tq9Thg5zu` "WIP – Slevomat – Illustration" — the working file; `email` (`3129:3056`) is still only there |
+| Older copies in the WIP file | animation sections on page `794:1253` "🖼️ Illustration library"; the old component frame on page `1741:530` "AI Playground" |
 | Rules presentation | frame `3261:4570` on page `794:1253` (12 slides, Czech) |
 | Approved example of a new piece | sushi set v4 `3331:4838` (not a library component yet) |
 | Docs card in MiniS DS | `mfiAVMWkxiBRGnegjqLMNW`, page `↳ Illustrations` `6486:3063`, card `6490:1026` |
@@ -22,36 +23,37 @@ older notes mention no longer exist. Look things up by name when an ID fails.
 
 ## Component keys
 
-**The illustration file is not a published library** (checked 2026-12-06: `importComponentByKeyAsync`
-fails in MiniS DS, and `search_design_system` doesn't find the pieces). The instances on the MiniS DS
-docs card were pasted in. So getting a neighbour into a file works in this order
-([scripts/proposal-section.js](../scripts/proposal-section.js) does 1 and 2):
+The main components live in MiniS DS (read 2026-12-08; they were not yet in a published library
+version then — check with `search_design_system` before relying on an import). Getting a neighbour
+into a file works in this order ([scripts/proposal-section.js](../scripts/proposal-section.js) does
+1–3):
 
-1. `importComponentByKeyAsync(key)` — works only if the file is published one day;
-2. clone an instance of that piece already in the file (matched by main-component key) — in MiniS DS
+1. `importComponentByKeyAsync(key)` — works once MiniS DS is published with the pieces;
+2. on the MiniS DS Illustrations page itself: the local main component, matched by key;
+3. clone an instance of that piece already in the file (matched by main-component key) — in MiniS DS
    the docs card has bell, rate app, gift and heart blue;
-3. otherwise ask the user to copy the piece from the illustration file
-   (`https://www.figma.com/design/9xKbc2sMwDZS1Tq9Thg5zu`, frame `2414:1295`) and paste it into the
+4. otherwise ask the user to copy the piece from MiniS DS
+   (`https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW`, page `6486:3063`) and paste it into the
    section, then run the script again — it finds the pasted instance by key.
 
-| Piece | Key in code | Component | Component key |
+| Piece | Key in code | Component (MiniS DS) | Component key |
 |---|---|---|---|
-| Lightbulb | `lightbulb` | `2756:1497` | `c103945048fcce8ffbc5e19b56fe63f354136253` |
-| Map | `map` | `2888:1283` | `7e3228a830be512af50c7bbe8458154fbac7a3a8` |
-| Compass | `compass` | `2888:1628` | `f5e621b8bb1d9647360dabf730dfc4893efe6330` |
-| Heart (red) | `heart` | `2888:1712` | `a6e223712333bf73a7d7601f779bee2bcf6fef71` |
-| Heart blue | `heart-blue` | `2888:1713` | `3070b58356a5646aeca6763b35e5eec4e70102c7` |
-| Coins | `coins` | `2888:1496` | `11a8a7affed8e1009792119d8d6c0c1ca1320c8f` |
-| Suitcase | `suitcase` | `2888:1804` | `83ae83328c315bbbed097a88cf9dc9756ff9f04b` |
-| Bell | `bell` | `2888:1805` | `7b462a6809fab4d9b5b1107f25004464c53f1a73` |
-| Calendar | `calendar` | `2888:1885` | `401b8f0a491a87d2a8aeae3d2cc21d0ebac0d72d` |
-| Gift | `gift` | `2888:1806` | `66137aea96e2b668488e477a7f456cc8e766bb96` |
-| Lock | `lock` | `2888:1997` | `55b4419b5fe403ff1d539d231500a6b90115adae` |
-| No internet | `no-internet` | `2888:1998` | `49a837ee62771456febfb04f7b5be74f4c260a35` |
-| Feedback | `feedback` | `2888:1886` | `33d0bb8cc391fc8cdb3cf8575975903979cd97da` |
-| Cart | `cart` | `2888:1887` | `c35f8c9e174b44440f474e61d4bcb2a1447528bc` |
-| Email | `email` | `3129:3056` | `bf54306cd9a5adf56f597271e8807fcd1a84f20a` |
-| Rate app | `rate-app` | `3238:3525` | `0718dd9d386b7e1fe154792298fae06fb486dfc8` |
+| Lightbulb | `lightbulb` | `6667:110239` | `87026fb091aa33f392abdfef6144e7b2d1e32bbd` |
+| Map | `map` | `6667:110453` | `efa6852169f7b6a2e590807ff7948bc71661b19e` |
+| Compass | `compass` | `6667:110744` | `cf9462cc756c62622f7ef94c9b83c32e75771faf` |
+| Heart (red) | `heart` | `6667:110909` | `8e8a0bf292946885ca3a9d00dc007c1caaba735c` |
+| Heart blue | `heart-blue` | `6667:111020` | `eb9d79efcbd465622394a98a51327a4958e9eed1` |
+| Coins | `coins` | `6667:111131` | `5fca482126a4cdc45773e939673bfb6d1f260b5d` |
+| Suitcase | `suitcase` | `6667:111360` | `81649526be61abd8b872d1f256efb2d6994cc8ff` |
+| Bell | `bell` | `6667:111521` | `dada8cb4959cb42c0f1ef4442ad7ed2fe70f59dc` |
+| Calendar | `calendar` | `6667:111711` | `ec14ccb45767c9277ef17d23860322fb799e3555` |
+| Gift | `gift` | `6667:112269` | `21044e99a0d2edf0166bdea586e4195414663888` |
+| Lock | `lock` | `6667:112496` | `0d8367d5948c07eca24f796ae3c16b7a08743531` |
+| No internet | `no-internet` | `6667:112666` | `0720707b332860ee36ff1d5329cba67dff355787` |
+| Feedback | `feedback` | `6667:112879` | `d952eefc490001f6dddc5c19a66ad192d2ea2861` |
+| Cart | `cart` | `6667:113053` | `ee5ada2ef1c8435d8bf8a8d5b4aa25ee5c7e01e1` |
+| Email | `email` | `3129:3056` (WIP file only) | `bf54306cd9a5adf56f597271e8807fcd1a84f20a` |
+| Rate app | `rate-app` | `6667:113285` | `96c999c3af86507fde0f3eecddf9121f427a20c0` |
 
 Where each one belongs in the app: cart → empty cart · heart → empty Favourites · bell → empty
 Notifications and "Don't let it expire" panels · lock → password change · email → "Check your
@@ -101,17 +103,13 @@ Stroke align is CENTER. OUTSIDE only in older pieces; INSIDE on two rectangles (
 
 ## Cog versions and colours
 
-Each library piece also exists with the brand cog. Draw these only when the designer asks.
+Each library piece has exactly two versions: no background and the cog on top. Draw the cog version
+only when the designer asks. There are no other versions.
 
 | Version | Frame | Cog | Drawing (400 × 400) |
 |---|---|---|---|
 | No background | 400 × 400 | — | 0, 0 |
-| Centred cog | 500 × 500 | 500 × 500 at 0, 0 | per piece, below (optically centred) |
 | Cog on top | 400 × 457 | 360 × 360 at x 20 (lock x 12), y 0 | 0, 57 |
-
-Drawing offsets in the centred version (x, y): lightbulb 50,60 · map 50,42 · compass 50,50 ·
-heart / heart blue 50,62 · coins 50,50 · suitcase 50,50 · bell 47,44 · calendar 50,55 · gift 50,46 ·
-lock 58,38 · no internet 50,60 · feedback 50,58 · cart 50,39 · email 50,60 · rate app 50,58.
 
 Cog colour = the `-95` tint of the object's main colour: `--color-yellow-95` `#FFF3E0` (lightbulb,
 compass, coins, bell, lock, email) · `--color-blue-95` `#E6F7FC` (heart blue, suitcase, calendar, no

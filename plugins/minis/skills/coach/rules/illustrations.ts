@@ -30,7 +30,7 @@ export const illustrations = {
   title: 'Illustrations',
   plan: 'todo-plans/034-illustration-skills.md',
   sources: [CARD, DOCS],
-  read: '2026-12-06',
+  read: '2026-12-08',
   skills: [
     { command: '/minis:illustration', when: 'a new or changed illustration (always a proposal)' },
     { command: '/minis:animate', when: 'animating an illustration (on a copy, as a proposal)' },
@@ -38,7 +38,7 @@ export const illustrations = {
   scope: {
     extensions: ['html', 'htm', 'ts', 'tsx', 'js', 'jsx', 'vue', 'svelte', 'astro', 'latte', 'css', 'styl', 'svg'],
     markers: [String.raw`<minis-illustration`, String.raw`minis-illustration`, String.raw`(^|/)illustrations?/`],
-    figma: [String.raw`illu /`, String.raw`illustration`, String.raw`ilustrac`, String.raw`kolo (stred|nahore)`, '9xKbc2sMwDZS1Tq9Thg5zu'],
+    figma: [String.raw`illu /`, String.raw`illustration`, String.raw`ilustrac`, String.raw`kolo nahore`, '9xKbc2sMwDZS1Tq9Thg5zu'],
   },
   rules: [
     // ── Usage ────────────────────────────────────────────────────────────────
@@ -77,7 +77,16 @@ export const illustrations = {
       id: 'illustrations/cog-where',
       group: 'usage',
       text: 'Use the cog on full screens, in bottom sheets and when the illustration stands alone on white or light grey',
-      advice: 'Full screens and bottom sheets get cog="centred" (or "top" on a full screen); a dashboard card gets none.',
+      advice: 'Full screens and bottom sheets get cog="top"; a dashboard card gets none.',
+    },
+    {
+      id: 'illustrations/cog-versions',
+      group: 'usage',
+      text: 'Two versions of every piece: no background (400 × 400) and cog on top (400 × 457). There are no other versions',
+      source: DOCS,
+      advice:
+        'Use cog="top" or cog="none" (the default). Any other value renders no cog. In Figma, use the `bez pozadi` or `kolo nahore` frame.',
+      detect: [{ kind: 'attr-not-in', tag: TAG, attr: 'cog', values: ['none', 'top'] }],
     },
     {
       id: 'illustrations/not-in-lists',
@@ -99,7 +108,7 @@ export const illustrations = {
       group: 'usage',
       text: 'Do not recolour, crop or stretch; use the version that fits the layout',
       advice:
-        'Remove the filter / crop / non-uniform scaling. Pick the version that fits instead: no background, centred cog or cog on top, at one of the four sizes.',
+        'Remove the filter / crop / non-uniform scaling. Pick the version that fits instead: no background or cog on top, at one of the four sizes.',
       detect: [
         {
           kind: 'pattern',
@@ -158,7 +167,7 @@ export const illustrations = {
         {
           kind: 'pattern',
           re: String.raw`minis-illustration[^{}<>"]*\{[^}]*\b(animation(-name)?|transition)\s*:`,
-          also: String.raw`<minis-illustration[^>]*\bcog\s*=\s*["']?(centred|top)`,
+          also: String.raw`<minis-illustration[^>]*\bcog\s*=\s*["']?top`,
         },
         // A Figma script that changes a cog while working on motion (reading is fine).
         { kind: 'figma', all: [String.raw`\b(cog|kolo)\b`, String.raw`keyframe|animation|motion|rotat`, WRITES] },

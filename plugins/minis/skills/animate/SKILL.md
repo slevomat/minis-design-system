@@ -17,7 +17,8 @@ description: >-
 > video check couldn't run, and hand the user the `export_video` link to watch.
 
 Answer in the language the user writes in. Figma layer and frame names stay as they are
-(`bez pozadi`, `kolo stred`, `kolo nahore`).
+(`bez pozadi`, `kolo nahore`). Every animation has two versions: no background (400 × 400) and the
+cog on top (400 × 457). There are no other versions.
 
 Follows on from `/minis:illustration` (drawing). Times and values here were **measured on 15
 animations in Figma on 2026-11-27** (14 approved including the sushi set; rate app awaits approval;
@@ -30,19 +31,22 @@ the cart has no animation) and taken from the designer's rules presentation.
 ## 1. The proposal rule
 
 There are no Figma branches at Slevomat, so an animation is a **proposal** too, and **only the
-illustration designer (currently Jiří Klíma) takes it into the illustration file.**
+illustration designer (currently Jiří Klíma) takes it into the library.** The library's main
+components and approved animations live in MiniS DS, page `↳ Illustrations` (`6486:3063`), and only
+the illustration designer changes them.
 
 - **Never animate a library component or an approved animation frame.** Work on a copy.
 - **Where:** in the **user's own current Figma file** (ask for its link), in a section
-  `Animation proposal — <name>`; get an instance of the piece (the library isn't published: clone one
-  already in the file, or ask the user to paste it from the illustration file — `/minis:illustration`'s
+  `Animation proposal — <name>`; get an instance of the piece (import it by key, clone one already in
+  the file, or ask the user to paste it from MiniS DS — `/minis:illustration`'s
   `references/library.md` → Component keys), place it in a
   new top-level frame `anim / <name> / bez pozadi` (400 × 400) and **detach** it there. A
   **design-system owner** works in MiniS DS (`mfiAVMWkxiBRGnegjqLMNW`), page `↳ Illustrations`
   (`6486:3063`), section `Illustration proposals`. If a write to MiniS DS fails with a permission
   error, the user isn't an owner: use their own file.
-- The designer's file (`9xKbc2sMwDZS1Tq9Thg5zu`) is **read-only** for this skill: read the approved
-  frames, export them to video for reference, never edit them. The one exception is the illustration
+- The approved frames in MiniS DS and the designer's WIP file (`9xKbc2sMwDZS1Tq9Thg5zu`) are
+  **read-only** for this skill: read the approved frames, export them to video for reference, never
+  edit them. The one exception is the illustration
   designer working on their own file at their explicit request.
 - End with the review request (section 6, step 8).
 
@@ -171,12 +175,12 @@ numbers alone produced a "really bad" animation.
 8. **Hand it in for review** — same as `/minis:illustration` section 14: a review note in the section,
    a ready Figma comment text @-mentioning the illustration designer, and a GitHub issue
    `Animation proposal: <name>` in `slevomat/minis-design-system` (ask before creating it). Only after
-   approval: the other two versions (section 8), and the designer's own export to the web and Lottie.
+   approval: the cog-on-top version (section 8), and the designer's own export to the web and Lottie.
 
 ## 7. Check (mandatory before showing)
 
-`export_video` (`nodeId` = the top-level frame, `fps: 30`, `constraint: {type: 'WIDTH', value: 400}`,
-500 for the centred cog) → download → contact sheets with
+`export_video` (`nodeId` = the top-level frame, `fps: 30`, `constraint: {type: 'WIDTH', value: 400}`
+— both versions are 400 wide) → download → contact sheets with
 [scripts/contact-sheet.sh](scripts/contact-sheet.sh) → look at them. It returns a `downloadUrl`, or a
 `jobId` to poll after 10–15 s. Keep the files in a scratch folder.
 
@@ -192,7 +196,7 @@ bash "${CLAUDE_SKILL_DIR}/scripts/contact-sheet.sh" anim.mp4 ./sheets 0.9 0.5
 - [ ] The first motion comes no earlier than 0.10 s and the main action starts at 0.30–0.48 s.
 - [ ] Nothing is clipped by the frame edge; no hole or foreign silhouette under a moving part.
 - [ ] The cog stands still. The body doesn't wobble; deformation within section 4.
-- [ ] All three versions do the same thing at the same time.
+- [ ] Both versions do the same thing at the same time.
 - [ ] Colours and glosses change only through an overlay.
 - [ ] Step through the frames around each beat (1/30 s): no jumps, no jolts.
 - [ ] The animation does exactly what the user described — nothing more, nothing missing.
@@ -201,12 +205,13 @@ bash "${CLAUDE_SKILL_DIR}/scripts/contact-sheet.sh" anim.mp4 ./sheets 0.9 0.5
 
 Without a shell, say plainly which of these you couldn't check.
 
-## 8. The three versions
+## 8. The two versions
 
-Every animation exists in three frames with **the same action and the same keys**:
-`anim / <name> / bez pozadi` 400 × 400 · `… / kolo stred` 500 × 500 · `… / kolo nahore` 400 × 457.
-The cog doesn't move. Build the no-background version and get it approved, then duplicate it into the
-other two (duplicating a frame carries the keyframes), add the cog (copy it from a cog frame; offsets
+Every animation exists in two frames with **the same action and the same keys**:
+`anim / <name> / bez pozadi` 400 × 400 · `… / kolo nahore` 400 × 457. No other version is
+built. The cog doesn't move. Build the
+no-background version and get it approved, then duplicate it into the cog-on-top frame (duplicating a
+frame carries the keyframes), add the cog (copy it from a cog frame; offsets
 and colours in [`/minis:illustration` → references/library.md](../illustration/references/library.md)),
 and check nothing got clipped.
 
