@@ -90,3 +90,28 @@ export const WithIcon: Story = {
     </div>
   `,
 };
+
+export const ActiveTrigger: Story = {
+  name: 'Selected trigger (current page inside)',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`active` makes the trigger look like a selected navigation item, because the current page is one of the items inside. `color="positive"` matches a green item. `active-label` is read by screen readers only. Inside `<minis-navigation>` this is set for you.',
+      },
+    },
+  },
+  render: () => html`
+    <div style="display:flex;gap:48px;padding-bottom:220px">
+      <minis-menu label="Další" active active-label="aktuální stránka: Dárky">
+        <minis-navigation-item href="/potraviny">Potraviny</minis-navigation-item>
+        <minis-navigation-item href="/darky" active>Dárky</minis-navigation-item>
+        <minis-navigation-item href="/benefity">Benefity</minis-navigation-item>
+      </minis-menu>
+      <minis-menu label="Další" active color="positive" active-label="aktuální stránka: Pro přírodu">
+        <minis-navigation-item href="/darky">Dárky</minis-navigation-item>
+        <minis-navigation-item href="/pro-prirodu" color="positive" active>Pro přírodu</minis-navigation-item>
+      </minis-menu>
+    </div>
+  `,
+};

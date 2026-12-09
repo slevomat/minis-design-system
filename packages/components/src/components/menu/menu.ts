@@ -1,4 +1,4 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import { menuStyles } from './menu.styles.js';
 import '@minis/icons';
@@ -7,6 +7,9 @@ let uid = 0;
 
 /** Which edge of the trigger the panel aligns to. */
 export type MenuPlacement = 'start' | 'end';
+
+/** Accent of a selected (`active`) trigger. */
+export type MenuColor = 'default' | 'positive';
 
 /**
  * Mini*S Menu Component
@@ -21,6 +24,9 @@ export type MenuPlacement = 'start' | 'end';
  *
  * @slot      - Menu items (links, buttons, `<minis-navigation-item>`)
  * @slot icon - Optional leading icon in the trigger
+ *
+ * Set `active` when the current page is one of the items inside: the trigger
+ * then looks selected, like a navigation item (`color="positive"` for green).
  *
  * @fires toggle - Fires after the menu opens or closes. detail: `{ open: boolean }`
  *
@@ -54,6 +60,30 @@ export class MinisMenu extends LitElement {
    */
   @property({ type: String, reflect: true })
   placement: MenuPlacement = 'start';
+
+  /**
+   * Marks the trigger as selected because the current page is one of the items
+   * inside the menu. The trigger takes the selected look of a navigation item
+   * (accent colour, bold, underline), so the row never has to reorder to show
+   * where you are. `<minis-navigation>` sets this for its "Další" menu.
+   */
+  @property({ type: Boolean, reflect: true })
+  active = false;
+
+  /**
+   * Accent of the selected trigger, matching the selected item inside:
+   * `default` (blue link colour) or `positive` (green). Only used with `active`.
+   */
+  @property({ type: String, reflect: true })
+  color: MenuColor = 'default';
+
+  /**
+   * Screen-reader text added to the trigger's name while `active`, e.g.
+   * `"aktuální stránka: Krása a relax"` → read as "Další, aktuální stránka: …".
+   * Not shown on screen.
+   */
+  @property({ type: String, attribute: 'active-label' })
+  activeLabel = '';
 
   @query('.trigger')
   private _trigger!: HTMLButtonElement;
@@ -238,7 +268,10 @@ export class MinisMenu extends LitElement {
         @keydown=${this._onKeyDown}
       >
         <slot name="icon"></slot>
-        ${this.label}
+        <span class="label" data-label=${this.label}>${this.label}</span>
+        ${this.active && this.activeLabel
+          ? html`<span class="visually-hidden">, ${this.activeLabel}</span>`
+          : nothing}
         <minis-icon class="chevron" name="arrow-down" size="20"></minis-icon>
       </button>
 

@@ -21,6 +21,9 @@ needed.
 | `label` | `string` | `''` | Trigger label |
 | `open` | `boolean` | `false` | Open state. Reflected, so `:host([open])` styling works |
 | `placement` | `'start' \| 'end'` | `'start'` | Which edge of the trigger the panel lines up with |
+| `active` | `boolean` | `false` | The current page is one of the items inside: the trigger looks like a selected navigation item (accent colour, bold, underline). Reflected. `<minis-navigation>` sets it on "Další" |
+| `color` | `'default' \| 'positive'` | `'default'` | Accent of the selected trigger — match the selected item inside (`positive` = green). Only used with `active` |
+| `active-label` | `string` | `''` | Screen-reader text appended to the trigger's name while `active`, e.g. `aktuální stránka: Krása` → "Další, aktuální stránka: Krása". Not shown |
 
 ### Slots
 
@@ -44,6 +47,24 @@ needed.
 | Method | Description |
 |---|---|
 | `syncItems()` | Re-stamps `role="menuitem"`, `tabindex="-1"` and `in-menu` on the current items. Called automatically on slotchange and on open; public because `<minis-navigation>` moves items in and out of the panel after its own measure pass, when no slotchange fires |
+
+---
+
+## Selected trigger
+
+When the current page is one of the menu's items, set `active` on the menu (and `active` on the
+item). The trigger then looks exactly like a selected navigation item, and the item is highlighted
+in the panel. The trigger reserves its bold width up front, so selecting it never changes its
+width.
+
+```html
+<minis-menu label="Další" active active-label="aktuální stránka: Dárky">
+  <minis-navigation-item href="/potraviny">Potraviny</minis-navigation-item>
+  <minis-navigation-item href="/darky" active>Dárky</minis-navigation-item>
+</minis-menu>
+```
+
+Inside `<minis-navigation>` you never set these yourself — the navigation does it.
 
 ---
 
@@ -112,6 +133,7 @@ There is no collision detection: the panel does not flip or shift on its own.
 | `--menu-trigger-icon-size` | `--navigation-item-icon-size` (24px) | Trigger icon box |
 | `--menu-trigger-text` | `--color-text-primary` | Trigger label colour |
 | `--menu-trigger-accent` | `--color-text-accent-link` | Trigger colour on hover and while open |
+| `--navigation-item-active-accent` / `--navigation-item-active-border-color` | `--color-text-accent-link` | Selected (`active`) trigger colour and underline — the same tokens as a selected navigation item; `color="positive"` uses `--color-text-accent-positive` |
 | `--menu-item-gap` | `--linear-sp-linear-1` (4px) | Icon ↔ label inside an item |
 | `--menu-item-padding-y` | `--linear-sp-linear-2` (8px) | Item row padding |
 | `--menu-item-padding-x` | `--linear-sp-linear-3` (12px) | Item row padding |

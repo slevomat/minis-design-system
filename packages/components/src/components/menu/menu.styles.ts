@@ -42,6 +42,55 @@ export const menuStyles = css`
     color: var(--menu-trigger-accent, var(--color-text-accent-link, #006eb9));
   }
 
+  /* =====================
+     SELECTED TRIGGER
+     The current page sits inside the menu. Same look as a selected
+     navigation item: accent text, bold, accent underline — read from the
+     --navigation-item-active-* tokens, so the two can never drift apart.
+     ===================== */
+
+  :host([active]) .trigger {
+    color: var(--navigation-item-active-accent, var(--color-text-accent-link, #006eb9));
+    border-bottom-color: var(--navigation-item-active-border-color, var(--color-text-accent-link, #006eb9));
+    font-weight: var(--typography-weight-bold, 700);
+  }
+
+  :host([active][color='positive']) .trigger {
+    color: var(--color-text-accent-positive);
+    border-bottom-color: var(--color-text-accent-positive);
+  }
+
+  /* Bold-width sizer, as in navigation-item: a hidden bold copy of the label
+     reserves the selected width, so selecting never changes the trigger's
+     width — and never reshuffles the navigation row around it. */
+  .label {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .label::after {
+    content: attr(data-label);
+    font-weight: var(--typography-weight-bold, 700);
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .trigger:focus-visible {
     outline: 2px solid var(--color-border-focus, #4a90d9);
     outline-offset: 2px;

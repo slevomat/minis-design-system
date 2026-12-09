@@ -578,6 +578,28 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
+      <!-- 2026-12-09 (Navigation, Menu: "Další" selected instead of reordering) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-09" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-09</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-09">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Navigation, Menu — "Další" is selected instead of the row reordering</h3>
+      <ul>
+        <li><code>&lt;minis-navigation variant="main-nav"&gt;</code>: the row keeps source order whatever is active. An active item that doesn't fit stays in the "Další" menu; <strong>"Další" is shown selected</strong> (blue, bold, underline; green for a <code>color="positive"</code> item) and the item is highlighted in the panel. Before, the item was pulled into the row and categories moved from page to page.</li>
+        <li>New <code>current-label</code> attribute (default <code>aktuální stránka</code>): screen readers hear "Další, aktuální stránka: Dárky".</li>
+        <li><code>&lt;minis-menu&gt;</code>: new <code>active</code>, <code>color</code> (<code>default | positive</code>) and <code>active-label</code> props for the selected trigger, which reserves its bold width.</li>
+        <li><code>&lt;minis-navigation-item&gt;</code>: the active item carries <code>aria-current</code>.</li>
+        <li>New stories: Navigation → Overflow — selected item in the menu, Menu → Selected trigger. Figma Navigation component and docs card updated.</li>
+      </ul>
+      <h4>Tokens</h4>
+      <ul>
+        <li>No new tokens — the selected trigger reads <code>--navigation-item-active-accent</code>, <code>--navigation-item-active-border-color</code> and <code>--color-text-accent-positive</code>.</li>
+      </ul>
+
       <!-- 2026-12-08 (Deal Card + Price Label: 8px blocks, wide inset, larger list price) -->
       <div class="cl-heading">
         <h2 id="2026-12-08" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-08</h2>

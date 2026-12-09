@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-09
+
+### Navigation, Menu — "Další" is selected instead of the row reordering
+
+- **`<minis-navigation variant="main-nav">`:** the row keeps source order whatever is active. Until now an active item that didn't fit was pulled into the row and the last fitting item pushed into the menu, so categories moved from page to page. Now the active item stays in the "Další" menu: **"Další" is shown selected** (blue, bold, underline; green when the item is `color="positive"`) and the item is highlighted in the panel.
+- New `current-label` attribute (default `aktuální stránka`): screen readers hear "Další, aktuální stránka: Dárky" while the menu holds the active item.
+- **`<minis-menu>`:** new `active` (reflected), `color` (`default | positive`) and `active-label` props for the selected trigger. The trigger reserves its bold width, so selecting it never changes its width.
+- **`<minis-navigation-item>`:** the active item now carries `aria-current="page"` (links) / `aria-current="true"` (buttons).
+- Storybook: new stories *Navigation → Overflow — selected item in the menu* and *Menu → Selected trigger*. Figma Navigation component and docs card updated the same day.
+
+#### Tokens
+
+- No new tokens. The selected trigger reads the existing `--navigation-item-active-accent`, `--navigation-item-active-border-color` and `--color-text-accent-positive`.
+
 ## 2026-12-08
 
 ### Deal Card, Price Label — 8 px blocks, wide inset, larger list price (beta)

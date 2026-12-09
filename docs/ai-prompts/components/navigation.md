@@ -18,6 +18,7 @@ The Navigation component consists of a set of elements used to build the main Sl
 | `variant` | `'main-nav' \| 'tabs'` | `'main-nav'` | Visual pattern. The legacy value `horizontal` is accepted and normalised to `main-nav` |
 | `breakpoint` | `'2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl' \| '4xl'` | `'md'` | **`main-nav` only.** Width at which the bar stops scrolling and starts collapsing overflow into the menu. Measured against the component's **own width**. Ignored by `tabs` |
 | `overflow-label` | `string` | `'Další'` | **`main-nav` only.** Label of the menu holding the items that did not fit |
+| `current-label` | `string` | `'aktuální stránka'` | **`main-nav` only.** Screen-reader text on "Další" while it holds the active item: "Další, aktuální stránka: Dárky" |
 | `aria-label` | `string` | `'Navigation'` | Accessible label for the inner `<nav>` element — always provide a meaningful value |
 
 ### Slots
@@ -47,10 +48,12 @@ Three things worth knowing:
 - **The breakpoint is measured on the component's own width, not the viewport**, so a nav placed in
   a narrow column behaves like a nav on a narrow screen. The comparison happens in JS (a
   `ResizeObserver`), because deciding how many items fit needs measurement that CSS cannot do.
-- **The active item is never hidden in the menu.** If it would overflow, it stays in the row and the
-  last item that fits is pushed into the menu instead — so the current page is always visible. That
-  is why the row can read `Extra slevy · Cestování · Zážitky · Krása · Benefity · Další` with the
-  middle categories in the menu.
+- **The row never reorders.** Items fill the row in source order and the rest go into the menu,
+  whatever is active. When the active item sits in the menu, **"Další" is shown selected** — same
+  colour, bold and underline as a selected item (green when the item is `color="positive"`) — and
+  the item is highlighted inside the panel. Screen readers hear "Další, aktuální stránka: Dárky"
+  (`current-label`). Until 2026-12-09 the active item was pulled into the row instead, which made
+  the categories jump around from page to page.
 - **Above the breakpoint the bar is no longer a scroll container.** It has to be: `overflow-x: auto`
   makes the vertical axis a scrollport too, which would clip the open panel.
 
@@ -268,7 +271,8 @@ Positive (green) states use `--color-text-accent-positive` directly (no override
 - Always provide a meaningful `aria-label` on `<minis-navigation>` — it becomes the `<nav aria-label>`.
 - Items with `href` render as `<a>` — announced as links by screen readers.
 - Items without `href` render as `<button>` — appropriate for SPA/JS-driven navigation.
-- Active state is visual only. For full ARIA tab widget semantics in complex SPAs, consider wrapping in `role="tablist"` / `role="tab"` / `role="tabpanel"`.
+- The active item gets `aria-current="page"` (links) or `aria-current="true"` (buttons). When it sits in the "Další" menu, the trigger's name adds `current-label` + the item label.
+- Beyond `aria-current`, the active state is visual. For full ARIA tab widget semantics in complex SPAs, consider wrapping in `role="tablist"` / `role="tab"` / `role="tabpanel"`.
 - Focus ring: `outline: 2px solid --color-border-focus`, `outline-offset: 2px`.
 
 ---
@@ -284,5 +288,6 @@ For eco/sustainability items use color="positive" with an icon in the icon slot.
 For a right-aligned favourite button use: <minis-tag slot="actions" variant="toggle">...</minis-tag>
 Mark the current page/tab with the active attribute.
 Overflow: set breakpoint="md" (default) to scroll below that width and collapse into the
-"Další" menu above it; overflow-label renames that trigger.
+"Další" menu above it; overflow-label renames that trigger. The row keeps its order: an active
+item in the menu makes "Další" look selected — never move items around yourself.
 ```
