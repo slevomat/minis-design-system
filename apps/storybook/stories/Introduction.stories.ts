@@ -593,7 +593,7 @@ const changelogHTML = `
         <li>New <code>current-label</code> attribute (default <code>aktuální stránka</code>): screen readers hear "Další, aktuální stránka: Dárky".</li>
         <li><code>&lt;minis-menu&gt;</code>: new <code>active</code>, <code>color</code> (<code>default | positive</code>) and <code>active-label</code> props for the selected trigger, which reserves its bold width.</li>
         <li><code>&lt;minis-navigation-item&gt;</code>: the active item carries <code>aria-current</code>.</li>
-        <li>New stories: Navigation → Overflow — selected item in the menu, Menu → Selected trigger. Figma Navigation component and docs card updated.</li>
+        <li>New stories: Navigation → Overflow — selected item in the menu, Menu → Selected trigger (a full navigation with "Další" selected). Figma Navigation component and docs card updated.</li>
       </ul>
       <h4>Tokens</h4>
       <ul>

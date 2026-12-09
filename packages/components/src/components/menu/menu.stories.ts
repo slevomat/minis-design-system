@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 import { html } from 'lit';
 import './menu.js';
-import '../navigation/navigation-item.js';
+import '../navigation/navigation.js';
 import '@minis/icons';
 
 const meta: Meta = {
@@ -97,21 +97,36 @@ export const ActiveTrigger: Story = {
     docs: {
       description: {
         story:
-          '`active` makes the trigger look like a selected navigation item, because the current page is one of the items inside. `color="positive"` matches a green item. `active-label` is read by screen readers only. Inside `<minis-navigation>` this is set for you.',
+          'The menu as it is used in the main navigation. The current page ("Dárky") did not fit in the row, so the row keeps its order and "Další" takes the selected look; the item is highlighted in the open panel. `<minis-navigation>` sets `active`, `color` and `active-label` on its menu for you — set them yourself only on a standalone menu.',
       },
     },
   },
   render: () => html`
-    <div style="display:flex;gap:48px;padding-bottom:220px">
-      <minis-menu label="Další" active active-label="aktuální stránka: Dárky">
+    <div style="width:640px;max-width:100%;padding-bottom:300px">
+      <minis-navigation variant="main-nav" breakpoint="xs" aria-label="Hlavní menu">
+        <minis-navigation-item href="/extra-slevy">
+          <minis-icon slot="icon" name="star" size="24"></minis-icon>
+          Extra slevy
+        </minis-navigation-item>
+        <minis-navigation-item href="/cestovani">Cestování</minis-navigation-item>
+        <minis-navigation-item href="/zazitky">Zážitky a zábava</minis-navigation-item>
+        <minis-navigation-item href="/krasa">Krása a relax</minis-navigation-item>
+        <minis-navigation-item href="/restaurace">Restaurace a bary</minis-navigation-item>
+        <minis-navigation-item href="/zbozi">Zboží</minis-navigation-item>
+        <minis-navigation-item href="/fotodarky">Fotodárky</minis-navigation-item>
         <minis-navigation-item href="/potraviny">Potraviny</minis-navigation-item>
+        <minis-navigation-item href="/prakticke">Praktické</minis-navigation-item>
         <minis-navigation-item href="/darky" active>Dárky</minis-navigation-item>
         <minis-navigation-item href="/benefity">Benefity</minis-navigation-item>
-      </minis-menu>
-      <minis-menu label="Další" active color="positive" active-label="aktuální stránka: Pro přírodu">
-        <minis-navigation-item href="/darky">Dárky</minis-navigation-item>
-        <minis-navigation-item href="/pro-prirodu" color="positive" active>Pro přírodu</minis-navigation-item>
-      </minis-menu>
+      </minis-navigation>
     </div>
   `,
+  play: async ({ canvasElement }) => {
+    // Open the panel once the bar has measured, to show the highlighted row.
+    await new Promise((r) => setTimeout(r, 300));
+    const menu = canvasElement
+      .querySelector('minis-navigation')
+      ?.shadowRoot?.querySelector('minis-menu') as (HTMLElement & { open: boolean }) | null;
+    if (menu) menu.open = true;
+  },
 };
