@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-10
+
+### CI — a plugin release moves the catalog pin by itself
+
+- New workflow `.github/workflows/marketplace-bump.yml`: a push of a `minis--v*` tag runs `scripts/marketplace-bump.sh`, which sets the `minis` entry in `slevomat/claude-marketplace` to `ref` = the tag and `sha` = its commit and pushes that to the catalog's default branch. That commit makes claude.ai re-sync, so the manual catalog PR is no longer needed. (A stamp commit alone, as in the plugin template, would not help here: the entry is pinned, so a re-sync would keep loading the old version.)
+- The script pushes without a PR, so it runs the checks a reviewer did and stops with an error on any doubt: the tag is `minis--v<version>` and matches `plugin.json` in the tagged commit; that commit is on `master`; the catalog has exactly one `minis` entry, a `git-subdir` on this repo; the new version is not older than the pinned one; the diff is exactly the `ref` and `sha` lines; the catalog README does not show the ref; `claude plugin validate .` passes on the edited catalog. A re-run on a tag already in the catalog does nothing.
+- Needs the repo secret `MARKETPLACE_SSH_KEY` (write deploy key `marketplace nudge (plugin CI)` on the catalog repo, on the `main protection` bypass list). Without it the job fails, so a release never goes missing silently. A red job means the catalog did not change: do the catalog step by hand (`plugins/minis/README.md` → "Catalog step").
+
 ## 2026-12-09
 
 ### Navigation, Menu — "Další" is selected instead of the row reordering

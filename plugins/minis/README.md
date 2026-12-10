@@ -132,14 +132,17 @@ phase 7).
   `tests/coach.test.ts`. A new kind of check is a new `Detector` in `schema.ts` + `engine.ts`.
 - Release: bump `version` in `.claude-plugin/plugin.json`, add an entry to `CHANGELOG.md` and the
   Storybook Changelog, commit, then `claude plugin tag plugins/minis` creates the tag
-  `minis--v<version>`. Push the commit and the tag. Then the catalog step below.
+  `minis--v<version>`. Push the commit and the tag. The `marketplace-bump` workflow then moves the
+  catalog pin by itself; check that its job is green. If it is red, do the catalog step below.
 
 ### Catalog step: move the pin in `slevomat/claude-marketplace`
 
 Nobody gets a release until the `minis` entry in the Slevomat catalog points at the new tag; that
-commit is also what makes claude.ai re-sync. Anyone signed in to Slevomat's Claude (which has access
-to the catalog repo) can do it: push the tag first, then paste this prompt there with `<VERSION>`,
-the one-line summary and the merge choice filled in.
+commit is also what makes claude.ai re-sync. Normally the `marketplace-bump` workflow does this on
+the tag push. When its job is red (it says why; the catalog is then unchanged), do it by hand.
+Anyone signed in to Slevomat's Claude (which has access to the catalog repo) can: push the tag
+first, then paste this prompt there with `<VERSION>`, the one-line summary and the merge choice
+filled in.
 
 ```text
 Release plugin minis <VERSION> in the GitHub repo slevomat/claude-marketplace.

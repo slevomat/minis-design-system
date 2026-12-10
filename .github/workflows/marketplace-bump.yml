@@ -1,0 +1,52 @@
+name: Marketplace bump (minis release → katalog)
+
+# Po pushi tagu minis--v<verze> přepíše v katalogu slevomat/claude-marketplace
+# u záznamu `minis` `ref` na tag a `sha` na jeho commit. Ten commit spustí
+# re-sync v claude.ai, takže ruční katalogový PR odpadá. Kontroly (tag na
+# master, verze = plugin.json, diff jen ref + sha, validace katalogu) jsou
+# v scripts/marketplace-bump.sh. Červený job = katalog se nezměnil, udělej PR
+# ručně (plugins/minis/README.md → Catalog step).
+#
+# Vyžaduje secret MARKETPLACE_SSH_KEY (write deploy key `marketplace nudge
+# (plugin CI)` na claude-marketplace, ten je v bypass listu `main protection`).
+
+on:
+  push:
+    tags: ['minis--v*']
+
+permissions:
+  contents: read
+
+# Dva tagy za sebou nesmí zapisovat do katalogu souběžně.
+concurrency:
+  group: marketplace-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # Celá historie a tagy: skript ověřuje, že commit tagu leží na master.
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Repo se neinstaluje; `pnpm dlx` stáhne jen aktuální Claude Code CLI
+      # pro `claude plugin validate` nad katalogem.
+      - name: Přepiš minis v katalogu
+        env:
+          MARKETPLACE_SSH_KEY: ${{ secrets.MARKETPLACE_SSH_KEY }}
+          TAG: ${{ github.ref_name }}
+          PLUGIN_DIR: plugins/minis
+          VALIDATE_CMD: pnpm dlx @anthropic-ai/claude-code plugin validate .
+        run: bash scripts/marketplace-bump.sh
