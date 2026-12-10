@@ -29,17 +29,17 @@ export const pageHeaderStyles = css`
 
   :host([theme='pink']) {
     --page-header-surface: var(--color-branding-pink);
-    --page-header-text: var(--color-core-white);
+    --page-header-text: var(--color-text-on-branding);
   }
 
   :host([theme='green']) {
     --page-header-surface: var(--color-branding-green);
-    --page-header-text: var(--color-core-white);
+    --page-header-text: var(--color-text-on-branding);
   }
 
   :host([theme='blue']) {
     --page-header-surface: var(--color-branding-blue);
-    --page-header-text: var(--color-core-white);
+    --page-header-text: var(--color-text-on-branding);
   }
 
   /* ──────────────────────────────────────────────────────────

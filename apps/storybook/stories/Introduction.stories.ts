@@ -578,7 +578,108 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-04 (minis 0.1.2: /minis:app in claude.ai chat; Deal Card Figma cleanup, labels moved into MiniS) -->
+      <!-- 2026-12-09 (Navigation, Menu: "Další" selected instead of reordering) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-09" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-09</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-09">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Navigation, Menu — "Další" is selected instead of the row reordering</h3>
+      <ul>
+        <li><code>&lt;minis-navigation variant="main-nav"&gt;</code>: the row keeps source order whatever is active. An active item that doesn't fit stays in the "Další" menu; <strong>"Další" is shown selected</strong> (blue, bold, underline; green for a <code>color="positive"</code> item) and the item is highlighted in the panel. Before, the item was pulled into the row and categories moved from page to page.</li>
+        <li>New <code>current-label</code> attribute (default <code>aktuální stránka</code>): screen readers hear "Další, aktuální stránka: Dárky".</li>
+        <li><code>&lt;minis-menu&gt;</code>: new <code>active</code>, <code>color</code> (<code>default | positive</code>) and <code>active-label</code> props for the selected trigger, which reserves its bold width.</li>
+        <li><code>&lt;minis-navigation-item&gt;</code>: the active item carries <code>aria-current</code>.</li>
+        <li>New stories: Navigation → Overflow — selected item in the menu, Menu → Selected trigger (a full navigation with "Další" selected). Figma Navigation component and docs card updated.</li>
+      </ul>
+      <h4>Tokens</h4>
+      <ul>
+        <li>No new tokens — the selected trigger reads <code>--navigation-item-active-accent</code>, <code>--navigation-item-active-border-color</code> and <code>--color-text-accent-positive</code>.</li>
+      </ul>
+
+      <!-- 2026-12-08 (Deal Card + Price Label: 8px blocks, wide inset, larger list price; Illustration: two versions; minis 0.3.1) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-08" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-08</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-08">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Deal Card, Price Label — 8px blocks, wide inset, larger list price (beta)</h3>
+      <ul>
+        <li><code>&lt;minis-deal-card&gt;</code> list, wide (≥ 400px): the texts and feature chips now have the 8px inset too; the photo still spans the card. A long title can wrap one line earlier.</li>
+        <li>Gap between the title, labels and info blocks: 8px in list (was 6) and carousel (was 4). Cards are 6px (list) / 8px (carousel) taller.</li>
+        <li><code>&lt;minis-price-label size="md"&gt;</code>: the price is 18px / 133% (Figma Heading/md, was 16px); the label is 40px tall (was 38). <code>size="sm"</code> unchanged.</li>
+        <li>Figma components and the Deal Card docs card updated the same day.</li>
+        <li><code>&lt;minis-promo-card&gt;</code> follows: 8px between title and description (was 6) and the 8px text inset at both widths (was below 400px only). Cards are 2px taller; in a listing row the photo and title stay level with the Deal Card. Figma Promo Card and its docs card updated.</li>
+      </ul>
+      <h4 style="margin-top:.75rem">Tokens</h4>
+      <ul>
+        <li><code>--deal-card-texts-gap</code>: <code>var(--pixel-px-6)</code> (6px) → <code>var(--linear-sp-linear-2)</code> (8px)</li>
+        <li><code>--deal-card-carousel-texts-gap</code>: <code>var(--linear-sp-linear-1)</code> (4px) → <code>var(--linear-sp-linear-2)</code> (8px)</li>
+        <li><code>--deal-card-inset</code>: unchanged (8px), now on the list card at both widths</li>
+        <li><code>--promo-card-texts-gap</code>: <code>var(--pixel-px-6)</code> (6px) → <code>var(--linear-sp-linear-2)</code> (8px)</li>
+        <li><code>--promo-card-inset</code>: unchanged (8px), now at both widths</li>
+        <li>Figma <code>.Components</code>: new <code>Deal-card/texts-gap</code>, <code>Deal-card/carousel-texts-gap</code>, <code>Deal-card/inset</code> (→ <code>linear/sp-linear-2</code>) and <code>Deal-card/features-padding-y</code> (→ <code>linear/sp-linear-1</code>), plus <code>Promo-card/texts-gap</code> and <code>Promo-card/inset</code> (→ <code>linear/sp-linear-2</code>), exported as the existing <code>--deal-card-*</code> / <code>--promo-card-*</code> names. Fixed on purpose, not the responsive <code>--spacing-layout-*</code> scale.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Illustration — two versions; main components moved to MiniS DS</h3>
+      <ul>
+        <li><strong>The centred-cog version is dropped.</strong> Every piece has two versions: no background (400 × 400) and cog on top (400 × 457).</li>
+        <li><code>&lt;minis-illustration&gt;</code>: <strong>breaking:</strong> <code>cog="centred"</code> is removed; <code>cog</code> is <code>none</code> · <code>top</code>. Nobody used it; leftover markup renders without a cog — use <code>cog="top"</code>.</li>
+        <li>Main components moved from the designer's WIP file to <strong>MiniS DS</strong>, page ↳ Illustrations (<code>6486:3063</code>), each the first illustration in its <em>&lt;Name&gt; – animace</em> section, next to its animations. Only the illustration designer changes them; <code>email</code> is still only in the WIP file. Code Connect points to the new components.</li>
+        <li>Storybook: Playground defaults to <code>cog="top"</code>; the cog select offers none / top; the story "All on the centred cog" is removed. Docs examples use <code>cog="top"</code>.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.1: illustration skills follow the two decisions</h3>
+      <ul>
+        <li><code>/minis:illustration</code> and <code>/minis:animate</code>: two versions only; references point to the MiniS DS components and approved animations (new node IDs and component keys).</li>
+        <li>Design coach: advice says <code>cog="top"</code>, and a new rule flags any <code>cog</code> value other than none / top.</li>
+        <li>Version <code>0.3.0</code> → <code>0.3.1</code>; reaches people once tagged and the catalog entry moves to that tag.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
+      <!-- 2026-12-06 (minis 0.3.0: /minis:coach and the design coach; minis 0.2.0: /minis:illustration, /minis:animate; Illustration component) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-06" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-06</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-06">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.0: the design coach (<code>/minis:coach</code>)</h3>
+      <ul>
+        <li><strong>Design coach</strong> (beta): Mini*S design advice while you work. In Claude Code a hooks module checks every edit and every Figma write against the rule sets; when a rule applies, Claude gets a short note (the rule quoted from its source, what was seen, the fix, the command to use) and you get one toast. Advice, never a block; each rule once per file per session.</li>
+        <li><code>/minis:coach</code> (beta): the same rules on request — reviews a screen, file, diff, Figma frame or pasted snippet. Also works in claude.ai chat and Claude Design (no live coach there).</li>
+        <li>First rule set: <strong>illustrations</strong>, from the Figma Illustrations docs card — one per screen, sizes 224 / 120 / 96 / 64, cog rules, motion, proposals only. It points to <code>/minis:illustration</code> and <code>/minis:animate</code>. Tokens, layout and patterns come as further rule sets (plan 035).</li>
+        <li>Needs a current Claude Code (tested on 2.1.335). Version <code>0.2.0</code> → <code>0.3.0</code>, tag <code>minis--v0.3.0</code>; reaches people once the catalog entry moves to that tag.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.2.0: <code>/minis:illustration</code> and <code>/minis:animate</code></h3>
+      <ul>
+        <li><code>/minis:illustration</code> (beta): draws a new piece for the Slevomat illustration set from the designer's rules and measures it against library neighbours. Always a <strong>proposal</strong>: anyone in their own Figma file, design-system owners in MiniS DS → Illustrations → <em>Illustration proposals</em>. Ends with a review request for the illustration designer; only the designer moves a piece into the library.</li>
+        <li><code>/minis:animate</code> (beta): animates an illustration in Figma Motion in the fixed style (1.8 s, last frame = the static picture), on a copy, after the user says what it should do; checked on video (needs ffmpeg).</li>
+        <li>Tested end to end on 2026-12-06 in MiniS DS. Fixes from the test: neighbours are cloned or pasted (the illustration file isn't a published library), and a rotated gloss gets its gradient reset after import.</li>
+        <li>Version <code>0.1.2</code> → <code>0.2.0</code>, tag <code>minis--v0.2.0</code>; reaches people once the catalog entry moves to that tag.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Illustration — new component (beta)</h3>
+      <ul>
+        <li><code>&lt;minis-illustration&gt;</code>: the 16 pieces of the Slevomat illustration library, static. <code>name</code>, <code>size</code> (<code>sm</code> 64 · <code>md</code> 96 default · <code>lg</code> 120 · <code>xl</code> 224 px), <code>cog</code> (<code>none</code> default · <code>centred</code> · <code>top</code>), <code>label</code> (empty = decorative).</li>
+        <li>Drawings exported from the library components; the cog takes the <code>-95</code> tint of the piece's main colour (<code>--color-yellow-95</code>, <code>-blue-95</code>, <code>-red-95</code>, <code>-green-95</code>). Overrides <code>--illustration-size</code> and <code>--illustration-cog-color</code>; no new tokens.</li>
+        <li>Static only — animations come later. New pieces only through <code>/minis:illustration</code> and the illustration designer's approval.</li>
+        <li>Docs: <code>docs/ai-prompts/components/illustration.md</code> and the new foundation page <code>docs/ai-prompts/illustrations.md</code>.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
+      <!-- 2026-12-04 (minis 0.1.2: /minis:app in claude.ai chat; Promo Card component; Deal Card Figma cleanup, labels moved into MiniS) -->
       <div class="cl-heading">
         <h2 id="2026-12-04" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-04</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-04">
@@ -586,6 +687,23 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Deal Card, Promo Card — equal heights in a row</h3>
+      <ul>
+        <li>Both cards fill their host's height: in a grid or flex row that stretches its items (the default <code>align-items</code>), every card is as tall as the tallest one.</li>
+        <li><code>&lt;minis-deal-card&gt;</code>: list — spare height under the info rows, <code>features</code> chips on the bottom edge; carousel — the bordered text box grows to the bottom.</li>
+        <li><code>&lt;minis-promo-card&gt;</code>: spare height under the description; the photo stays level with the Deal Cards'.</li>
+        <li>Outside a stretching parent nothing changes. No token changed.</li>
+        <li>Figma: the inner frames of both components fill the height, so a stretched instance behaves like the code; natural heights unchanged.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Promo Card — new component (beta)</h3>
+      <ul>
+        <li><code>&lt;minis-promo-card&gt;</code>: a campaign banner in a listing row next to Deal Cards. Listings only, never carousels. <code>theme</code> (<code>pink</code> default, <code>brand</code>, <code>yellow</code>, <code>summer</code>, <code>green</code>, <code>blue</code>), <code>href</code>, <code>heading-level</code>; slots <code>image</code>, <code>headline</code>, <code>title</code>, <code>description</code>.</li>
+        <li>Same spacing and 400px container query as the Deal Card list: 304 / 290px tall at 414 / 304px, as in Figma.</li>
+        <li>Headline: live brand text on the cog-shaped badge; white on pink / green / blue, dark blue on brand / yellow / summer.</li>
+        <li>Tokens: <code>--promo-card-image-radius</code>, <code>--promo-card-texts-gap</code> (6px), <code>--promo-card-title-padding-top</code> (4px), <code>--promo-card-inset</code> (8px), <code>--promo-card-headline-padding-x</code> / <code>-y</code> (16 / 12px), <code>--promo-card-title-text</code>, <code>--promo-card-description-text</code>.</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.1.2: <code>/minis:app</code> also runs in claude.ai chat with code execution</h3>
       <ul>
@@ -595,10 +713,24 @@ const changelogHTML = `
         <li>Version 0.1.1 → 0.1.2, tag <code>minis--v0.1.2</code>; it reaches people once the catalog entry moves to that tag.</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Tokens — <code>--color-text-on-branding</code> (new)</h3>
+      <ul>
+        <li><code>--color-text-on-branding</code>: <code>var(--color-core-white)</code> in light and dark mode — text and icons on a <code>--color-branding-*</code> surface, which doesn't change with the mode. Figma <code>Color/Text/on-branding</code> (Foundation); in <code>tokens.json</code> / <code>tokens.rgb.json</code> from the 2026-12-04 export.</li>
+        <li>Figma Promo Card headline bound to it instead of a raw <code>#FFFFFF</code>.</li>
+        <li><strong>Page Header</strong>: <code>--page-header-text</code> for <code>pink</code>, <code>green</code>, <code>blue</code> <code>var(--color-core-white)</code> → <code>var(--color-text-on-branding)</code> (same colour); Figma PageHeader rebound too.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Promo Card — Figma: Width property and the Deal Card spacing</h3>
+      <ul>
+        <li><strong>Figma Promo Card</strong>: <code>Breakpoint</code> → <code>Width</code> = <code>wide | narrow</code>, like the Deal Card. Listings only, never in carousels.</li>
+        <li>Spacing matched to the Deal Card list (vol. 2) and bound to variables; narrow photo full-bleed with a 16px title. Desktop 316 → 304px, Mobile 306 → 290px. No web component yet.</li>
+        <li>The pink shape is bound to <code>Color/Branding/pink</code> (<code>--color-branding-pink</code>) instead of the raw <code>pink-45</code>.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Deal Card, Sale Label, Price Label — Figma cleanup</h3>
       <ul>
         <li><strong>Figma Deal Card</strong>: 28 variants → 3. <code>Card usage</code> → <code>Usage</code>; <code>Content</code> → <code>Width</code> = <code>wide | narrow</code> (the 400px container query); <code>Type</code> → a <code>Sale label</code> boolean plus the exposed <code>Sale Label</code> / <code>Price Label</code> instances. Instances of removed variants in other files need a swap.</li>
-        <li><strong>Figma labels moved into MiniS DS</strong>: <code>Sale Label</code> and <code>Price Label</code> are now local, published components (no <code>_</code> prefix) bound to MiniS variables, <code>Size</code> = <code>sm | md</code>.</li>
+        <li><strong>Figma labels moved into MiniS DS</strong>: <code>_Sale Label</code> and <code>_Price Label</code> are now local hidden components (Deal Card only) bound to MiniS variables, <code>Size</code> = <code>sm | md</code>.</li>
         <li>Code Connect mappings and Storybook dev-resource links updated. No component API or token changed.</li>
       </ul>
 
@@ -2665,6 +2797,24 @@ export const VibeCodingGuide: Story = {
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><em>"Rebuild the slevomat.cz homepage in Figma"</em><br/><br/><code>/minis:page-to-figma /cestovani skip-audit</code></td>
           </tr>
           <tr>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><strong><code>/minis:illustration</code></strong> <span style="display:inline-block;margin-left:.25rem;padding:0 .4rem;border-radius:4px;font-size:.75rem;font-weight:600;background:var(--color-surface-faded,#f1f3f5);border:1px solid var(--color-border,#cbccce)">Beta</span></td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Anyone needing an illustration; the illustration designer</td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Draws a new piece for the Slevomat illustration set so it matches the 16 in the library (contour, light, gloss, Mini*S token palette, size), measures it against library neighbours and hands it in as a <strong>proposal</strong>: drawn in your own Figma file (design-system owners: a proposals section in MiniS DS), with a ready Figma comment and GitHub issue. Only the illustration designer moves it into the library. Usage rules: <code>docs/ai-prompts/illustrations.md</code>.</td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><em>"Draw an illustration of a suitcase with a ticket for the empty Trips screen"</em></td>
+          </tr>
+          <tr>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><strong><code>/minis:animate</code></strong> <span style="display:inline-block;margin-left:.25rem;padding:0 .4rem;border-radius:4px;font-size:.75rem;font-weight:600;background:var(--color-surface-faded,#f1f3f5);border:1px solid var(--color-border,#cbccce)">Beta</span></td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">The illustration designer, design-system owners</td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Animates an illustration in Figma Motion in the fixed style (1.8 s, the last frame is the static drawing, rigid shapes, static cog) on a copy, after asking you what it should do; checks it on video and hands it in as a proposal.</td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><em>"Animate the bell: it swings, then the badge pops"</em></td>
+          </tr>
+          <tr>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><strong><code>/minis:coach</code></strong> <span style="display:inline-block;margin-left:.25rem;padding:0 .4rem;border-radius:4px;font-size:.75rem;font-weight:600;background:var(--color-surface-faded,#f1f3f5);border:1px solid var(--color-border,#cbccce)">Beta</span></td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Anyone building with Mini*S</td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">The <strong>design coach</strong>. In Claude Code it watches live: after an edit or a Figma write that breaks a Mini*S design rule, Claude gets a short note with the rule and the fix, and you get a toast. Advice, never a block; each rule once per file per session. <code>/minis:coach</code> reviews a screen, file, diff or Figma frame on request, anywhere. First rule set: illustrations (one per screen, sizes, the brand cog, motion, proposals only).</td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><em>"Review my empty state against Mini*S"</em><br/><br/><code>/minis:coach src/offline.html</code></td>
+          </tr>
+          <tr>
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><strong><code>minis-token-update</code></strong> <span style="display:inline-block;margin-left:.25rem;padding:0 .4rem;border-radius:4px;font-size:.75rem;font-weight:600;background:var(--color-surface-faded,#f1f3f5);border:1px solid var(--color-border,#cbccce)">Beta</span></td>
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Design-system team</td>
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Turns a Figma token export into repo changes: checks the export, shows what changed, proposes the <code>tokens.css</code> merge for review, then drives the build, both changelogs and the note for production. <strong>Required for every typography change.</strong> It never edits Figma and never pushes.</td>
@@ -2684,7 +2834,9 @@ claude plugin install minis@claudeai-slevomat-claude-marketplace</code></pre>
         <li><strong><code>/minis:app</code></strong> needs a checkout of the design system repo for its scaffolder; if you don't have one, it offers to clone it. You also need Node 20+ and pnpm.</li>
         <li><strong><code>/minis:figma-docs</code></strong> only works on the Mini*S Figma file and needs the Figma MCP connection described in <strong>AI &amp; Figma integration</strong>.</li>
         <li><strong><code>/minis:page-to-figma</code></strong> needs Claude in Chrome connected (the in-app browser can't open slevomat.cz) and the Figma MCP with edit access to the Mini*S file.</li>
-        <li><strong>Inside the design system repo</strong>, <code>/minis-app</code>, <code>/minis-figma-docs</code> and <code>/minis-page-to-figma</code> keep working without the install. They are transition names; prefer the <code>/minis:</code> ones. Don't copy skills into <code>~/.claude/skills/</code> any more: a copy goes stale on the first token change.</li>
+        <li><strong><code>/minis:illustration</code></strong> and <strong><code>/minis:animate</code></strong> work in <em>your own</em> Figma file (only design-system owners can edit MiniS DS, and they use a proposals section there). Enable the Slevomat Illustration library in that file so the skill can lay library pieces next to your proposal. Everything they make is a proposal for the illustration designer.</li>
+        <li><strong><code>/minis:coach</code></strong> works anywhere on request. The <strong>live coach</strong> (notes after edits and Figma writes, plus a toast) needs a current Claude Code; it is advice only and stays silent on files no rule set covers. To turn it off, disable the plugin.</li>
+        <li><strong>Inside the design system repo</strong>, <code>/minis-app</code>, <code>/minis-figma-docs</code>, <code>/minis-page-to-figma</code>, <code>/minis-illustration</code>, <code>/minis-animate</code> and <code>/minis-coach</code> keep working without the install. They are transition names; prefer the <code>/minis:</code> ones. Don't copy skills into <code>~/.claude/skills/</code> any more: a copy goes stale on the first token change.</li>
         <li>More commands join one at a time, each once its skill works. Full install, update and project-setup notes: <code>plugins/minis/README.md</code> in the repo.</li>
       </ul>
 
@@ -2696,6 +2848,9 @@ claude plugin install minis@claudeai-slevomat-claude-marketplace</code></pre>
           <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:app</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ with a live preview</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ builds in a cloud sandbox, returns a zip plus desktop, mobile and dark screenshots; no live preview</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘ explains how to get set up</td></tr>
           <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:page-to-figma</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘ needs Claude in Chrome on the live page</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✘</td></tr>
           <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:figma-docs</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Only with the Figma connector on; not tested yet</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Same; not tested yet</td></tr>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:illustration</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ with the Figma connector on; not tested yet</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ with the Figma connector on (the review issue is handed over as text); not tested yet</td></tr>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:animate</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Builds with the Figma connector on; the video check needs ffmpeg in the sandbox; not tested yet</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Builds, but stops before the video check and says so</td></tr>
+          <tr><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><code>/minis:coach</code></td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ on request, plus the live coach (current Claude Code)</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ on request (files, pasted code; Figma frames with the connector); no live coach; not tested yet</td><td style="padding:.5rem .75rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">✔ on request for pasted code or a description; no live coach; not tested yet</td></tr>
         </tbody>
       </table>
 

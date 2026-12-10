@@ -123,10 +123,18 @@ export class MinisNavigationItem extends LitElement {
     const itemClass = this.inMenu ? 'item in-menu' : 'item';
 
     if (this.href) {
-      return html`<a class=${itemClass} href=${this.href}>${content}</a>`;
+      return html`<a
+        class=${itemClass}
+        href=${this.href}
+        aria-current=${this.active ? 'page' : nothing}
+      >${content}</a>`;
     }
 
-    return html`<button class=${itemClass} type="button">${content}</button>`;
+    return html`<button
+      class=${itemClass}
+      type="button"
+      aria-current=${this.active ? 'true' : nothing}
+    >${content}</button>`;
   }
 }
 

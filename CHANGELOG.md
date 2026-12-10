@@ -2,13 +2,120 @@
 
 All notable changes to this project will be documented in this file.
 
-## 2026-12-04
+## 2026-12-10
 
 ### CI — marketplace nudge after a plugin release
 
 - New workflow `.github/workflows/marketplace-nudge.yml`: a push of a `minis--v*` tag runs `scripts/marketplace-nudge.sh`, which pushes a stamp commit (`.cowork-sync/minis.stamp`) to `slevomat/claude-marketplace`. The catalog re-syncs in claude.ai only on a new commit there, so the stamp makes sure a release shows up even before the `ref` / `sha` PR is merged.
 - The script is the one from `slevomat/claude-plugin-template`, extended with `PLUGIN_DIR` (default: repo root) because the plugin lives in `plugins/minis`. The workflow sets it.
 - Needs the repo secret `MARKETPLACE_SSH_KEY` (write deploy key `marketplace nudge (plugin CI)` on the catalog repo). Without it the job ends green and does nothing.
+
+## 2026-12-09
+
+### Navigation, Menu — "Další" is selected instead of the row reordering
+
+- **`<minis-navigation variant="main-nav">`:** the row keeps source order whatever is active. Until now an active item that didn't fit was pulled into the row and the last fitting item pushed into the menu, so categories moved from page to page. Now the active item stays in the "Další" menu: **"Další" is shown selected** (blue, bold, underline; green when the item is `color="positive"`) and the item is highlighted in the panel.
+- New `current-label` attribute (default `aktuální stránka`): screen readers hear "Další, aktuální stránka: Dárky" while the menu holds the active item.
+- **`<minis-menu>`:** new `active` (reflected), `color` (`default | positive`) and `active-label` props for the selected trigger. The trigger reserves its bold width, so selecting it never changes its width.
+- **`<minis-navigation-item>`:** the active item now carries `aria-current="page"` (links) / `aria-current="true"` (buttons).
+- Storybook: new stories *Navigation → Overflow — selected item in the menu* and *Menu → Selected trigger*. Figma Navigation component and docs card updated the same day.
+
+#### Tokens
+
+- No new tokens. The selected trigger reads the existing `--navigation-item-active-accent`, `--navigation-item-active-border-color` and `--color-text-accent-positive`.
+
+## 2026-12-08
+
+### Deal Card, Price Label — 8 px blocks, wide inset, larger list price (beta)
+
+- **`<minis-deal-card>` list, wide (≥ 400px):** the texts and the feature chips now have the 8px inset too; the photo still spans the card. Wide and narrow differ only in title size and photo corners. A long title can wrap one line earlier.
+- **Gap between the title, labels and info blocks:** 8px in list (was 6) and carousel (was 4). Cards are 6px (list) / 8px (carousel) taller.
+- **`<minis-price-label size="md">`:** the price is 18px / 133% (Figma Heading/md, was 16px Heading/sm); the label is 40px tall (was 38). `size="sm"` unchanged.
+- Source: Marian's approved target in the *Paní Výhodnost* file; the Figma components (`5495:768`, `_Price Label` `6567:492`) and the Deal Card docs card were updated the same day. Plan 002 → "Spacing vol. 3".
+- **`<minis-promo-card>` follows (same day):** 8px between title and description (was 6) and the 8px text inset at both widths (was below 400px only); the photo still spans the card. Cards are 2px taller (306 / 292px standalone); in a listing row the photo and title stay level with the Deal Card. Figma Promo Card (`5495:409`) and its docs card updated.
+
+#### Tokens
+
+- `--deal-card-texts-gap`: `var(--pixel-px-6)` (6px) → `var(--linear-sp-linear-2)` (8px)
+- `--deal-card-carousel-texts-gap`: `var(--linear-sp-linear-1)` (4px) → `var(--linear-sp-linear-2)` (8px)
+- `--deal-card-inset`: value unchanged (8px); now applies to the list card at both widths
+- `--promo-card-texts-gap`: `var(--pixel-px-6)` (6px) → `var(--linear-sp-linear-2)` (8px)
+- `--promo-card-inset`: value unchanged (8px); now applies at both widths
+- Figma `.Components`: new variables `Deal-card/texts-gap`, `Deal-card/carousel-texts-gap`, `Deal-card/inset` (→ `linear/sp-linear-2`) and `Deal-card/features-padding-y` (→ `linear/sp-linear-1`), plus `Promo-card/texts-gap` and `Promo-card/inset` (→ `linear/sp-linear-2`), exported as the existing `--deal-card-*` / `--promo-card-*` names. Fixed on purpose: the responsive `--spacing-layout-*` scale would grow the card with the viewport.
+
+### Illustration — two versions; main components moved to MiniS DS
+
+- **The centred-cog version is dropped** (illustration designer's decision, 2026-12-08). Every piece now has two versions: **no background** (400 × 400) and **cog on top** (400 × 457). Already done in Figma (MiniS DS) and on the "Ilustrace Slevomat" page.
+- **`<minis-illustration>` — breaking: `cog="centred"` removed.** `cog` is now `none | top` (`IllustrationCog = 'none' | 'top'`), and the registry's `centred` offsets are gone. Nobody used the value; markup that still says `cog="centred"` renders without a cog — use `cog="top"`.
+- **Main components moved** from the designer's WIP file (`9xKbc2sMwDZS1Tq9Thg5zu`, frame `2414:1295`) to **MiniS DS**, page `↳ Illustrations` (`6486:3063`): each is the first illustration in its `<Name> – animace` section, next to its Figma Motion animations. Only the illustration designer (Jiří Klíma) changes them. The WIP file stays the designer's working file; `email` is still only there (`3129:3056`).
+- Code Connect (`illustration.figma.ts`): 15 pieces now map to the MiniS DS components (`6667:110239` …); `email` stays on the WIP file.
+- Storybook: the Playground defaults to `cog: 'top'`, the cog select offers `none` / `top`, "Cog versions" shows none and top, "Sizes" uses `top`, and the story "All on the centred cog" is removed.
+- Docs: `docs/ai-prompts/components/illustration.md`, `docs/ai-prompts/illustrations.md` and `docs/ai-prompts/index.md` — every `cog="centred"` example (full screen, bottom sheets 120 / 96) is now `cog="top"`.
+
+### Plugin — `minis` 0.3.1: illustration skills follow the two decisions
+
+- **`/minis:illustration`**: two versions only (no `kolo stred`); `references/library.md` points to the MiniS DS components with their new node IDs and component keys (email stays in the WIP file), and drops the centred-cog offsets. `scripts/proposal-section.js` also uses the local main component when the proposal section is on the MiniS DS Illustrations page. The rule "never write to the illustration file" stays, plus: the main components are in MiniS DS and only the illustration designer changes them.
+- **`/minis:animate`**: "The two versions" (`bez pozadi` 400 × 400, `kolo nahore` 400 × 457), the checklist and the video export (always 400 wide) updated; `references/choreographies.md` lists the approved animations in MiniS DS (sections and frames `6667:…`).
+- **Design coach** (`skills/coach/rules/illustrations.ts`, read 2026-12-08): advice says `cog="top"`; new rule `illustrations/cog-versions` flags any `cog` value other than `none` / `top`; the "cog never moves" check matches `cog="top"`. Tests updated (`claude plugin test plugins/minis`: 11 pass).
+- Version `0.3.0` → `0.3.1`. It reaches people once it is tagged (`minis--v0.3.1`) and the catalog entry in `slevomat/claude-marketplace` moves to that tag.
+
+## 2026-12-06
+
+### Plugin — `minis` 0.3.0: the design coach (`/minis:coach`)
+
+- **Design coach** (beta, plan 035): Mini*S design advice while you work. A hooks module in the plugin (`hooks/coach.ts`, Claude Code function hooks) checks every `Edit` / `Write` and every `use_figma` call against the rule sets. When a rule applies, Claude gets a short note after the tool result (the rule quoted from its source, what was seen, the fix, the command that does the work) and the person gets one toast. Advice, never a block; each rule once per file per session; silent on files no rule set covers.
+- **`/minis:coach`** (beta): the same rules on request — reviews a screen, file, diff, Figma frame or pasted snippet and answers what to change, what's fine and which command to use. A skill, so it also works in claude.ai chat and Claude Design (no live coach there).
+- **First rule set: illustrations**, quoted from the Figma card "Illustrations docs" (MiniS DS `6490:1026`, read 2026-12-06) and `docs/ai-prompts/illustrations.md`: one per screen, sizes 224 / 120 / 96 / 64, cog rules, no illustrations in list rows or cards, no recolouring or stretching, motion (once, 1.8 s, no loop, a static cog, Reduce Motion), proposals only. It points to `/minis:illustration` and `/minis:animate` instead of repeating them.
+- Rule sets are data (`skills/coach/rules/<set>.ts`, shape in `schema.ts`), read by both the hook and the skill, so later sets plug in the same way: tokens (absorbs plan 026), layout (030), patterns (033). A side panel is a later phase.
+- Needs a current Claude Code (tested on 2.1.335): older CLIs don't know the hooks module format, and `claude plugin validate` must run on a current one. Tests: `claude plugin test plugins/minis` (11). Live-tested in a Claude Code session on 2026-12-06; two false positives found there (the cog rule across HTML and CSS, Figma rules on read-only scripts) were fixed before release. The root `tsconfig.json` excludes the plugin's `hooks/`, `tests/` and `types/`.
+- Plugin README (commands, "Where each command works", "The design coach"), `README.md`, `docs/ai-prompts/index.md`, `docs/ai-prompts/illustrations.md`, Storybook Vibe Coding Guide → Skills and the Figma READ-ME card (`6136:146`) updated. Symlink `.claude/skills/minis-coach` (transition name `/minis-coach`).
+- Version `0.2.0` → `0.3.0`. It reaches people once the catalog entry in `slevomat/claude-marketplace` moves to tag `minis--v0.3.0`.
+
+### Plugin — `minis` 0.2.0: `/minis:illustration` and `/minis:animate`
+
+- **`/minis:illustration`** (beta): draws a new piece for the Slevomat illustration set from the illustration designer's rules (400 × 400 canvas, 6 px tonal contour, gloss, rim light, Mini*S tokens only, optical size B ≈ 284), measured against 2–3 library neighbours with `scripts/measure.js`. Every new or changed piece is a **proposal**: anyone draws in their own Figma file (no branches on the Organization plan, and only design-system owners can edit MiniS DS); design-system owners draw in MiniS DS → `↳ Illustrations` → section `Illustration proposals`. It ends with a review request — a note on the canvas, a ready Figma comment for the illustration designer (currently Jiří Klíma), and a GitHub issue after the user agrees. Only the designer moves a piece into the library.
+- **`/minis:animate`** (beta): animates an illustration in Figma Motion in the fixed style (1.8 s, last frame = the static illustration, rigid objects, a static cog, three curves), always on a copy and only after the user says what it should do; checked on video with `scripts/contact-sheet.sh` (needs ffmpeg).
+- Tested end to end on 2026-12-06 in MiniS DS (owner mode): a ticket proposal and its animation in the `Illustration proposals` section. The test found that the illustration file is **not a published library**, so `scripts/proposal-section.js` now clones neighbour instances already in the file and asks the user to paste missing ones; and that a rotated gloss loses its radial gradient on SVG import (fix now in the skill).
+- Plugin README, `README.md`, `docs/ai-prompts/index.md`, Storybook Vibe Coding Guide → Skills and the Figma READ-ME card list both commands. Symlinks `.claude/skills/minis-illustration` and `minis-animate` (transition names `/minis-illustration`, `/minis-animate`).
+- Version `0.1.2` → `0.2.0`, tag `minis--v0.2.0`. It reaches people once the catalog entry in `slevomat/claude-marketplace` moves to that tag.
+
+### Illustration — new component (beta)
+
+- **`<minis-illustration>`**: the 16 pieces of the Slevomat illustration library as a static web component — `lightbulb`, `map`, `compass`, `heart`, `heart-blue`, `coins`, `suitcase`, `bell`, `calendar`, `gift`, `lock`, `no-internet`, `feedback`, `cart`, `email`, `rate-app`. Attributes `name`, `size` (`sm` 64 · `md` 96 default · `lg` 120 · `xl` 224 px, the in-app sizes from the illustration rules), `cog` (`none` default · `centred` · `top`), `label` (empty = decorative).
+- The drawings are the library components' SVG exports (then in the illustration file; the main components are in MiniS DS, page `6486:3063`, since 2026-12-08), cleaned by `packages/components/scripts/illustration-svg.py`; the cog is the brand cog vector from MiniS DS. Centred-cog offsets and cog-on-top positions are the ones measured in Figma.
+- The cog takes the `-95` tint of the piece's main colour: `--color-yellow-95`, `--color-blue-95`, `--color-red-95` or `--color-green-95`. CSS custom properties `--illustration-size` and `--illustration-cog-color` (component-level overrides, no new tokens).
+- Static only — the approved animations come to code later. New pieces only through `/minis:illustration` and the illustration designer's approval.
+- Code Connect: `illustration.figma.ts` maps each of the 16 library components (kept valid for a possible plan upgrade).
+- Docs: `docs/ai-prompts/components/illustration.md`, new foundation page `docs/ai-prompts/illustrations.md`; Storybook Components → Brand → Illustration.
+
+## 2026-12-04
+
+### Deal Card, Promo Card — equal heights in a row
+
+- Both cards now fill their host's height, so in a grid or flex row that stretches its items (the default `align-items`) every card in the row is as tall as the tallest one. Before, the host stretched but the card inside kept its own height.
+- **`<minis-deal-card>`**: list — the spare height goes under the info rows and the `features` chips sit on the bottom edge, level across the row; carousel — the bordered text box grows to the bottom, so the borders end on one line.
+- **`<minis-promo-card>`**: next to Deal Cards the spare height goes under the description; the photo stays 2:1 and level with theirs.
+- Outside a stretching parent nothing changes. No token changed.
+- **Figma** (Deal Card `5495:768`, Promo Card `5495:409`): the inner frames (`article.product`, `a.product__link`, Deal Card `div.product__texts`) are set to fill the height, so a stretched instance behaves like the code; the variants still hug and their heights are unchanged. Both docs cards updated (Promo Card: web component, Storybook link, dev notes).
+- Stories: Deal Card "List — a row keeps one height" (new) and Carousel with a longer title; Promo Card "In a listing row" now stretches.
+
+### Promo Card — new component (beta)
+
+- **`<minis-promo-card>`**: a campaign banner that takes a Deal Card's place in a listing row. Listings only, never carousels. Attributes `theme` (`pink` default · `brand` · `yellow` · `summer` · `green` · `blue`), `href`, `heading-level`; slots `image`, `headline`, `title`, `description`.
+- Same spacing as `<minis-deal-card usage="list">` and the same 400px container query (Figma `Width` = `wide | narrow`): measured 304 / 290px tall at 414 / 304px, as in Figma.
+- The headline is live brand text on production's cog-shaped badge (`--color-branding-*`); white (`--color-text-on-branding`) on pink / green / blue, `--color-blue-25` on brand / yellow / summer.
+- Docs: `docs/ai-prompts/components/promo-card.md`; Storybook Components → Promo Card, including a story in a row of Deal Cards.
+
+#### Tokens
+
+- `--promo-card-image-radius: var(--border-radius-lg)`
+- `--promo-card-texts-gap: var(--pixel-px-6)`
+- `--promo-card-title-padding-top: var(--linear-sp-linear-1)`
+- `--promo-card-inset: var(--linear-sp-linear-2)`
+- `--promo-card-headline-padding-x: var(--linear-sp-linear-4)`
+- `--promo-card-headline-padding-y: var(--linear-sp-linear-3)`
+- `--promo-card-title-text: var(--color-text-primary)`
+- `--promo-card-description-text: var(--color-text-secondary)`
 
 ### Plugin — `minis` 0.1.2: `/minis:app` also runs in claude.ai chat with code execution
 
@@ -18,10 +125,22 @@ All notable changes to this project will be documented in this file.
 - "Where each command works" table (plugin README, Storybook Vibe Coding Guide) now has three columns: Claude Code, claude.ai chat with code execution, no shell. Same line in `docs/ai-prompts/index.md`.
 - Version `0.1.1` → `0.1.2`, tag `minis--v0.1.2`. It reaches people once the catalog entry in `slevomat/claude-marketplace` moves to that tag.
 
+### Tokens — `--color-text-on-branding` (new)
+
+- **`--color-text-on-branding`**: `var(--color-core-white)` in light and dark mode. Text and icons on a `--color-branding-*` surface, which keeps its colour in both modes, so the text must not flip like `--color-text-primary` does. Figma: `Color/Text/on-branding` in the Foundation collection (both modes → `Color/core/white`, scopes text + shape fill, WEB syntax set). In `tokens.json` / `tokens.rgb.json` from the 2026-12-04 export (exporter 1.3.2; no other token changed).
+- **Figma Promo Card**: the headline text is bound to it instead of a raw `#FFFFFF`.
+- **Page Header**: `--page-header-text` for the `pink`, `green` and `blue` themes `var(--color-core-white)` → `var(--color-text-on-branding)` (same colour). Figma PageHeader: its 45 white text layers rebound from `Color/core/white` to `Color/Text/on-branding`.
+
+### Promo Card — Figma: Width property and the Deal Card spacing
+
+- **Figma Promo Card** (`5495:409`): `Breakpoint` (`Desktop | Mobile`) renamed `Width` = `wide | narrow`, matching the Deal Card. Listings only, never in carousels.
+- Spacing matched to the Deal Card list (vol. 2) and bound to variables: text block padding 0 (narrow 0 / 8 / 0 / 8), title ↔ description 6px, photo → title 4px. Narrow photo full-bleed with square corners, narrow title `Heading/sm` (16px). Desktop 316 → 304px, Mobile 306 → 290px. No web component yet; no token changed.
+- The pink shape on the photo is bound to `Color/Branding/pink` (`--color-branding-pink`) instead of the raw `pink-45`.
+
 ### Deal Card, Sale Label, Price Label — Figma cleanup
 
 - **Figma Deal Card** (`5495:768`): 28 variants → 3. `Card usage` renamed `Usage` (matches `usage`); `Content` replaced by `Width` = `wide | narrow` (the code's 400px container query; the two carousels merged); `Type` replaced by a `Sale label` boolean plus the exposed `Sale Label` / `Price Label` instances, where the label content is picked. The "Firts" / "Urgen" typos went with `Type`. Instances of the removed variants in other files need a manual swap after publishing.
-- **Figma labels moved into MiniS DS**: `Sale Label` (`6567:429`) and `Price Label` (`6567:492`) were remote team-library components (`_Sale Label`, `_Price Label`); they are now local, published components (no `_` prefix), bound to MiniS variables and the `Heading/sm` style, with `Size` = `sm | md` (was `Small | Medium`). The Deal Card and its instances in the file use them.
+- **Figma labels moved into MiniS DS**: `_Sale Label` (`6567:429`) and `_Price Label` (`6567:492`) were remote team-library components; they are now local hidden components (still `_`-prefixed, Deal Card only), bound to MiniS variables and the `Heading/sm` style, with `Size` = `sm | md` (was `Small | Medium`). The Deal Card and its instances in the file use them.
 - Code Connect: `deal-card.figma.ts` maps `Usage` and `Sale label`; `sale-label.figma.ts` / `price-label.figma.ts` point at the new sets. Storybook dev-resource links added to both label sets. No component API or token changed.
 
 ## 2026-12-03

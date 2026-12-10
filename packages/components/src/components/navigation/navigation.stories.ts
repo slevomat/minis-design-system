@@ -188,7 +188,7 @@ export const Overflow: Story = {
     docs: {
       description: {
         story:
-          'Drag the frame narrower. Above the `breakpoint` items that no longer fit collapse into the "Další" menu; at or below it, the bar goes back to scrolling. The active item — "Benefity", the last one — is never put in the menu. This story sets `breakpoint="xs"` (408px) so the collapse is visible even in the narrow Docs canvas (~605px); the component default is `md` (768px).',
+          'Drag the frame narrower. Above the `breakpoint` items that no longer fit collapse into the "Další" menu; at or below it, the bar goes back to scrolling. The row keeps its order whatever is selected: when the active item — "Benefity", the last one — sits in the menu, "Další" is shown selected and the item is highlighted inside the panel. Click any item to move the selection. This story sets `breakpoint="xs"` (408px) so the collapse is visible even in the narrow Docs canvas (~605px); the component default is `md` (768px).',
       },
     },
   },
@@ -205,6 +205,47 @@ export const Overflow: Story = {
     nav.innerHTML = ALL_CATEGORIES;
     activateOnClick(nav);
     wrap.appendChild(nav);
+    return wrap;
+  },
+};
+
+export const OverflowActiveInMenu: Story = {
+  name: 'Overflow — selected item in the menu',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Two bars in a 640px column. In the second, "Dárky" is selected. The row stays in source order, so "Dárky" stays in the menu: "Další" takes the selected look (blue, bold, underline) and "Dárky" is highlighted in the open panel. The first bar selects a `color="positive"` item ("Pro přírodu"), so "Další" turns green. Screen readers hear "Další, aktuální stránka: Dárky" — the middle part is `current-label`.',
+      },
+    },
+  },
+  render: () => {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;flex-direction:column;gap:32px;width:640px;max-width:100%;padding-bottom:300px';
+    const make = (markup: string, open: boolean) => {
+      const nav = document.createElement('minis-navigation') as HTMLElement;
+      nav.setAttribute('variant', 'main-nav');
+      nav.setAttribute('aria-label', 'Hlavní menu');
+      nav.setAttribute('breakpoint', 'xs');
+      nav.innerHTML = markup;
+      activateOnClick(nav);
+      if (open) {
+        // Open the panel once the bar has measured, to show the highlighted row.
+        setTimeout(() => {
+          const menu = nav.shadowRoot?.querySelector('minis-menu') as (HTMLElement & { open: boolean }) | null;
+          if (menu) menu.open = true;
+        }, 300);
+      }
+      wrap.appendChild(nav);
+    };
+    make(
+      ALL_CATEGORIES.replace(' active>Benefity', '>Benefity') +
+        `<minis-navigation-item href="/pro-prirodu" color="positive" active>
+          Pro přírodu
+        </minis-navigation-item>`,
+      false
+    );
+    make(ALL_CATEGORIES.replace(' active>Benefity', '>Benefity').replace('href="/darky">', 'href="/darky" active>'), true);
     return wrap;
   },
 };

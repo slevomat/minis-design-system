@@ -13,13 +13,20 @@ export const dealCardStyles = css`
     display: none !important;
   }
 
+  /* Equal heights in a row: when the parent stretches the host (grid or flex
+     row, the default align-items), the card fills it. The link takes the
+     spare height, so the feature chips sit on the bottom edge, and the
+     carousel's bordered text box grows to the bottom. */
   .card {
     position: relative;
     display: flex;
     flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
   }
 
   .link {
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     color: inherit;
@@ -58,6 +65,7 @@ export const dealCardStyles = css`
   /* ── Texts ─────────────────────────────────────────── */
 
   .texts {
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     gap: var(--deal-card-texts-gap);
@@ -159,6 +167,12 @@ export const dealCardStyles = css`
     flex: none;
   }
 
+  /* ── list: the photo spans the card, texts and chips are inset ── */
+  :host(:not([usage="carousel"])) .texts,
+  :host(:not([usage="carousel"])) .features {
+    padding-inline: var(--deal-card-inset);
+  }
+
   /* ── list, narrow: below 400px of card width ───────────
      Hardcoded: custom properties can't be used in @container conditions. */
   @container deal-card (max-width: 399.98px) {
@@ -169,11 +183,6 @@ export const dealCardStyles = css`
 
     :host(:not([usage="carousel"])) .media {
       border-radius: var(--border-radius-none);
-    }
-
-    :host(:not([usage="carousel"])) .texts,
-    :host(:not([usage="carousel"])) .features {
-      padding-inline: var(--deal-card-inset);
     }
   }
 

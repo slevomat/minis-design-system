@@ -5,6 +5,7 @@ Complete guide for using Mini*S with AI code generation tools (Cursor, Claude Co
 ## Quick Navigation
 
 ### 🔤 Foundations
+- [Illustrations](./illustrations.md) - The Slevomat illustration set: when to use one, sizes, the brand cog, motion rules, `<minis-illustration>`; new pieces only as approved proposals
 - [Typography](./typography.md) - Type roles with their sizes, line heights and letter spacing per breakpoint; CSS tokens; how Figma, the token exporter and production (Nette/Stylus) represent them; how to change typography
 
 ### 📦 Components
@@ -30,8 +31,10 @@ Individual UI elements with props and variants.
 - [Wheel of Fortune](./components/wheel-of-fortune.md) - Kolotoč game wheel, `default | broken | black-friday` × `cz | sk`; **placeholder** until the Rive animation lands — the API is the contract
 - [Accordion](./components/accordion.md) - Expand/collapse list for FAQ sections; bold heading + blue chevron, optional exclusive (`single`) mode
 - [Deal Card](./components/deal-card.md) - **Beta.** One deal in a listing (`usage="list"`, density by container query) or a carousel (`usage="carousel"`); composes the sale and price labels
-- [Sale Label](./components/sale-label.md) - **Beta.** Orange discount / urgency label, optional outlined `detail` segment
-- [Price Label](./components/price-label.md) - **Beta.** Blue price label: price, struck original price, stay segment (`stay-short` in carousels)
+- [Illustration](./components/illustration.md) - **Beta.** Static Slevomat illustration (16 pieces), `size` sm 64 · md 96 · lg 120 · xl 224, optional brand `cog="top"` (cog above, 400 × 457); decorative unless `label` is set
+- [Promo Card](./components/promo-card.md) - **Beta.** Campaign banner in a listing row next to Deal Cards (listings only, never carousels); `theme` sets the badge colour
+- [Sale Label](./components/sale-label.md) - **Beta, Deal Card only.** Orange discount / urgency label, optional outlined `detail` segment
+- [Price Label](./components/price-label.md) - **Beta, Deal Card only.** Blue price label: price, struck original price, stay segment (`stay-short` in carousels)
 
 [→ All Components](./components/README.md)
 
@@ -42,6 +45,9 @@ Packaged multi-step routines your AI assistant loads on demand. They come as the
 - **`minis-app`** (beta) — scaffold and build a whole app or prototype end to end (project setup → topbar variant → screens → browser verification). `/minis:app` from the plugin; `/minis-app` inside this repo. Source: `plugins/minis/skills/app/`.
 - **`minis-figma-docs`** (beta) — for the design-system team: write and update the documentation cards in the Mini*S Figma file from the internal docs kit. Figma only; it never writes these code docs. `/minis:figma-docs` from the plugin; `/minis-figma-docs` inside this repo. Source: `plugins/minis/skills/figma-docs/`.
 - **`minis-page-to-figma`** (beta) — for the design-system team: rebuild a live slevomat.cz page in the Mini*S Figma file from Mini*S components and variables, with cards beside it listing what Mini*S is missing and where it conflicts with production (`skip-audit` = rebuild only). Needs Claude in Chrome and the Figma MCP; read-only on production. `/minis:page-to-figma` from the plugin; `/minis-page-to-figma` inside this repo. Source: `plugins/minis/skills/page-to-figma/`.
+- **`minis-illustration`** (beta) — draw a new piece for the Slevomat illustration set so it matches the library, measured against its neighbours, and hand it in as a proposal the illustration designer approves (users draw in their own Figma file, design-system owners in a MiniS DS proposals section). Needs the Figma tools. `/minis:illustration` from the plugin; `/minis-illustration` inside this repo. Source: `plugins/minis/skills/illustration/`. Usage rules: [Illustrations](./illustrations.md).
+- **`minis-animate`** (beta) — animate an illustration in Figma Motion in the fixed style (1.8 s, last frame = static), on a copy, after asking what it should do; checked on video (needs ffmpeg). `/minis:animate` from the plugin; `/minis-animate` inside this repo. Source: `plugins/minis/skills/animate/`.
+- **`minis-coach`** (beta) — the **design coach**: Mini*S design advice while you work. In Claude Code a hook checks each edit and each Figma write against the rule sets and, when a rule applies, gives Claude a short note (the rule, quoted from its source, and the fix) and you a toast — advice, never a block, each rule once per file per session. `/minis:coach` reviews a screen, file, diff, Figma frame or snippet on request, anywhere. Rule sets are data in `plugins/minis/skills/coach/rules/` (first: illustrations, from the Figma Illustrations docs card); tokens (was plan 026), layout and patterns come later (plan 035). `/minis:coach` from the plugin; `/minis-coach` inside this repo.
 - **`minis-token-update`** (beta) — for the design-system team: the procedure for turning a Figma token export into repo changes (validate with `pnpm tokens:check`, diff with `pnpm tokens:diff`, `tokens.css` merge, build, both changelogs, production note). Required for every typography change. Lives at `.claude/skills/minis-token-update/`.
 - **`slevomat-design-principles`** — review a feature or screenshot against the 7 Slevomat design principles. Not part of this repo.
 

@@ -90,6 +90,7 @@ Specific needs:
 ```css
 --color-interaction-primary-surface    /* Primary button background */
 --color-text-primary                   /* Main text */
+--color-text-on-branding               /* Text / icons on a --color-branding-* surface (white in both modes) */
 --color-background                     /* Page background */
 --color-surface-primary                /* Component background */
 --color-border                         /* Borders */

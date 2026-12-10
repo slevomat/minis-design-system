@@ -22,5 +22,9 @@
       "@minis/components": ["./packages/components/src/index.ts"]
     }
   },
-  "exclude": ["node_modules", "**/dist", "**/storybook-static", ".claude/worktrees"]
+  "exclude": [
+    "node_modules", "**/dist", "**/storybook-static", ".claude/worktrees",
+    // The minis plugin's hooks module runs in Claude Code, typed by its own tsconfig (plan 035).
+    "plugins/*/hooks", "plugins/*/tests", "plugins/*/types", "plugins/*/.claude-plugin"
+  ]
 }

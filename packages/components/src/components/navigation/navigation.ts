@@ -64,8 +64,11 @@ const BREAKPOINTS: Record<NavigationBreakpoint, number> = {
  * - **above it** — items that don't fit collapse into a trailing `<minis-menu>`
  *   labelled by `overflow-label` ("Další"), which drops them down as a menu.
  *
- * The active item is never hidden in that menu: if it would overflow, it is kept
- * in the row and the last item that fits is pushed into the menu instead.
+ * The row always keeps source order — selecting an item never moves it. When the
+ * active item sits in the menu, the "Další" trigger is shown selected instead
+ * (same colour, bold and underline as a selected item; green for a `positive`
+ * item), and the item is highlighted inside the panel. Screen readers hear
+ * "Další, aktuální stránka: …" (`current-label` sets the middle part).
  *
  * `tabs` never collapses — a tab bar scrolls at every width, so no tab is ever
  * hidden behind a menu. `breakpoint` and `overflow-label` are ignored there.
@@ -125,6 +128,14 @@ export class MinisNavigation extends LitElement {
   overflowLabel = 'Další';
 
   /**
+   * Screen-reader prefix announced on the "Další" trigger while it holds the
+   * active item: `"<overflow-label>, <current-label>: <item label>"`.
+   * `main-nav` only.
+   */
+  @property({ type: String, attribute: 'current-label' })
+  currentLabel = 'aktuální stránka';
+
+  /**
    * Accessible label for the `<nav>` element (passed to `aria-label`).
    * Defaults to `"Navigation"`.
    */
@@ -142,6 +153,10 @@ export class MinisNavigation extends LitElement {
   @state()
   private _hasOverflow = false;
 
+  /** The active item currently in the menu, if any — drives the selected trigger. */
+  @state()
+  private _activeInMenu: HTMLElement | null = null;
+
   @query('nav')
   private _nav!: HTMLElement;
 
@@ -153,6 +168,9 @@ export class MinisNavigation extends LitElement {
 
   private _resizeObserver?: ResizeObserver;
 
+  /** Watches items for a changed `active` / `color`, which only affects the trigger. */
+  private _mutationObserver?: MutationObserver;
+
   /** Set while we reshuffle items, so our own writes don't re-trigger a measure. */
   private _measuring = false;
 
@@ -162,11 +180,19 @@ export class MinisNavigation extends LitElement {
     super.connectedCallback();
     this._resizeObserver = new ResizeObserver(() => this._queueMeasure());
     this._resizeObserver.observe(this);
+    this._mutationObserver = new MutationObserver(() => this._syncActiveInMenu());
+    this._mutationObserver.observe(this, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['active', 'color'],
+    });
   }
 
   override disconnectedCallback() {
     this._resizeObserver?.disconnect();
     this._resizeObserver = undefined;
+    this._mutationObserver?.disconnect();
+    this._mutationObserver = undefined;
     super.disconnectedCallback();
   }
 
@@ -293,18 +319,9 @@ export class MinisNavigation extends LitElement {
         used = next;
       }
 
-      // The current page must stay in sight: if the active item did not make the
-      // cut, drop trailing visible items until it fits, then put it back.
-      const activeIndex = items.findIndex((item) => item.hasAttribute('active'));
-      if (activeIndex >= 0 && !visible.includes(activeIndex)) {
-        used += widths[activeIndex] + (visible.length ? gap : 0);
-        while (visible.length && used > budget) {
-          const dropped = visible.pop() as number;
-          used -= widths[dropped] + gap;
-        }
-        visible.push(activeIndex);
-      }
-
+      // The row keeps source order whatever is active. An active item that does
+      // not fit stays in the menu, and the trigger is shown selected instead
+      // (see _syncActiveInMenu) — reordering the row on every page was confusing.
       const keep = new Set(visible);
       items.forEach((item, i) => {
         if (keep.has(i)) this._restoreToRow(item);
@@ -317,7 +334,22 @@ export class MinisNavigation extends LitElement {
       (this._overflowMenu as { syncItems?: () => void })?.syncItems?.();
     } finally {
       this._measuring = false;
+      this._syncActiveInMenu();
     }
+  }
+
+  /**
+   * Point the trigger at the active item when that item is in the menu.
+   * Cheap and measure-free: the trigger reserves its bold width up front, so
+   * selecting it never changes how many items fit.
+   */
+  private _syncActiveInMenu() {
+    const active = this._items.find(
+      (item) => item.slot === 'overflow' && item.hasAttribute('active')
+    );
+    this._activeInMenu = active ?? null;
+    // The item's own colour may change without the item changing.
+    this.requestUpdate();
   }
 
   /**
@@ -349,6 +381,11 @@ export class MinisNavigation extends LitElement {
           class="overflow"
           label=${this.overflowLabel}
           placement="end"
+          ?active=${!!this._activeInMenu}
+          color=${this._activeInMenu?.getAttribute('color') === 'positive' ? 'positive' : 'default'}
+          active-label=${this._activeInMenu
+            ? `${this.currentLabel}: ${this._activeInMenu.textContent?.trim().replace(/\s+/g, ' ') ?? ''}`
+            : ''}
           ?hidden=${!this._hasOverflow}
         >
           <slot name="overflow"></slot>

@@ -3,7 +3,7 @@ id: 003
 title: Mini*S redefinition — overview of the rollout and every plan in it
 status: draft
 created: 2026-11-13
-updated: 2026-11-26
+updated: 2026-12-06
 owner: Lexislav
 ---
 
@@ -295,7 +295,7 @@ fully done.
 | 9 | **005** Contribution skill | The registry's main client; in production the KSS block is the registration |
 | 10 | **025** `AGENTS.md` and AI docs | Core rules for every tool (decision 4) |
 | 11 | **010** Skill distribution (production) · **019** vibe-coders (everything else) | How the skills reach people |
-| 12 | **006** `minis-app` registers Local · **026** rules hook | Built on the registry and the plugin |
+| 12 | **006** `minis-app` registers Local · **026** rules hook (now 035's `tokens` set) | Built on the registry and the plugin; the coach engine itself (035) is already there |
 
 **Step 4 — Recipes and the first review (February).**
 
@@ -363,7 +363,7 @@ are set yet.
 | **0. Agreement** | Nov 2026 | Team commitment, approval group, where Mini*S lives in the Nette repo, close decisions 1–3 | 020 team agreement | — |
 | **1. Tokens in Nette** | Nov–Dec | Automatic export, versioned package + Style Dictionary source, baseline of adoption | 012 distribution · 001 heritage/curve · 016 letter spacing (in progress) · 015 line height (in progress) · 017 production audit · 009 token-update skill (typography part first, the rest optional) · 024 automatic export · 030 layout guides (G12 decided 2026-11-26) · 031 production page → Figma (with 017) | **G12** layout spacing · **G13** Figma ≠ `tokens.css` values · **G14** brand text weight |
 | **2. Checks** | Dec–Jan | Stylus-aware "tokens only" with baseline, `var()` fallback rule, a11y in CI | 011 Stylelint · 022 accessibility checks | — |
-| **3. Registry and skills** | Jan | `registry.json` + schema, `AGENTS.md`, contribution skill, minis-app registers Local, distribution | 013 registry · 005 contribution · 006 minis-app · 010 distribution · 007 todo-plan skill · 008 bug report · 018 changelog sync · 025 AGENTS.md · 026 rules hook | — |
+| **3. Registry and skills** | Jan | `registry.json` + schema, `AGENTS.md`, contribution skill, minis-app registers Local, distribution | 013 registry · 005 contribution · 006 minis-app · 010 distribution · 007 todo-plan skill · 008 bug report · 018 changelog sync · 025 AGENTS.md · 026 rules hook → 035 design coach | — |
 | **4. Recipes and first review** | Feb | Three Latte + Stylus recipes, porting guide for Latte/Nette, first monthly review | 014 porting rules · 004 Latte skill (needs recipes) · 021 review and approval · 023 first recipes | — |
 | **5. Expansion** | from Mar 2027 | Claude Design, finish typography in production, runtime tokens, mobile token names, icons in the production webfont | 015, 016 (typography foundation done) · 012 phase 5 (mobile) · 019 vibe-coders (G9, started early: the design system is already exported) · 027 runtime tokens · 028 icons · 029 mobile app | — |
 
@@ -417,13 +417,16 @@ Status as of 2026-11-20. "Open" counts unticked phase checkboxes.
 | 023 | First three recipes | draft | 0 / 6 | 020 (where files live, who merges); recipe format with the lead developer |
 | 024 | Automatic token export | draft | 0 / 5 | Figma plan's REST access; exporter network access; absorbs 009 |
 | 025 | `AGENTS.md` and the AI-doc layer | draft | 0 / 5 | decision 4 (020); registry (013) for generated docs |
-| 026 | Rules hook | draft | 0 / 5 | 011 config and 013 registry runnable per file; plugin (019) |
+| 026 | Rules hook — **absorbed by 035** (2026-12-06) | draft | 0 / 5 | becomes 035's `tokens` rule set; 011 config and 013 registry runnable per file |
 | 027 | Runtime tokens in production | draft | 0 / 5 | product's requirement (themes, dark mode) |
 | 028 | Icons to production | draft | 0 / 4 | lead developer's IcoMoon workflow; registry icon question |
 | 029 | Mobile app tokens | draft | 0 / 5 | a mobile team contact; takes over 012 phase 5 |
 | 030 | Layout guides | draft | 17 / 20 | phases 1, 3, 4 done and merged 2026-11-26 (PR #32); phase 6 Figma page templates built 2026-11-27 (six templates, Layout-mode driven, exporter 1.3.2 skips `figma-only/`); open: page-to-figma filling templates (exporter 1.3.2 merged and its first export checked 2026-11-27), footer / breadcrumbs / mobile TopBar, phase 5 hand-over |
 | 031 | Production page → Figma (with findings frames: missing in Mini*S, conflicts) | draft | 5 / 7 | homepage pilot rebuilt and documented, skill `minis-page-to-figma` written; designer review of the rebuild and the findings-card template still to do; listings and deal detail next |
 | 032 | Logged-in page layouts (nice to have) | draft | 0 / 6 | not scheduled; split from 030 phase 2 on 2026-11-27; code-only pass first, live measurement only with the owner's sign-in |
+| 033 | Design patterns, then `/minis:pattern` | draft | 0 / ? | grounded in production (031, 017) |
+| 034 | Illustrations and animation — `/minis:illustration`, `/minis:animate`, static `<minis-illustration>` | draft | 1 / 7 | the illustration designer as reviewer of every proposal; motion export format for code (phase 6) |
+| 035 | Design coach — advice after edits and Figma writes, `/minis:coach`; absorbs 026 | draft | 4 / 3 | owner decisions 2026-12-06 (in the plugin, edit hook + toast + skill, panel later); phases 1–4 done 2026-12-06 (minis 0.3.0, live-tested); `tokens` set waits on 011 / 013 like 026 did |
 
 **The three blockers that hold most of the rest:**
 
@@ -446,7 +449,7 @@ yet.**
 | ~~**G2**~~ | **Now plan 024** (2026-11-13). Automatic token export: Figma → PR in this repo, so tokens never lag | 1 | Production lags too: its import is manual and was last run 2026-08-12, and this repo's `tokens.rgb.json` is from 2026-03-13 (017). Exporter 1.2.1 already stamps version and settings into `$metadata`. Needs a check that the Figma REST API variables endpoint works on the Professional plan — it is likely Enterprise-only; fallback: the exporter plugin opens the PR through the GitHub API. |
 | ~~**G3**~~ | **Now plan 022** (2026-11-13). Accessibility in CI: contrast of token pairs (light, dark, Gift) and an axe run over Storybook, warning first | 2 | `@storybook/addon-a11y` exists but nothing fails a build; CI is build + typecheck + lint only. |
 | ~~**G4**~~ | **Now plan 025** (2026-11-13). `AGENTS.md` and the AI-doc layer (decision 4): core rules for all environments, `CLAUDE.md` slimmed, component docs generated from the registry | 3 | Production already has its own `AGENTS.md` and `doc/ai/skills/` — Mini*S joins them, it doesn't replace them. Their format is plain Markdown with an index row (no frontmatter), and Copilot is the main agent there, so a Claude-only channel misses most sessions (017). |
-| ~~**G5**~~ | **Now plan 026** (2026-11-13). Rules hook: explain which rule an edit breaks, in session; reminds the rules at session start | 3 | Design-only today; needs 011's config, and 011 itself should extend Nette's existing Stylelint config rather than add one (answered in 011, 2026-11-06). Complements CI. |
+| ~~**G5**~~ | **Now plan 026** (2026-11-13), **absorbed by plan 035, the design coach** (2026-12-06). Rules hook: explain which rule an edit breaks, in session; reminds the rules at session start | 3 | Design-only today; needs 011's config, and 011 itself should extend Nette's existing Stylelint config rather than add one (answered in 011, 2026-11-06). Complements CI. |
 | ~~**G6**~~ | **Now plan 023** (2026-11-13). The first three Latte + Stylus recipes with AI descriptions, from the lead developer's snippets | 4 | Pick by usage in production; plan 017 gives the usage counts. Candidate: deal card (002). A recipe in production is a Latte + Stylus partial with a KSS block, so BackstopJS covers it for free. |
 | ~~**G7**~~ | **Now plan 021** (2026-11-13). Monthly registry review and the proposal/approval process | 4 | `status` and `decision` added to 013's `meta` the same day. |
 | ~~**G8**~~ | **Now plan 027** (2026-11-13). Runtime tokens in production (CSS custom properties for themes and dark mode) | 5 | First step is the decision whether product wants Gift or dark mode there at all. Partly there already: dark mode switches at runtime through `light-dark()` and brand themes are CSS custom properties (017). |

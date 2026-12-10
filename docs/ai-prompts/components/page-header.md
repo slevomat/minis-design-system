@@ -140,9 +140,9 @@ The badge **seal size and gap are fixed** by the design system — there is no p
 | `brand` | `--color-branding-brand` (cyan) | `--color-blue-25` (dark) | `pink` |
 | `yellow` | `--color-branding-yellow` | `--color-blue-25` (dark) | `pink` |
 | `summer` | `--color-branding-summer` (orange) | `--color-blue-25` (dark) | `green` |
-| `pink` | `--color-branding-pink` | `--color-core-white` | `brand` |
-| `green` | `--color-branding-green` | `--color-core-white` | `summer` |
-| `blue` | `--color-branding-blue` | `--color-core-white` | `brand` |
+| `pink` | `--color-branding-pink` | `--color-text-on-branding` | `brand` |
+| `green` | `--color-branding-green` | `--color-text-on-branding` | `summer` |
+| `blue` | `--color-branding-blue` | `--color-text-on-branding` | `brand` |
 
 The text and seal colours are **derived from the theme** — there is no attribute for them.
 Each pairing comes from Figma and is picked so the seal reads against its own surface

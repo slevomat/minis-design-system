@@ -163,7 +163,8 @@ Current plans:
 - `todo-plans/025-agents-md-and-ai-docs.md` — gap G4 / decision 4: `AGENTS.md` with the core rules for every
   tool, parts per environment, `CLAUDE.md` slimmed, component docs generated from the registry.
 - `todo-plans/026-rules-hook.md` — gap G5: Claude Code hooks that explain a broken rule in session, reusing
-  011's and 013's checks; shipped in the plugin. Copilot users rely on production's Stylelint.
+  011's and 013's checks; shipped in the plugin. Copilot users rely on production's Stylelint. **Absorbed by 035**
+  (2026-12-06): its checks become the coach's `tokens` rule set.
 - `todo-plans/027-runtime-tokens.md` — gap G8: semantic tokens as CSS custom properties in production, after
   product confirms the need; maps `.brand-theme--*` to Mini*S schemas.
 - `todo-plans/028-icons-to-production.md` — gap G10: one icon list (Figma, Mini*S, webfont names) and hand-over
@@ -183,6 +184,14 @@ Current plans:
 - `todo-plans/033-design-patterns.md` — the missing level between components and layouts: pattern pages in
   `docs/ai-prompts/patterns/` (feedback, content states, forms, price and discount, urgency without dark patterns…),
   each grounded in production, then `/minis:pattern` in the plugin. Docs first, skill second.
+- `todo-plans/034-illustration-skills.md` — the illustration designer's drawing and motion skills as
+  `/minis:illustration` and `/minis:animate` (new pieces only as proposals the designer approves: users draw in their
+  own Figma file, design-system owners in a MiniS DS proposals section), a static
+  `<minis-illustration>`, motion in code later.
+- `todo-plans/035-design-coach.md` — the **design coach**: a hooks module in the `minis` plugin that adds Mini*S design
+  advice after edits and Figma writes (a note the agent reads + a toast), plus `/minis:coach` on request; rule sets are
+  data files (`plugins/minis/skills/coach/rules/`), illustrations first. **Absorbs plan 026** (its checks become the
+  `tokens` set); side panel later.
 
 ## Changelog rules
 
@@ -369,7 +378,8 @@ Check these by name after every re-export.
 One plugin, `minis` (`plugins/minis/`, install docs in its README), distributed only through the Slevomat catalog `slevomat/claude-marketplace` (marketplace `slevomat-ai`, synced by claude.ai for chat, Claude Design and Claude Code): a `git-subdir` entry pointing at `plugins/minis`, pinned to a release tag + sha. **This repo is not a marketplace** — don't add `.claude-plugin/marketplace.json` back, or people get every command twice. Plan 010 has the roster and the decisions.
 
 - **Skill sources live in `plugins/minis/skills/<name>/`**, never in `.claude/skills/`. The folder name is the command (`skills/app` → `/minis:app`): no `minis-` prefix, and **no `name:` in the frontmatter**, so the symlinked project skill keeps its own name.
-- `.claude/skills/minis-app`, `minis-figma-docs` and `minis-page-to-figma` are **symlinks** to the plugin folders (transition names `/minis-app`, `/minis-figma-docs`, `/minis-page-to-figma`). Never replace them with copies.
+- `.claude/skills/minis-app`, `minis-figma-docs`, `minis-page-to-figma`, `minis-illustration`, `minis-animate` and `minis-coach` are **symlinks** to the plugin folders (transition names `/minis-app`, `/minis-figma-docs`, `/minis-page-to-figma`, `/minis-illustration`, `/minis-animate`, `/minis-coach`). Never replace them with copies.
+- **The design coach** (plan 035) is the plugin's one hooks module: `hooks/hooks.json` (`{ "modules": ["./coach.ts"] }`), `hooks/coach.ts` + `hooks/engine.ts`, state contract `types/index.d.ts`, tests `tests/coach.test.ts` (`claude plugin test plugins/minis`). Its rules are **data** in `skills/coach/rules/<set>.ts`, read by the hook and `/minis:coach`; rule text is quoted from one source (a Figma docs card or a `docs/ai-prompts/` page) — change the source, then the set. Advice only, never `deny`. It needs a current Claude Code: run `claude plugin validate` with one (older CLIs reject the hooks format). The root `tsconfig.json` excludes the plugin's `hooks/`, `tests/`, `types/`.
 - Bundled files are referenced as `${CLAUDE_SKILL_DIR}/…` (works both as plugin and project skill). Nothing outside the plugin folder is copied on install, so a skill must not read `../` paths from its own folder; repo files are read from the user's checkout.
 - Skill helper scripts live in `skills/<name>/scripts/` and are **excluded from ESLint** (`.eslintignore`): they are pasted into Figma (`use_figma`) or the browser and use globals ESLint doesn't know (`figma`, `__WIDTH__` …). Anything that is real repo code goes elsewhere.
 - **Every skill starts with a tool check** ("Step 0" or a check line under the Beta line): it names the tools it needs (shell, Claude in Chrome, Figma) and stops with a how-to-get-there message when they're missing, because the Slevomat catalog also lists the plugin in claude.ai chat and Claude Design. Its frontmatter `description` says "Claude Code only" or what it needs. Keep the README's "Where each command works" table in step.
@@ -386,6 +396,7 @@ Full component references with API tables, token lists, usage examples, and copy
 - `docs/ai-prompts/getting-started.md` — setup and token reference
 - `docs/ai-prompts/principles.md` — design principles (e.g. prefer active over disabled)
 - `docs/ai-prompts/typography.md` — type roles, tokens, Figma `-px` / typed-% rules, exporter, production mapping; self-contained, portable
+- `docs/ai-prompts/illustrations.md` — the illustration set: when to use one, sizes, the brand cog, motion rules, proposals only (designer approves)
 - `docs/ai-prompts/components/button.md`
 - `docs/ai-prompts/components/pill-counter.md`
 - `docs/ai-prompts/components/icon.md`
@@ -400,5 +411,7 @@ Full component references with API tables, token lists, usage examples, and copy
 - `docs/ai-prompts/components/action-row.md`
 - `docs/ai-prompts/components/badge.md`
 - `docs/ai-prompts/components/accordion.md`
-- `docs/ai-prompts/components/deal-card.md` — **beta**, with `sale-label.md` and `price-label.md`
+- `docs/ai-prompts/components/deal-card.md` — **beta**, with `sale-label.md` and `price-label.md` (Deal Card only — never used on their own)
+- `docs/ai-prompts/components/illustration.md` — **beta**, static `<minis-illustration>` (16 pieces, optional brand cog); new pieces only through `/minis:illustration` + the designer
+- `docs/ai-prompts/components/promo-card.md` — **beta**, listings only (never carousels)
 - `docs/ai-prompts/components/wheel-of-fortune.md` — **placeholder** until the Rive version lands; keep its API stable

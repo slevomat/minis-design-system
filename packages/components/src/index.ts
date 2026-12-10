@@ -26,3 +26,7 @@ export { MinisWheelOfFortune } from './components/wheel-of-fortune/wheel-of-fort
 export { MinisSaleLabel } from './components/sale-label/sale-label.js';
 export { MinisPriceLabel } from './components/price-label/price-label.js';
 export { MinisDealCard } from './components/deal-card/deal-card.js';
+export { MinisPromoCard } from './components/promo-card/promo-card.js';
+export type { PromoCardTheme } from './components/promo-card/promo-card.js';
+export { MinisIllustration } from './components/illustration/illustration.js';
+export type { IllustrationName, IllustrationSize, IllustrationCog } from './components/illustration/illustration.js';

@@ -3,7 +3,7 @@ id: 002
 title: Deal Card and Promo Card components
 status: draft
 created: 2026-09-10
-updated: 2026-12-04
+updated: 2026-12-08
 owner: Lexislav
 ---
 
@@ -69,6 +69,38 @@ colleague's values are unbound in their file. The Figma update binds them.
 Drift noticed: the colleague's table gives the library Mobile variant as 320 wide with 8/8 root
 padding; the Mini*S main component already reads 304 / 0. Their file most likely shows an older
 library version. The target is unaffected.
+
+## Spacing vol. 3 — 8 px blocks, wide inset, larger list price (adopted 2026-12-08)
+
+Source: Marian's working file *Paní Výhodnost* (`oRKWNtkNijRvblVSA84FdO`), sections `3658:13892`
+("state z DS") and `3658:14182` ("kam se chceme dostat"). Claude compared the four instance pairs
+on 2026-12-08; they matched the brief.
+
+- **List wide:** the texts and the feature row get the 8 px inset too (photo stays full width,
+  radius `lg`). Wide and narrow now differ only in title size and photo corners.
+- **Gap between title / labels / info blocks:** 8 px in list (was 6) and carousel (was 4).
+- **Price Label `md`:** the amount is Heading/md, 18 / 24 (was Heading/sm 16 / 22); the label is
+  40 px tall (was 38). `sm` (carousel) unchanged.
+- Heights in Figma (main components): wide 415 → 421, narrow 380 → 386, carousel 280 → 288. A
+  long title can wrap one line earlier on wide (16 px less text width).
+
+**Token decision (owner, 2026-12-08):** the brief asked for `spacing/layout/sm`, but that token is
+responsive (8 / 12 from 360 / 16 from 600 px), which would make the card grow with the viewport.
+Instead the Deal Card got fixed component variables in `.Components`: `Deal-card/texts-gap`,
+`Deal-card/carousel-texts-gap`, `Deal-card/inset` (→ `linear/sp-linear-2`) and
+`Deal-card/features-padding-y` (→ `linear/sp-linear-1`). The group is `Deal-card` (hyphen) because
+the exporter strips spaces; they export as the `--deal-card-*` names `tokens.css` already has.
+Check them by name after the next token export.
+
+**Promo Card followed the same day (2026-12-08):** title ↔ description 8 px (`--promo-card-texts-gap`
+`var(--pixel-px-6)` → `var(--linear-sp-linear-2)`) and the 8 px text inset at both widths
+(`--promo-card-inset`, was below 400 px only); the photo still spans the card. Nothing else in the
+Promo Card copied a changed vol. 2 value (it has no Price Label; image → title stays 4 px). Heights:
+wide 304 → 306, narrow 290 → 292 (Figma main components and Storybook agree). In a listing row its
+photo and title stay level with the Deal Card at both widths. Figma: new `.Components` variables
+`Promo-card/texts-gap` (`VariableID:6720:146`) and `Promo-card/inset` (`VariableID:6720:147`)
+→ `linear/sp-linear-2`, bound on `div.product__texts` of both variants (`5495:418`, `5495:432`);
+Promo Card docs card (`6145:541`) and the `.Components` changelog card updated.
 
 ## The problem
 
@@ -172,6 +204,10 @@ is 32px.
 
 ### Promo Card (less investigated)
 
+*Owner, 2026-12-04:* **listings only, never in carousels** (no `usage` attribute). It sits in a
+listing row next to Deal Cards, so it uses the same spacing as the Deal Card `list` (vol. 2): the
+photo and title line up with the Deal Card's. The description is its own block, 6px under the title.
+
 - `Breakpoint` axis (`Desktop` 414×316 / `Mobile` 320×306) — same problem as Deal Card's
   `Content`: should be a container query, not an attribute.
 - Uses the primitive `Color/pink/pink-45` directly instead of a semantic token.
@@ -248,7 +284,7 @@ merged, Desktop/Mobile collapsed, `Type` split into boolean / instance props.
 
 - Container query instead of `Breakpoint`.
 - Semantic surface token instead of `pink-45`.
-- Stretches to the grid row height when placed next to Deal Cards; the image fills.
+- Stretches to the grid row height when placed next to Deal Cards. *Built 2026-12-04 differently:* the photo stays 2:1 and level with the Deal Cards' photos; the spare height goes under the description.
 
 ### Why not the alternatives
 
@@ -382,14 +418,16 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
       tag is a single-segment pill. Neither has two segments or a price layout.
 - [x] Built 2026-12-03: `<minis-sale-label>` and `<minis-price-label>` (beta), with `stay-short`.
 - [x] Moved into MiniS DS 2026-12-04 (owner: every subcomponent must be part of Mini*S). Local
-      copies `Sale Label` `6567:429` and `Price Label` `6567:492` (renamed from `_…`, published) on `↳ Banners, Cards`, every
+      copies `_Sale Label` `6567:429` and `_Price Label` `6567:492` (hidden, Deal Card only) on `↳ Banners, Cards`, every
       variable and the `Heading/sm` style rebound to MiniS, the hidden SF Pro "N varianty" layers
       dropped, `Size` renamed `Small | Medium` → `sm | md`. The Deal Card and all its instances in the
       file point at them; Code Connect and the AI docs link them; Storybook dev resources added.
       The icon stays from Slevomat Icons (the Mini*S icon library). The team-library originals
       are untouched; other files keep using them until they swap.
-- [x] Figma: the labels were `_`-prefixed. *Decided 2026-12-04 (owner):* published as
-      `Sale Label` and `Price Label`, usable outside the card.
+- [x] Figma: the labels are `_`-prefixed. *Decided 2026-12-04 (owner):* they stay hidden
+      (`_Sale Label`, `_Price Label`) and are **Deal Card only**: the AI docs, Storybook and the
+      Figma descriptions say never to use them on their own. Briefly published without the prefix
+      the same day, then reverted.
 
 ### Phase 1 — Deal Card v1 (beta)
 
@@ -403,8 +441,15 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
 
 ### Phase 2 — Promo Card v1 (beta)
 
-- [ ] Same file set and docs as Phase 1.
-- [ ] Story showing a Promo Card in a row of Deal Cards, both variants.
+- [x] Same file set and docs as Phase 1 — 2026-12-04: `<minis-promo-card>` (`theme`, `href`,
+      `heading-level`; slots `image`, `headline`, `title`, `description`), `--promo-card-*` tokens,
+      `promo-card.md`. Measured 303.9 / 290.2px at 414 / 304px (Figma 304 / 290). `theme` follows
+      production's campaign colour schemes; Figma has pink only.
+- [x] Story showing a Promo Card in a row of Deal Cards, both variants — 2026-12-04.
+- [x] Stretch to the row height next to Deal Cards — 2026-12-04: both cards fill a stretching
+      parent (grid / flex row). Promo Card: spare height under the description, photo stays 2:1.
+      Deal Card list: feature chips on the bottom edge; carousel: the bordered text box grows.
+      Measured equal in Storybook (390 / 332px rows; carousel 334px).
 
 ### Phase 3 — Figma cleanup (parallel, does not block code)
 
@@ -420,7 +465,16 @@ Deal Card composes these, so they land first. Each gets the full file set (`.ts`
       `5495:939`, `5495:1024`), so the 97 homepage-rebuild instances of Carousel HP keep working;
       instances of the 25 removed variants in other files need a manual swap after publishing.
 - [ ] Bind the unbound text and colour values listed above.
-- [ ] Promo Card: drop `Breakpoint`, replace `pink-45` with a semantic token.
+- [x] Promo Card: drop `Breakpoint` — 2026-12-04, renamed to `Width` = `wide | narrow` (both
+      variant nodes kept, so the 42 instances in the file keep working), vol. 2 spacing applied and
+      bound: texts 0 (narrow 0/8/0/8), texts gap 6, title padding-top 4; narrow photo full-bleed,
+      radius 0, title `Heading/sm`. Desktop 316 → 304, Mobile 306 → 290. Docs card `6145:541` rebuilt.
+- [x] Promo Card: pink shape bound to `Color/Branding/pink` (`--color-branding-pink`) instead of
+      the raw `pink-45` — 2026-12-04.
+- [x] Promo Card: the headline text was a raw `#FFFFFF`. *Owner, 2026-12-04:* new semantic token
+      `--color-text-on-branding` (Figma `Color/Text/on-branding`, white in both modes); headline bound
+      to it. `<minis-page-header>` still uses `--color-core-white` for the same case and could switch.
+- [ ] Promo Card: put the headline on a brand text style (manual — Kensington can't be scripted).
 - [x] Fill in the `xxx` placeholders in the doc frames — docs card rebuilt 2026-12-03.
 - [x] Update `.figma.ts` mappings to the cleaned-up props — 2026-12-04 (`Usage`, `Sale label`).
 

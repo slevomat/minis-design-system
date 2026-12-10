@@ -3,7 +3,7 @@ id: 010
 title: Distributing Mini*S skills and commands
 status: draft
 created: 2026-10-29
-updated: 2026-11-30
+updated: 2026-12-06
 owner: Lexislav
 ---
 
@@ -74,6 +74,8 @@ their plans' order (plan 003, "Recommended order").
 | `/minis:token-update` | Figma export → checks → `tokens.css` → changelogs, typography first | DS owner, inside a Mini*S checkout | 009 | Built as a project skill (`.claude/skills/minis-token-update/`); joins the plugin once 009 phase 3 has run it on a real change |
 | `/minis:changelog` | One change written to every changelog | DS owner, inside a Mini*S checkout | 018 | Planned |
 | `/minis:todo-plan` | Write and update todo plans by the conventions | Anyone proposing larger work | 007 | Planned |
+| `/minis:illustration` | Draw a new illustration for the Slevomat set as a proposal (user's own file; design-system owners: MiniS DS proposals section), measured against the library; the designer approves | Anyone needing an illustration; the illustration designer | 034 | In progress (0.2.0) — from the designer's own skill |
+| `/minis:animate` | Animate an illustration in Figma Motion in the fixed 1.8 s style, three versions, checked on video | The illustration designer, design-system owners | 034 | In progress (0.2.0) — from the designer's own skill |
 | (hook, opt-in) | Explain a broken rule while editing | Anyone building with AI in Claude Code | 026 | Planned |
 
 ### Candidates (not on the roster yet)

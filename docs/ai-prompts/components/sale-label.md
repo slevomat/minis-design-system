@@ -1,9 +1,11 @@
 # `<minis-sale-label>` — AI Agent Reference
 
-> **Beta.** Built for [`<minis-deal-card>`](./deal-card.md); whether it is reused elsewhere is plan 002 question 4.
+> **Beta.** A part of [`<minis-deal-card>`](./deal-card.md).
+
+> **Deal Card only.** Use `<minis-sale-label>` only in the `labels` slot of a `<minis-deal-card>`. Never put it on its own: not in page headers, tables, banners, checkout or a hand-built card. A price or discount shown outside a deal card is not a Mini*S component yet, so say so and ask instead of reaching for this one (owner's decision, 2026-12-04). The card sets `size` for you; don't set it inside a card.
 
 **Custom element**: `minis-sale-label` · **Package**: `@minis/components`
-**Figma**: [`Sale Label`](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6567-429) (page `↳ Banners, Cards`), used inside the [Deal Card](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768).
+**Figma**: [`_Sale Label`](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6567-429) (page `↳ Banners, Cards`), a hidden component (not published on its own), only inside the [Deal Card](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=5495-768).
 
 ## Purpose
 
@@ -33,3 +35,11 @@ Countdown text is static — the page renders and updates it.
 ## Tokens
 
 `--sale-label-surface` (`--color-feedback-warning`), `--sale-label-text` (`--color-text-primary`), `--sale-label-detail-surface` (`--color-surface-primary`), `--sale-label-detail-border` (`--color-feedback-warning`), `--sale-label-border-radius` (8px, outer corners), `--sale-label-padding-x` (8px), `--sale-label-padding-y` (6px), `--sale-label-sm-padding-y` (4px), `--sale-label-gap` (2px), `--sale-label-icon-size` (16px). Text: 14px semibold, line-height 138%.
+
+## Open points (beta)
+
+Tracked in `todo-plans/002-deal-card-and-promo-card.md`.
+
+- **Deal Card only** for now (owner, 2026-12-04). A sale badge anywhere else needs a design decision first.
+- **Dark mode:** the text uses `--color-text-primary`, which turns light in dark mode while the orange surface stays: low contrast. Needs a design decision.
+- **Countdown is static text** (question 7); a live timer would be additive.

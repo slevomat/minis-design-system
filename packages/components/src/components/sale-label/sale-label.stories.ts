@@ -10,7 +10,7 @@ const meta: Meta = {
   parameters: {
     docs: {
       description: {
-        component: `<p><strong>Beta.</strong> The orange discount / urgency label on deal cards. A filled main segment, optionally followed by an outlined <code>detail</code> segment. Figma <code>Content</code> maps to which slots are filled; <code>Size</code> → <code>size</code> (<code>sm | md</code>). Countdown text is static — the page renders it.</p>`,
+        component: `<p><strong>Beta. Deal Card only</strong> — use it only in the <code>labels</code> slot of <code>&lt;minis-deal-card&gt;</code>, never on its own. The orange discount / urgency label on deal cards. A filled main segment, optionally followed by an outlined <code>detail</code> segment. Figma <code>Content</code> maps to which slots are filled; <code>Size</code> → <code>size</code> (<code>sm | md</code>). Countdown text is static — the page renders it.</p>`,
       },
     },
   },

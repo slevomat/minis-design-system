@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 import { html } from 'lit';
 import './menu.js';
-import '../navigation/navigation-item.js';
+import '../navigation/navigation.js';
 import '@minis/icons';
 
 const meta: Meta = {
@@ -89,4 +89,44 @@ export const WithIcon: Story = {
       </minis-menu>
     </div>
   `,
+};
+
+export const ActiveTrigger: Story = {
+  name: 'Selected trigger (current page inside)',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The menu as it is used in the main navigation. The current page ("Dárky") did not fit in the row, so the row keeps its order and "Další" takes the selected look; the item is highlighted in the open panel. `<minis-navigation>` sets `active`, `color` and `active-label` on its menu for you — set them yourself only on a standalone menu.',
+      },
+    },
+  },
+  render: () => html`
+    <div style="width:640px;max-width:100%;padding-bottom:300px">
+      <minis-navigation variant="main-nav" breakpoint="xs" aria-label="Hlavní menu">
+        <minis-navigation-item href="/extra-slevy">
+          <minis-icon slot="icon" name="star" size="24"></minis-icon>
+          Extra slevy
+        </minis-navigation-item>
+        <minis-navigation-item href="/cestovani">Cestování</minis-navigation-item>
+        <minis-navigation-item href="/zazitky">Zážitky a zábava</minis-navigation-item>
+        <minis-navigation-item href="/krasa">Krása a relax</minis-navigation-item>
+        <minis-navigation-item href="/restaurace">Restaurace a bary</minis-navigation-item>
+        <minis-navigation-item href="/zbozi">Zboží</minis-navigation-item>
+        <minis-navigation-item href="/fotodarky">Fotodárky</minis-navigation-item>
+        <minis-navigation-item href="/potraviny">Potraviny</minis-navigation-item>
+        <minis-navigation-item href="/prakticke">Praktické</minis-navigation-item>
+        <minis-navigation-item href="/darky" active>Dárky</minis-navigation-item>
+        <minis-navigation-item href="/benefity">Benefity</minis-navigation-item>
+      </minis-navigation>
+    </div>
+  `,
+  play: async ({ canvasElement }) => {
+    // Open the panel once the bar has measured, to show the highlighted row.
+    await new Promise((r) => setTimeout(r, 300));
+    const menu = canvasElement
+      .querySelector('minis-navigation')
+      ?.shadowRoot?.querySelector('minis-menu') as (HTMLElement & { open: boolean }) | null;
+    if (menu) menu.open = true;
+  },
 };
