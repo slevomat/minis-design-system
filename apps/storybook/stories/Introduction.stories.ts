@@ -587,11 +587,13 @@ const changelogHTML = `
         </button>
       </div>
 
-      <h3 style="margin-top:1rem">Topbar — Figma component is layout-neutral, like the web component</h3>
+      <h3 style="margin-top:1rem">Topbar, Navigation — Figma components are layout-neutral, like the web components</h3>
       <ul>
         <li>Figma <code>TopBar</code> (both variants): removed the 100px side padding and the inner 1240px / 32px container. It now spans whatever it is placed in, exactly like <code>&lt;minis-topbar&gt;</code>, which has no padding or max-width of its own. In the page templates it no longer sits narrower than the Navigation below it.</li>
         <li>Production rebuilds: TopBar + Navigation wrapped in a container bound to <code>container/width</code> + <code>container/padding</code>.</li>
-        <li>Web component unchanged: keep wrapping <code>&lt;minis-topbar&gt;</code> in <code>&lt;minis-container&gt;</code>.</li>
+        <li>Figma <code>Navigation</code> (<code>main nav</code> and <code>Tabs</code>): same fix — removed the inner 1240px container and its 32px side padding; the <code>main nav</code> item slot now fills. In the templates the TopBar logo and the first navigation item now start on the same edge.</li>
+        <li>Web components unchanged: keep wrapping <code>&lt;minis-topbar&gt;</code> and a <code>main-nav</code> <code>&lt;minis-navigation&gt;</code> in <code>&lt;minis-container&gt;</code>.</li>
+        <li>Figma docs cards for TopBar and Navigation updated.</li>
       </ul>
 
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.2: proposal issues are assigned to the illustration designer</h3>

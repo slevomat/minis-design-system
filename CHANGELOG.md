@@ -4,11 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-11
 
-### Topbar — Figma component is layout-neutral, like the web component
+### Topbar, Navigation — Figma components are layout-neutral, like the web components
 
 - **Figma `TopBar`** (`5156:9287`, both variants): removed the 100px side padding and the inner 1240px / 32px container. The component now spans whatever it is placed in, exactly like `<minis-topbar>` in code, which has never had its own padding or max-width. In the page templates (`6483:147` …) the topbar sat inside `container · wide` and added its own 132px a side on top, so it was much narrower than the Navigation below it; now both start and end on the same container edge.
 - Production rebuilds (Homepage 1280 / 768 / 375): TopBar + Navigation wrapped in a container bound to `container/width` + `container/padding`, as in the templates.
-- Web component unchanged: keep wrapping `<minis-topbar>` in `<minis-container>`.
+- **Figma `Navigation`** (`5226:5557`, `main nav` and `Tabs`): same fix — removed the inner 1240px container and its 32px side padding, and the `main nav` item slot now fills instead of a fixed 1202px. `<minis-navigation>` never had either. In the templates the TopBar logo and the first navigation item now start on the same edge.
+- Web components unchanged: keep wrapping `<minis-topbar>` and a `main-nav` `<minis-navigation>` in `<minis-container>`.
+- Figma docs cards for TopBar and Navigation updated (new Layout column, changelog entry).
 
 ### Plugin — `minis` 0.3.2: proposal issues are assigned to the illustration designer
 
