@@ -175,7 +175,8 @@ numbers alone produced a "really bad" animation.
 8. **Hand it in for review** — same as `/minis:illustration` section 14: a review note in the section,
    a ready Figma comment text @-mentioning the illustration designer, and a GitHub issue
    `Animation proposal: <name>` in `slevomat/minis-design-system`, assigned to the illustration designer
-   with `--assignee JirkaKlima`, with the same fallback (ask before creating it). Only after
+   with `--assignee JirkaKlima`, falling back to `--assignee michalstrnadel` (Michal Strnadel) and
+   then to no assignee, as there (ask before creating it). Only after
    approval: the cog-on-top version (section 8), and the designer's own export to the web and Lottie.
 
 ## 7. Check (mandatory before showing)

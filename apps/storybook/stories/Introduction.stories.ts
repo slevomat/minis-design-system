@@ -587,6 +587,12 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.3: backup assignee for proposal issues</h3>
+      <ul>
+        <li><code>/minis:illustration</code> and <code>/minis:animate</code>: when GitHub refuses <code>--assignee JirkaKlima</code>, the issue goes to the backup illustrator <code>michalstrnadel</code> (Michal Strnadel), and only then is it created unassigned. The user is told who it went to.</li>
+        <li>Version <code>0.3.2</code> → <code>0.3.3</code>; reaches people once tagged and the catalog entry moves to that tag.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Topbar, Navigation — Figma components are layout-neutral, like the web components</h3>
       <ul>
         <li>Figma <code>TopBar</code> (both variants): removed the 100px side padding and the inner 1240px / 32px container. It now spans whatever it is placed in, exactly like <code>&lt;minis-topbar&gt;</code>, which has no padding or max-width of its own. In the page templates it no longer sits narrower than the Navigation below it.</li>

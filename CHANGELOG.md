@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-11
 
+### Plugin — `minis` 0.3.3: backup assignee for proposal issues
+
+- **`/minis:illustration`** (section 14) and **`/minis:animate`** (step 8): when GitHub refuses `--assignee JirkaKlima`, the skill tries `--assignee michalstrnadel` (Michal Strnadel, the backup illustrator) before creating the issue unassigned, and tells the user who it went to. Without a shell, the hand-over text names both.
+- Version `0.3.2` → `0.3.3`. It reaches people once it is tagged (`minis--v0.3.3`) and the catalog entry moves to that tag.
+
 ### Topbar, Navigation — Figma components are layout-neutral, like the web components
 
 - **Figma `TopBar`** (`5156:9287`, both variants): removed the 100px side padding and the inner 1240px / 32px container. The component now spans whatever it is placed in, exactly like `<minis-topbar>` in code, which has never had its own padding or max-width. In the page templates (`6483:147` …) the topbar sat inside `container · wide` and added its own 132px a side on top, so it was much narrower than the Navigation below it; now both start and end on the same container edge.

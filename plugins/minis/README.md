@@ -186,3 +186,4 @@ repo or the plugin; the Slevomat name and marks are not covered by the MIT licen
 | 0.3.0 | 2026-12-06 | New: `/minis:coach` and the live design coach (Claude Code hooks module): advice after edits and Figma writes, first rule set illustrations |
 | 0.3.1 | 2026-12-08 | Illustrations: two versions only (the third version dropped), main components and animations now in MiniS DS; `/minis:illustration`, `/minis:animate` and the coach updated |
 | 0.3.2 | 2026-12-11 | `/minis:illustration` and `/minis:animate`: the proposal issue is assigned to the illustration designer (`JirkaKlima`) when it is created |
+| 0.3.3 | 2026-12-11 | Same; when `JirkaKlima` can't be assigned, the issue goes to the backup illustrator `michalstrnadel` (Michal Strnadel), and only then unassigned |
