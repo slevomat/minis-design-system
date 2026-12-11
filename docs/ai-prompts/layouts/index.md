@@ -50,9 +50,9 @@ One rule for every page with a sidebar (deal detail, listing with filters, magaz
 | | |
 |---|---|
 | Main column | fluid, default slot |
-| Sidebar | **320px fixed** (`--layout-sidebar-width`), `slot="sidebar"`, always on the **right** |
+| Sidebar | **320px fixed** (`--layout-sidebar-width`), `slot="sidebar"`. **Right** by default (deal detail, magazine); **left** with `sidebar-position="left"` (listings with filters) |
 | Gap | `--spacing-layout-lg` (32px from 1008px) |
-| Stacking | one column below a **1008px** viewport, main first |
+| Stacking | one column below a **1008px** viewport, in rendered order: main first, or sidebar first when it is on the left |
 | Widths | 592 + 32 + 320 at 1008px · 824 + 32 + 320 (2.6 : 1) from 1240px |
 
 ```html
@@ -60,6 +60,14 @@ One rule for every page with a sidebar (deal detail, listing with filters, magaz
   <minis-sidebar-layout>
     <main><!-- content --></main>
     <aside slot="sidebar"><!-- widgets --></aside>
+  </minis-sidebar-layout>
+</minis-container>
+
+<!-- Listing: filters on the left, as on production's category pages -->
+<minis-container>
+  <minis-sidebar-layout sidebar-position="left">
+    <main><!-- result cards --></main>
+    <aside slot="sidebar" aria-label="Filtry"><!-- filters --></aside>
   </minis-sidebar-layout>
 </minis-container>
 ```
@@ -105,6 +113,10 @@ the Mini*S file (added 2026-11-27): `page template/listing`, `/deal detail`, `/c
   content width per mode below `lg`, 320px from `lg`). The token exporter (≥ 1.3.2) never exports
   the `figma-only/` group, and `pnpm tokens:check` fails if it ever shows up. Code needs no token:
   `<minis-sidebar-layout>` stacks with a media query.
+- **The listing template has its sidebar (filters) on the left** (since 2026-12-11), as production's
+  category pages; below `lg` the filters stack above the results. Deal detail and magazine keep it
+  on the right. The `sidebar-layout` component set has the same switch: `Sidebar position` =
+  `right | left`.
 - **Known gaps:** no footer, breadcrumbs or mobile TopBar component yet; PageHeader still has a
   Breakpoint variant to set by hand.
 

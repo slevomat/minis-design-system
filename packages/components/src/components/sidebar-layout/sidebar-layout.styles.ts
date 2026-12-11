@@ -7,7 +7,8 @@ export const sidebarLayoutStyles = css`
     container-type: inline-size;
   }
 
-  /* Stacked: one column, main first. */
+  /* Stacked: one column, in rendered order — main first, or sidebar first
+     for sidebar-position="left". */
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -32,6 +33,11 @@ export const sidebarLayoutStyles = css`
     @container (min-width: 944px) {
       .layout {
         grid-template-columns: minmax(0, 1fr) var(--layout-sidebar-width, 320px);
+      }
+
+      /* Listing layout: sidebar (rendered first) on the left. */
+      :host([sidebar-position='left']) .layout {
+        grid-template-columns: var(--layout-sidebar-width, 320px) minmax(0, 1fr);
       }
     }
   }

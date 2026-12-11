@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-11
 
+### Sidebar Layout — sidebar on the left for listings
+
+- **`<minis-sidebar-layout sidebar-position="left">`**: new attribute `sidebar-position` = `right` (default, unchanged) | `left`. `left` puts the 320px sidebar left of the main column, and renders it first, so reading order, tab order and the stacked order (sidebar above main below 1008px) follow what is seen. New export: type `SidebarPosition`.
+- Why: production's category listings (all 20 listing templates, e.g. `/melnik/krasa-zdravi-a-relaxace/masaze`) put the 300px filters `<aside>` **left** of the results through `flex-wrapper--reverse`. `docs/ai-prompts/layouts/production-reference.md` recorded the sidebar as "right" for the category page; corrected from the production code (not re-measured live).
+- **Figma `sidebar-layout`** (`6444:155`): new variant property **`Sidebar position`** = `right | left` (new variants `6763:327` columns, `6763:334` stacked; slots linked to the same `Main` / `Sidebar` properties). All four variants now hug their height — the stacked variant was a fixed 300px and its sidebar spilled over the row below.
+- **Figma `page template/listing`** (`6483:147`): the Sidebar (filters) slot is now first — on the left from `lg`, above the results below it. Description updated.
+- Storybook: new story *Sidebar Layout → Sidebar on the left (listing)*. Code Connect maps `Sidebar position`. `sidebar-layout.md`, `layouts/index.md` and `production-reference.md` updated.
+- No token changes.
+
 ### Plugin — `minis` 0.3.3: backup assignee for proposal issues
 
 - **`/minis:illustration`** (section 14) and **`/minis:animate`** (step 8): when GitHub refuses `--assignee JirkaKlima`, the skill tries `--assignee michalstrnadel` (Michal Strnadel, the backup illustrator) before creating the issue unassigned, and tells the user who it went to. Without a shell, the hand-over text names both.

@@ -593,6 +593,14 @@ const changelogHTML = `
         <li>Version <code>0.3.2</code> → <code>0.3.3</code>; reaches people once tagged and the catalog entry moves to that tag.</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Sidebar Layout — sidebar on the left for listings</h3>
+      <ul>
+        <li>New attribute <code>sidebar-position</code> = <code>right</code> (default, unchanged) | <code>left</code>. <code>left</code> puts the 320px sidebar left of the main column and renders it first, so reading order, tab order and the stacked order (sidebar above main below 1008px) follow what is seen. New type export <code>SidebarPosition</code>.</li>
+        <li>Why: production's category listings put the filters on the left (<code>flex-wrapper--reverse</code>); the production reference had recorded "right". Corrected from the production code.</li>
+        <li>Figma <code>sidebar-layout</code>: new <code>Sidebar position</code> property (right | left); all variants hug their height. Figma <code>page template/listing</code>: filters slot first — left from <code>lg</code>, above the results below it.</li>
+        <li>New story <em>Sidebar Layout → Sidebar on the left (listing)</em>. No token changes.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Topbar — <code>vibe-apps</code> gets an actions slot for a toggle group</h3>
       <ul>
         <li><code>&lt;minis-topbar variant="vibe-apps"&gt;</code> now renders the <code>actions</code> slot on the right — for app-level controls, typically a toggle group of icon-only <code>&lt;minis-tag variant="toggle"&gt;</code>. No search, still.</li>

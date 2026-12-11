@@ -47,3 +47,17 @@ export const InMediumContainer: Story = {
     </div>
   `,
 };
+
+export const SidebarLeft: Story = {
+  name: 'Sidebar on the left (listing)',
+  render: () => html`
+    <div style="padding:var(--spacing-layout-lg) 0">
+      <minis-container>
+        <minis-sidebar-layout sidebar-position="left">
+          <div>${block('Results — fluid. Category listings put the result cards here.', 480)}</div>
+          <aside slot="sidebar" aria-label="Filters">${block('Filters — fixed 320px on the left. Rendered first: above the results when stacked, as in production.', 320)}</aside>
+        </minis-sidebar-layout>
+      </minis-container>
+    </div>
+  `,
+};

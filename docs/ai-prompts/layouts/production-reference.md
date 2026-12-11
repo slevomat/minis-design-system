@@ -112,13 +112,23 @@ component splits its own content with flexbox. Widths at 1280px, inside a 1176px
 | Page | Main | Sidebar | Ratio | Gap (derived) | Sidebar side |
 |---|---|---|---|---|---|
 | Deal detail (`rf-product-detail__tab`) | `__main` 779px | `__sidebar` 357px | ~2.2 : 1 | ~40px | right |
-| Category (`flex-wrapper`) | `main-content` 844px | `filters` 300px | ~2.8 : 1 | ~32px | right |
+| Category (`flex-wrapper--reverse`) | `main-content` 844px | `filters` 300px | ~2.8 : 1 | ~32px | **left** |
 | Magazine (`magazine__content-container`) | `magazine__content` 864px | `magazine__sidebar` 288px | 3 : 1 | ~24px | right |
 
 The gap is 1176px minus the two measured widths. It was not read from a `gap` property, because
 none of these rows sets one.
 
 On mobile all three stack into a single column.
+
+**Correction 2026-12-11: category listings put the sidebar on the left.** This table said "right"
+for the category page until 2026-12-11. The code says otherwise: all 20 listing templates
+(`ProductList/{Beauty,Food,Fun,Goods,Travel,Main,Search,Tag,Campaign,…}.default.latte`,
+`Destination/ProductList.default.latte`) wrap the results and `_filters.latte` in
+`flex-wrapper flex-wrapper--reverse`. The results come first in the source, and
+`flex-direction: row-reverse` from 1008px (`column-reverse` below) shows the 300px filters
+`<aside>` (`margin-right: 32px`) **left** of the results, and **above** them when stacked. Example:
+`/melnik/krasa-zdravi-a-relaxace/masaze`. Read from the production code; not re-measured live.
+Deal detail and magazine keep the sidebar on the right.
 
 #### CSS grid: only inside components
 
@@ -165,8 +175,9 @@ Taken together, production uses three width levels:
 3. **Reading/form column**, about 700px (704px box, about 688px usable), centred inside the
    narrow container. Seen in the cart.
 
-Inside the wide container, two-column pages put a **main column and a right sidebar** side by side
-from 1008px up. The ratio (2:1 to 3:1) and the gap (24–40px) vary from component to component.
+Inside the wide container, two-column pages put a **main column and a sidebar** side by side
+from 1008px up: on the right on deal detail and the magazine, on the **left** (filters) on category
+listings. The ratio (2:1 to 3:1) and the gap (24–40px) vary from component to component.
 
 ---
 
@@ -184,7 +195,7 @@ The Mini*S values come from `packages/tokens/src/tokens.css`, `<minis-container>
 | Narrow container | **1008px** box (944px content at 32px padding) | `variant="medium"`: `--container-medium-width` 1008px from 1008px (since 2026-11-26) | **Same.** Mini*S calls it *medium*; Mini*S *narrow* is the reading column |
 | Reading/form column | 704px box, ~688px text | Mini*S narrow from 1008px: 752 − 2×32 = **688px** content | **Matches from 1008px**; at 768–1007px Mini*S gives 720px |
 | Page column system | ½ ⅓ ⅔ (¼ ¾ as placeholders), no 12-col grid on the public site | No page grid; `<minis-sidebar-layout>` + an optional CSS split (since 2026-11-26) | **Same idea** |
-| Main + sidebar | Flex per component, ratio 2.2 : 1 to 3 : 1, gap 24–40px, sidebar on the right, stacks below 1008px | `<minis-sidebar-layout>`: fluid main + 320px sidebar on the right, gap `--spacing-layout-lg` (32px), stacks below 1008px (since 2026-11-26) | **One rule** inside production's range (2.6 : 1 at 1240px) |
+| Main + sidebar | Flex per component, ratio 2.2 : 1 to 3 : 1, gap 24–40px, sidebar on the right (deal detail, magazine) or **left** (listings), stacks below 1008px | `<minis-sidebar-layout>`: fluid main + 320px sidebar, right by default, `sidebar-position="left"` for listings (since 2026-12-11), gap `--spacing-layout-lg` (32px), stacks below 1008px (since 2026-11-26) | **One rule** inside production's range (2.6 : 1 at 1240px) |
 | Layout spacing | `--layout-spacing-*` = the Figma Layout collection, one breakpoint per mode (1.4) | `--spacing-layout-*`: same values and tiers since 2026-11-26 (jumped to the desktop set at 408px before) | **Same** since 2026-11-26 |
 | Grids inside components | CSS grid, 4–16px gaps | `<minis-card-grid>` with container queries | **Same idea** |
 | Checkout | Narrow 1008px container + 704px column | [Checkout](./checkout.md): `variant="medium"` (1008px) for the steps + `variant="narrow"` (752px) for the cards | **Same two levels** (since 2026-11-26) |
