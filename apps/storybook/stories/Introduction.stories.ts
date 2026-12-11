@@ -578,6 +578,23 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
+      <!-- 2026-12-11 (minis 0.3.2: proposal issues assigned to the illustration designer) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-11" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-11</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-11">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.2: proposal issues are assigned to the illustration designer</h3>
+      <ul>
+        <li><code>/minis:illustration</code> and <code>/minis:animate</code>: the GitHub issue for a proposal is created with <code>--assignee JirkaKlima</code>, so it lands in the designer's queue. If GitHub refuses the assignee, the issue is created without one and the user is told to assign the designer by hand.</li>
+        <li>Version <code>0.3.1</code> → <code>0.3.2</code>; reaches people once tagged and the catalog entry moves to that tag.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
       <!-- 2026-12-09 (Navigation, Menu: "Další" selected instead of reordering) -->
       <div class="cl-heading">
         <h2 id="2026-12-09" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-09</h2>

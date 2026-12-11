@@ -364,8 +364,12 @@ The proposal isn't done until the designer has been asked. Prepare all of this, 
    what it is for, the Figma link to the proposal frame, the measurement table, open points, and
    "Approval: the illustration designer moves it into the library; nothing is merged by this issue."
    With a shell and `gh`, **ask the user before creating it** (it's public to the repo's readers),
-   then `gh issue create --repo slevomat/minis-design-system --title … --body-file …`. Without a
-   shell, give them the text and the link `https://github.com/slevomat/minis-design-system/issues/new`.
+   then `gh issue create --repo slevomat/minis-design-system --assignee JirkaKlima --title … --body-file …`
+   — `JirkaKlima` is the illustration designer's GitHub login, so the issue lands in his queue. If
+   `gh` refuses the assignee (no access, renamed login), create it again without `--assignee` and
+   tell the user to assign the designer by hand. When the designer changes, change this one login (and
+   the name in this section). Without a shell, give them the text and the link
+   `https://github.com/slevomat/minis-design-system/issues/new`, and say to assign `JirkaKlima`.
 
 Then tell the user plainly: it's a proposal; it reaches the library only when the designer takes it
 there (or asks you, explicitly, to do it).
