@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-11
 
+### Topbar — Figma component is layout-neutral, like the web component
+
+- **Figma `TopBar`** (`5156:9287`, both variants): removed the 100px side padding and the inner 1240px / 32px container. The component now spans whatever it is placed in, exactly like `<minis-topbar>` in code, which has never had its own padding or max-width. In the page templates (`6483:147` …) the topbar sat inside `container · wide` and added its own 132px a side on top, so it was much narrower than the Navigation below it; now both start and end on the same container edge.
+- Production rebuilds (Homepage 1280 / 768 / 375): TopBar + Navigation wrapped in a container bound to `container/width` + `container/padding`, as in the templates.
+- Web component unchanged: keep wrapping `<minis-topbar>` in `<minis-container>`.
+
 ### Plugin — `minis` 0.3.2: proposal issues are assigned to the illustration designer
 
 - **`/minis:illustration`** (section 14) and **`/minis:animate`** (step 8): `gh issue create` now passes `--assignee JirkaKlima`, so an illustration or animation proposal lands in the designer's queue without a manual step. If GitHub refuses the assignee, the skill creates the issue without it and tells the user to assign the designer by hand; without a shell it says so in the text it hands over. The login lives in the illustration skill's section 14 and is the one place to change when the designer changes.

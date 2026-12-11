@@ -587,6 +587,13 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Topbar — Figma component is layout-neutral, like the web component</h3>
+      <ul>
+        <li>Figma <code>TopBar</code> (both variants): removed the 100px side padding and the inner 1240px / 32px container. It now spans whatever it is placed in, exactly like <code>&lt;minis-topbar&gt;</code>, which has no padding or max-width of its own. In the page templates it no longer sits narrower than the Navigation below it.</li>
+        <li>Production rebuilds: TopBar + Navigation wrapped in a container bound to <code>container/width</code> + <code>container/padding</code>.</li>
+        <li>Web component unchanged: keep wrapping <code>&lt;minis-topbar&gt;</code> in <code>&lt;minis-container&gt;</code>.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.2: proposal issues are assigned to the illustration designer</h3>
       <ul>
         <li><code>/minis:illustration</code> and <code>/minis:animate</code>: the GitHub issue for a proposal is created with <code>--assignee JirkaKlima</code>, so it lands in the designer's queue. If GitHub refuses the assignee, the issue is created without one and the user is told to assign the designer by hand.</li>
