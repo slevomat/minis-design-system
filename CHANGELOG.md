@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-11
+
+### Plugin — `minis` 0.3.2: proposal issues are assigned to the illustration designer
+
+- **`/minis:illustration`** (section 14) and **`/minis:animate`** (step 8): `gh issue create` now passes `--assignee JirkaKlima`, so an illustration or animation proposal lands in the designer's queue without a manual step. If GitHub refuses the assignee, the skill creates the issue without it and tells the user to assign the designer by hand; without a shell it says so in the text it hands over. The login lives in the illustration skill's section 14 and is the one place to change when the designer changes.
+- Version `0.3.1` → `0.3.2`. It reaches people once it is tagged (`minis--v0.3.2`) and the catalog entry in `slevomat/claude-marketplace` moves to that tag.
+
 ## 2026-12-10
 
 ### CI — a plugin release moves the catalog pin by itself
