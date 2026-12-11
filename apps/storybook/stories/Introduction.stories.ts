@@ -593,6 +593,14 @@ const changelogHTML = `
         <li>Version <code>0.3.2</code> → <code>0.3.3</code>; reaches people once tagged and the catalog entry moves to that tag.</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Topbar — <code>vibe-apps</code> gets an actions slot for a toggle group</h3>
+      <ul>
+        <li><code>&lt;minis-topbar variant="vibe-apps"&gt;</code> now renders the <code>actions</code> slot on the right — for app-level controls, typically a toggle group of icon-only <code>&lt;minis-tag variant="toggle"&gt;</code>. No search, still.</li>
+        <li>Actions gap on <code>vibe-apps</code>: <code>--topbar-actions-gap</code> falls back to <code>--linear-sp-linear-2</code> (8px), matching Figma; <code>web</code> keeps 10px.</li>
+        <li>Figma TopBar <code>vibe-apps</code>: new <strong>Actions</strong> slot, defaulting to a sun/moon toggle pair.</li>
+        <li>New story <em>Topbar → Vibe apps — with a toggle group</em>.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Topbar, Navigation — Figma components are layout-neutral, like the web components</h3>
       <ul>
         <li>Figma <code>TopBar</code> (both variants): removed the 100px side padding and the inner 1240px / 32px container. It now spans whatever it is placed in, exactly like <code>&lt;minis-topbar&gt;</code>, which has no padding or max-width of its own. In the page templates it no longer sits narrower than the Navigation below it.</li>

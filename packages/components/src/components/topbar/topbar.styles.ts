@@ -70,6 +70,12 @@ export const topbarStyles = css`
     margin-left: auto;
   }
 
+  /* vibe-apps: app-level controls, typically a toggle group of icon-only tags —
+     Figma "Actions" slot, gap linear/sp-linear-2 (8px). */
+  :host([variant='vibe-apps']) .actions {
+    gap: var(--topbar-actions-gap, var(--linear-sp-linear-2));
+  }
+
   ::slotted([slot='actions']) {
     display: flex !important;
     align-self: center;

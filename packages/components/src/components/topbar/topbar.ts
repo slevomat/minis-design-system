@@ -14,8 +14,9 @@ export type TopbarVariant = 'web' | 'vibe-apps';
  * - `web` (default) — the Slevomat website header: logo, optional search,
  *   and action buttons (shortcuts, account, cart) on the right.
  * - `vibe-apps` — the header for vibe-coded apps and prototypes: logo on the
- *   left with the app's own name (`app-name`) directly beside it, and nothing
- *   else — this variant carries no search and no actions.
+ *   left with the app's own name (`app-name`) directly beside it, and optional
+ *   app-level actions on the right (e.g. a group of `<minis-tag variant="toggle">`).
+ *   No search.
  *
  * The topbar is layout-neutral: it has no background and no max-width of its
  * own, so place it inside `<minis-container>` (or your own full-bleed band) to
@@ -24,8 +25,9 @@ export type TopbarVariant = 'web' | 'vibe-apps';
  * @slot logo    - Brand logo (left) — typically an `<img>` or `<svg>`, max-height 30px.
  * @slot search  - Optional search field, `web` variant only. The design system has no
  *                 input component yet, so nothing is rendered for you — slot your own.
- * @slot actions - Right-side action buttons — several `<minis-button>` elements.
- *                 `web` variant only; `vibe-apps` renders no actions.
+ * @slot actions - Right-side actions. `web`: shortcut/account/cart `<minis-button>`s.
+ *                 `vibe-apps`: app-level controls, typically a toggle group —
+ *                 several `<minis-tag variant="toggle" icon-only>` elements.
  *
  * @example
  * ```html
@@ -39,6 +41,9 @@ export type TopbarVariant = 'web' | 'vibe-apps';
  *
  * <minis-topbar variant="vibe-apps" app-name="My app">
  *   <img slot="logo" src="/logo.svg" alt="Slevomat" />
+ *   <minis-tag slot="actions" variant="toggle" icon-only pressed>
+ *     <minis-icon slot="icon" name="sun" label="Světlý režim"></minis-icon>
+ *   </minis-tag>
  * </minis-topbar>
  * ```
  */
@@ -64,9 +69,9 @@ export class MinisTopbar extends LitElement {
   };
 
   render() {
-    // `vibe-apps` is the whole bar: logo + app name, nothing else. It has no
-    // search and no actions, so neither slot is rendered — anything passed to
-    // them stays unassigned and is not displayed.
+    // `vibe-apps`: logo + app name on the left, optional actions on the right.
+    // It has no search, so that slot is not rendered — anything passed to it
+    // stays unassigned and is not displayed.
     if (this.variant === 'vibe-apps') {
       return html`
         <div class="topbar" part="topbar">
@@ -77,6 +82,10 @@ export class MinisTopbar extends LitElement {
           ${this.appName
             ? html`<span class="app-name" part="app-name">${this.appName}</span>`
             : nothing}
+
+          <div class="actions" part="actions">
+            <slot name="actions"></slot>
+          </div>
         </div>
       `;
     }

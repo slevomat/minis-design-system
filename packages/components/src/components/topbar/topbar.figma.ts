@@ -19,11 +19,11 @@ figma.connect(
         'vibe-apps': 'vibe-apps',
       }),
       // The right-hand side differs per variant: action buttons on the web
-      // header, the app's own name in a vibe-coded app.
+      // header, a toggle group (the Figma "Actions" slot) in a vibe-coded app.
       // prettier-ignore
       trailing: figma.enum('Property 1', {
         web: html`<minis-button slot="actions" variant="tertiary" size="sm"><minis-icon slot="icon" name="heart-fill" size="16"></minis-icon>Oblíbené</minis-button><minis-button slot="actions" variant="cta-buy" size="sm"><minis-icon slot="icon" name="cart-fill"></minis-icon>Košík</minis-button>`,
-        'vibe-apps': undefined,
+        'vibe-apps': html`<minis-tag slot="actions" variant="toggle" icon-only pressed><minis-icon slot="icon" name="sun" label="Světlý režim"></minis-icon></minis-tag><minis-tag slot="actions" variant="toggle" icon-only><minis-icon slot="icon" name="moon" label="Tmavý režim"></minis-icon></minis-tag>`,
       }),
       appName: figma.enum('Property 1', {
         web: undefined,
