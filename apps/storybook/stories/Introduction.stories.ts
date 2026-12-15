@@ -587,6 +587,11 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Page Templates — Deal detail in Storybook</h3>
+      <ul>
+        <li>New story <em>Page Templates → Deal detail</em>: the Figma deal detail template built from Mini*S web components — header band, breadcrumbs + save toggle, photo gallery card grid, title, tabs band, <code>&lt;minis-sidebar-layout&gt;</code> with the price box on the right, and more deals as a swipeable row of carousel Deal Cards. Below 1008px the sidebar stacks under the main column.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Page Templates — Listing in Storybook</h3>
       <ul>
         <li>New story <em>Page Templates → Listing</em>: the Figma listing template built from Mini*S web components — topbar + main nav, page header, quick-filter tags, then <code>&lt;minis-sidebar-layout sidebar-position="left"&gt;</code> with filters on the left and Deal Card results on the right. Below 1008px the filters stack above the results.</li>

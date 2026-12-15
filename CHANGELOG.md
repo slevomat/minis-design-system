@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-15
 
+### Page Templates — Deal detail in Storybook
+
+- **New story *Page Templates → Deal detail*** (`apps/storybook/stories/PageTemplates.stories.ts`): the Figma `page template/deal detail` built from Mini*S web components — header band, breadcrumbs + `Uložit` toggle, `<minis-card-grid variant="photogallery">`, title, tabs band, `<minis-sidebar-layout>` (description and inclusions left, price box and location right), and more deals as a swipeable row of `usage="carousel"` Deal Cards. Below 1008px the sidebar stacks under the main column.
+- The header band is now one helper shared by both page stories. `layouts/index.md` and `layouts/deal-detail.md` point to the story; the Figma Page templates card's dev notes too.
+
 ### Page Templates — Listing in Storybook
 
 - **New story *Page Templates → Listing*** (`apps/storybook/stories/PageTemplates.stories.ts`): the Figma `page template/listing` built from Mini*S web components — topbar + main nav, `<minis-page-header layout="content-left">`, quick-filter tags, then `<minis-sidebar-layout sidebar-position="left">` with checkbox filters on the left and Deal Card results (two a row on desktop) on the right. Below 1008px the filters stack above the results.

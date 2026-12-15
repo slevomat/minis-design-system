@@ -6,7 +6,9 @@ A hotel/experience deal page on Slevomat. Breadcrumbs + save toggle, photo galle
 `<minis-sidebar-layout>` — fluid main, fixed 320px sidebar, side by side from 1008px. See
 [Layouts → Three width levels](./index.md#three-width-levels).
 
-**Figma:** [Deal Page 2XL](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=3569-1201)
+**Figma:** [Deal Page 2XL](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=3569-1201) ·
+`page template/deal detail` (`6483:342`) · **Storybook:** *Page Templates → Deal detail* (the whole page, built
+from this recipe).
 
 > **Production:** the live deal detail splits 779 / 357px with a ~40px gap and stacks below
 > 1008px. Mini*S stacks at the same breakpoint and standardises the split on one rule for every

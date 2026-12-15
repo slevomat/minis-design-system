@@ -122,10 +122,16 @@ the Mini*S file (added 2026-11-27): `page template/listing`, `/deal detail`, `/c
 
 The Layouts page examples (web and vibe-apps sections) are instances of these templates.
 
-**In code:** Storybook *Page Templates → Listing* (`apps/storybook/stories/PageTemplates.stories.ts`) is the
-listing template built from Mini*S web components: topbar + main nav, page header, quick filters, filters
-left + Deal Card results (`<minis-sidebar-layout sidebar-position="left">`). The other templates have no
-code counterpart yet.
+**In code:** Storybook *Page Templates* (`apps/storybook/stories/PageTemplates.stories.ts`) builds the
+templates from Mini*S web components:
+
+- *Listing* — topbar + main nav, page header, quick filters, filters left + Deal Card results
+  (`<minis-sidebar-layout sidebar-position="left">`).
+- *Deal detail* — breadcrumbs + save toggle, photo gallery (`<minis-card-grid variant="photogallery">`), title,
+  tabs band, main + sidebar on the right, more deals as a row of carousel Deal Cards. Full recipe:
+  [Deal Detail](./deal-detail.md).
+
+Cart, homepage, magazine and vibe app have no code counterpart yet.
 
 ---
 
