@@ -194,16 +194,12 @@ export const DealDetail: Story = {
       ${headerBand('Cestování')}
 
       <minis-container>
-        <div
-          style="display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-layout-sm);padding:var(--spacing-layout-sm) 0"
-        >
-          <nav aria-label="Drobečková navigace" style="display:flex;flex-wrap:wrap;gap:var(--linear-sp-linear-2);${text('sm', 'regular', 'secondary')}">
-            <a href="#" style="color:inherit;text-decoration:none">Slevomat</a><span aria-hidden="true">›</span>
-            <a href="#" style="color:inherit;text-decoration:none">Cestování</a><span aria-hidden="true">›</span>
-            <span style="color:var(--color-text-primary)">Hotel Marvelous</span>
-          </nav>
-          <minis-tag variant="toggle"><minis-icon slot="icon" name="heart"></minis-icon>Uložit</minis-tag>
-        </div>
+        <minis-breadcrumbs>
+          <minis-breadcrumbs-item href="#">Cestování</minis-breadcrumbs-item>
+          <minis-breadcrumbs-item href="#">Wellness pobyty</minis-breadcrumbs-item>
+          <minis-breadcrumbs-item>Hotel Marvelous</minis-breadcrumbs-item>
+          <minis-tag slot="action" variant="toggle" in-color><minis-icon slot="icon" name="heart"></minis-icon>Uložit</minis-tag>
+        </minis-breadcrumbs>
       </minis-container>
 
       <minis-container>

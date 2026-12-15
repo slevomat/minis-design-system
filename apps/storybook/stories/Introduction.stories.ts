@@ -587,6 +587,17 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Breadcrumbs — new <code>&lt;minis-breadcrumbs&gt;</code> + <code>&lt;minis-breadcrumbs-item&gt;</code></h3>
+      <ul>
+        <li>Built from production's breadcrumbs for the deal detail row, which was a hand-rolled <code>&lt;nav&gt;</code>. A <code>&lt;nav&gt;</code> landmark with a list of items and an <code>action</code> slot for one trailing control (the save toggle).</li>
+        <li>Below 944px of its own width (a 1008px viewport) the trail stays on one line, scrolls sideways into the container padding, starts at the end and fades the edges with more to scroll; wider, it wraps.</li>
+        <li>Items are links or the current page (last, <code>aria-current="page"</code>); a 10px <code>arrow-right</code> chevron between them.</li>
+        <li>Matches production in light and dark: items #000 / #e3e4e6, chevrons #6b6b70 / #a8a9a8, 14px on a 24px line, 48px row.</li>
+        <li>New story <em>Components → Navigations → Breadcrumbs</em>; <em>Page Templates → Deal detail</em>, <code>layouts/deal-detail.md</code> and the <code>create-minis</code> template use it.</li>
+        <li>Figma: <code>breadcrumbs</code> and <code>breadcrumbs-item</code> on the Navigations page with a docs card; the deal detail page template's Breadcrumbs slot holds an instance.</li>
+        <li><strong>Tokens:</strong> new <code>--breadcrumbs-text</code> (<code>var(--color-text-primary)</code>, dark <code>var(--color-grey-90)</code>), <code>--breadcrumbs-separator</code> (<code>var(--color-text-secondary)</code>, dark <code>var(--color-grey-70)</code>), <code>--breadcrumbs-fade</code> (<code>var(--color-background)</code>), <code>--breadcrumbs-gap</code>, <code>--breadcrumbs-separator-size</code>, <code>--breadcrumbs-item-padding-y</code>, <code>--breadcrumbs-line-height</code>, <code>--breadcrumbs-bleed</code> (<code>var(--container-padding)</code>).</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Tokens — <code>--color-surface-header</code></h3>
       <ul>
         <li><strong>New</strong> <code>--color-surface-header</code>: <code>var(--color-surface-primary)</code> (#ffffff), dark <code>var(--color-background)</code> (#1b1c20). Compared with production, our dark header was #363b3e; production's header and tabs band are the page background.</li>

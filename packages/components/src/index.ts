@@ -11,6 +11,7 @@ export { MinisTag } from './components/tag/tag.js';
 export { MinisMenu } from './components/menu/menu.js';
 export { MinisNavigation } from './components/navigation/navigation.js';
 export { MinisNavigationItem } from './components/navigation/navigation-item.js';
+export { MinisBreadcrumbs, MinisBreadcrumbsItem } from './components/breadcrumbs/breadcrumbs.js';
 export { MinisCardGrid } from './components/card-grid/card-grid.js';
 export { MinisContainer } from './components/container/container.js';
 export { MinisSidebarLayout } from './components/sidebar-layout/sidebar-layout.js';

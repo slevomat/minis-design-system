@@ -819,6 +819,16 @@
   --navigation-gap: var(--linear-sp-linear-6);                    /* 24px — gap between items */
   --navigation-border-color: var(--color-border-subtle);         /* production .horizontal-nav-wrapper / .navigation: $color-border-subtle */
 
+  /* Breadcrumbs — values measured from production _breadcrumb.latte / components/_breadcrumb.styl */
+  --breadcrumbs-text: var(--color-text-primary);             /* production .u-text-black — #000 light */
+  --breadcrumbs-separator: var(--color-text-secondary);      /* production .u-text-grey — grey-50 light */
+  --breadcrumbs-fade: var(--color-background);               /* scroll-edge fade, from the page background */
+  --breadcrumbs-gap: var(--linear-sp-linear-2);              /*  8px — each side of the chevron */
+  --breadcrumbs-separator-size: var(--pixel-px-10);          /* 10px chevron */
+  --breadcrumbs-item-padding-y: var(--linear-sp-linear-3);   /* 12px — 12 + 24 + 12 = 48px row */
+  --breadcrumbs-line-height: var(--pixel-px-24);             /* 24px — production overrides body-sm here */
+  --breadcrumbs-bleed: var(--container-padding);             /* the mobile scroller runs into the container padding */
+
   /* Action Row */
   --action-row-border-radius: var(--border-radius-md);                       /*  8px */
   --action-row-surface: var(--color-surface-transparent);                    /* transparent */
@@ -984,6 +994,14 @@
    (which sit before the component block) would let the component defaults
    silently win.
    ======================================== */
+
+/* Dark mode component overrides — after the component :root block, same reason as above.
+   Breadcrumbs follow production's utilities, which differ from text-primary / text-secondary in dark:
+   .u-text-black → grey-90 (#e3e4e6), .u-text-grey → grey-70 (#a8a9a8). */
+[data-mode="dark"] {
+  --breadcrumbs-text: var(--color-grey-90);
+  --breadcrumbs-separator: var(--color-grey-70);
+}
 
 /* md tier and up — 768px+ */
 @media (min-width: 768px) {

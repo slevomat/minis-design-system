@@ -145,19 +145,14 @@
 
   <!-- ═══ 2. Breadcrumbs + save toggle ═══ -->
   <minis-container>
-    <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-layout-sm) 0;">
-      <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: var(--typography-size-sm); color: var(--color-text-secondary);">
-        <a href="/" style="color: var(--color-text-secondary); text-decoration: none;">Slevomat</a>
-        <span>›</span>
-        <a href="/cestovani" style="color: var(--color-text-secondary); text-decoration: none;">Cestování</a>
-        <span>›</span>
-        <span style="color: var(--color-text-primary);">{{PROJECT_NAME}}</span>
-      </nav>
-      <minis-tag variant="toggle">
+    <minis-breadcrumbs>
+      <minis-breadcrumbs-item href="/cestovani">Cestování</minis-breadcrumbs-item>
+      <minis-breadcrumbs-item>{{PROJECT_NAME}}</minis-breadcrumbs-item>
+      <minis-tag slot="action" variant="toggle" in-color>
         <minis-icon slot="icon" name="heart" size="20"></minis-icon>
         Uložit
       </minis-tag>
-    </div>
+    </minis-breadcrumbs>
   </minis-container>
 
   <!-- ═══ 3. Photo gallery ═══ -->

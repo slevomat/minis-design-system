@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-15
 
+### Breadcrumbs — new `<minis-breadcrumbs>` + `<minis-breadcrumbs-item>`
+
+Built from production's breadcrumbs (`_breadcrumb.latte`, `components/_breadcrumb.styl`) for the deal detail row, which was a hand-rolled `<nav>` with `›` characters in secondary grey.
+
+- `<minis-breadcrumbs>`: `<nav>` landmark (`label`, default "Drobečková navigace") with a list of items and an `action` slot for one trailing control (the save toggle). Below 944px of its own width (a 1008px viewport) the trail stays on one line, scrolls sideways into the container padding, starts at the end and fades the edges with more to scroll; from there up it wraps — as production.
+- `<minis-breadcrumbs-item href>`: a link, or the current page (last item, `aria-current="page"`). The 10px `arrow-right` chevron is drawn by the item; the parent marks first and last.
+- Matches production in light and dark (measured in Storybook): items #000 / #e3e4e6, chevrons #6b6b70 / #a8a9a8, 14px on a 24px line, 12px above and below (48px row), 8px around the chevron. Deliberate differences are listed in `docs/ai-prompts/components/breadcrumbs.md`.
+- Stories *Components → Navigations → Breadcrumbs*; *Page Templates → Deal detail*, `layouts/deal-detail.md` and the `create-minis` template use it (the save toggle there is now `in-color`, red heart as production). `breadcrumbs.figma.ts` passes `pnpm figma:parse`.
+- Figma: new `breadcrumbs` (`6898:1032`, `Action` boolean) and `breadcrumbs-item` (`6898:1031`, `State` = `default | hover | current`, `Separator`, `Label`) on the Navigations page, with a docs card and Storybook dev resources; the deal detail page template's Breadcrumbs slot holds a `breadcrumbs` instance (changelog row on the Page templates card). Figma binds `Color/Text/primary` / `secondary`, so its dark mode is a shade off production's.
+- page-to-figma mapping: `.breadcrumb` maps to `breadcrumbs` and is no longer a gap.
+
+#### Tokens
+
+- **New** `--breadcrumbs-text`: `var(--color-text-primary)`, dark `var(--color-grey-90)`.
+- **New** `--breadcrumbs-separator`: `var(--color-text-secondary)`, dark `var(--color-grey-70)`.
+- **New** `--breadcrumbs-fade`: `var(--color-background)`.
+- **New** `--breadcrumbs-gap`: `var(--linear-sp-linear-2)`; `--breadcrumbs-separator-size`: `var(--pixel-px-10)`; `--breadcrumbs-item-padding-y`: `var(--linear-sp-linear-3)`; `--breadcrumbs-line-height`: `var(--pixel-px-24)`; `--breadcrumbs-bleed`: `var(--container-padding)`.
+- The two dark values sit in a new `[data-mode="dark"]` block after the component `:root` block: production's breadcrumbs use utilities whose dark colours are not `text-primary` / `text-secondary`.
+
 ### Tokens — `--color-surface-header`
 
 Compared with production, our header was `--color-surface-primary` (#363b3e) in dark mode, while production's header and tabs band (`.horizontal-nav-wrapper`, `.navigation`: `light-dark(#fff, $color-dark-background)`) are the page background. No token said "white in light, page background in dark", so one was added.

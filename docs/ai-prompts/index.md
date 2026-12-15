@@ -18,6 +18,7 @@ Individual UI elements with props and variants.
 - [Pill Counter](./components/pill-counter.md) - Numeric badge used in buttons and standalone
 - [Navigation](./components/navigation.md) - Main site nav or in-page tab switcher; scrolls on narrow widths, collapses overflow into a menu on wide ones
 - [Menu](./components/menu.md) - Dropdown panel behind a labelled trigger; powers the navigation overflow
+- [Breadcrumbs](./components/breadcrumbs.md) - Trail to the current page with an optional trailing action (save toggle); scrolls on one line below desktop
 - [Tag](./components/tag.md) - Compact pill label: static, clickable (with toggle), or dismissible
 - [Card Grid](./components/card-grid.md) - Responsive grid layouts: navigation (featured), navigation-small (uniform), photogallery (asymmetric)
 - [Container](./components/container.md) - Responsive layout wrapper, three width levels: default 1240px, medium 1008px, narrow 752px

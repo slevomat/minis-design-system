@@ -69,40 +69,22 @@ This is **identical on every page** — see [layouts/index.md](./index.md) for t
 
 ### 2. Breadcrumbs Row
 
-A row inside the container with breadcrumbs on the left and a "Uložit" (save/favourite) toggle tag with heart icon on the right. Uses flexbox with `justify-content: space-between`.
+`<minis-breadcrumbs>` inside the container: the trail on the left, the "Uložit" (save) toggle tag with a heart icon in its `action` slot on the right. The last item is the current page (no `href`). Below desktop the trail scrolls sideways and starts at the end; on desktop it wraps. Full API: `docs/ai-prompts/components/breadcrumbs.md`.
 
 ```html
 <minis-container>
-  <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-layout-sm) 0;">
-
-    <!-- Breadcrumbs (left) -->
-    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: var(--typography-size-sm); color: var(--color-text-secondary);">
-      <a href="/" style="color: var(--color-text-secondary); text-decoration: none;">Slevomat</a>
-      <span>›</span>
-      <a href="/cestovani" style="color: var(--color-text-secondary); text-decoration: none;">Cestování</a>
-      <span>›</span>
-      <span style="color: var(--color-text-primary);">Hotel Marvelous</span>
-    </nav>
+  <minis-breadcrumbs>
+    <minis-breadcrumbs-item href="/cestovani">Cestování</minis-breadcrumbs-item>
+    <minis-breadcrumbs-item href="/cestovani/wellness">Wellness pobyty</minis-breadcrumbs-item>
+    <minis-breadcrumbs-item>Hotel Marvelous</minis-breadcrumbs-item>
 
     <!-- Save toggle (right) -->
-    <minis-tag variant="toggle">
+    <minis-tag slot="action" variant="toggle" in-color>
       <minis-icon slot="icon" name="heart" size="20"></minis-icon>
       Uložit
     </minis-tag>
-
-  </div>
+  </minis-breadcrumbs>
 </minis-container>
-```
-
-**Toggle behaviour:** The `<minis-tag variant="toggle">` persists pressed state and fires a `toggle` event. Consumer **must** listen and swap icon: `heart` ↔ `heart-fill`:
-
-```js
-document.querySelectorAll('minis-tag[variant="toggle"]').forEach(tag => {
-  tag.addEventListener('toggle', (e) => {
-    const icon = tag.querySelector('minis-icon[slot="icon"]');
-    if (icon) icon.setAttribute('name', e.detail.pressed ? 'heart-fill' : 'heart');
-  });
-});
 ```
 
 ### 3. Photo Gallery
@@ -336,19 +318,15 @@ body {
 
   <!-- 2. Breadcrumbs + save toggle -->
   <minis-container>
-    <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-layout-sm) 0;">
-      <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: var(--typography-size-sm); color: var(--color-text-secondary);">
-        <a href="/" style="color: var(--color-text-secondary); text-decoration: none;">Slevomat</a>
-        <span>›</span>
-        <a href="/cestovani" style="color: var(--color-text-secondary); text-decoration: none;">Cestování</a>
-        <span>›</span>
-        <span style="color: var(--color-text-primary);">Hotel Marvelous</span>
-      </nav>
-      <minis-tag variant="toggle">
+    <minis-breadcrumbs>
+      <minis-breadcrumbs-item href="/cestovani">Cestování</minis-breadcrumbs-item>
+      <minis-breadcrumbs-item href="/cestovani/wellness">Wellness pobyty</minis-breadcrumbs-item>
+      <minis-breadcrumbs-item>Hotel Marvelous</minis-breadcrumbs-item>
+      <minis-tag slot="action" variant="toggle" in-color>
         <minis-icon slot="icon" name="heart" size="20"></minis-icon>
         Uložit
       </minis-tag>
-    </div>
+    </minis-breadcrumbs>
   </minis-container>
 
   <!-- 3. Photo gallery -->
@@ -426,7 +404,7 @@ body {
 
 2. **Main + sidebar** — `<minis-sidebar-layout>` inside the default `<minis-container>`: main left (fluid), sidebar right (320px), gap `--spacing-layout-lg`. Below 1008px it stacks, main first. Don't build a 12-column grid for it.
 
-3. **Breadcrumbs row** — Always between header band and photo gallery. Flexbox row with `justify-content: space-between`. Breadcrumbs left, save toggle right.
+3. **Breadcrumbs row** — Always between header band and photo gallery. `<minis-breadcrumbs>` with the save toggle in its `action` slot — never a hand-rolled `<nav>`.
 
 4. **Section order** — Header → Breadcrumbs → Photo Gallery → Title → Tab Band → Main + sidebar.
 
@@ -443,7 +421,7 @@ body {
 > Create a deal detail page for **[Hotel Name]** using the Mini*S design system.
 > Use the deal-detail layout:
 > 1. Header band with `<minis-topbar>` + `<minis-navigation variant="main-nav">` (full 11 Slevomat categories)
-> 2. Breadcrumbs row with `<minis-tag variant="toggle">` save button (heart icon) on the right
+> 2. `<minis-breadcrumbs>` with a `<minis-tag slot="action" variant="toggle" in-color>` save button (heart icon) on the right
 > 3. Photo gallery with `<minis-card-grid variant="photogallery">` (exactly 4 photos)
 > 4. Deal title as `<h1>` using `--typography-heading-xl-size`
 > 5. Tab navigation in a full-width surface-header band with border-subtle borders: `<minis-navigation variant="tabs">` (Nabídka, Hodnocení, O hotelu, Tipy na výlet, Dotazy)

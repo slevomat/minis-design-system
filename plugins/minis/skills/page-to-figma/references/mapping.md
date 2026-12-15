@@ -52,9 +52,10 @@ Decide in this order and stop at the first hit:
 | `.checkbox` inputs | `checkbox` `4192:5150` | |
 | horizontal rules / list dividers | `separator` `4987:147` | |
 | filter rows in a side panel | `ActionRow` `4202:3867` | |
+| `.breadcrumb` (+ save toggle) | `breadcrumbs` `6898:1032` / `breadcrumbs-item` `6898:1031` | `Action` = save toggle |
 
 Not in Mini*S today (always a gap if met): site footer, USP strip (`.usps`), search banner /
-locality picker, rating stars, price block outside a Deal Card, breadcrumbs, pagination
+locality picker, rating stars, price block outside a Deal Card, pagination
 (`.button--paginator` is a Button, the paginator around it isn't), countdown banners, magazine
 post card (`.posts-grid__post`), point-of-interest card (`.point-of-interest__item`), branding
 banner (`.branding-banner`).
