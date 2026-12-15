@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-15
 
+### Card Grid — slotted photos fill their cells
+
+- **Fix:** a slotted `<img>` now fills its grid cell and crops (`width/height: 100%; object-fit: cover`). Before, it kept its own aspect ratio, spilled over the cell and covered the gaps — in `variant="photogallery"` the wide photo ran under the two thumbnails, so the right half showed no gaps. Found in *Page Templates → Deal detail*; the Card Grid stories slot plain boxes, so they never showed it. A `<picture>`'s inner `<img>` can't be reached from the shadow DOM: style it yourself.
+- Figma Card grid docs card: changelog row.
+
 ### Page Templates — Deal detail in Storybook
 
 - **New story *Page Templates → Deal detail*** (`apps/storybook/stories/PageTemplates.stories.ts`): the Figma `page template/deal detail` built from Mini*S web components — header band, breadcrumbs + `Uložit` toggle, `<minis-card-grid variant="photogallery">`, title, tabs band, `<minis-sidebar-layout>` (description and inclusions left, price box and location right), and more deals as a swipeable row of `usage="carousel"` Deal Cards. Below 1008px the sidebar stacks under the main column.

@@ -43,6 +43,17 @@ export const cardGridStyles = css`
     background: var(--card-grid-slot-bg, var(--color-surface-faded, #f1f3f5));
   }
 
+  /* A slotted photo fills its cell and crops. Without this an <img> keeps its
+     own aspect ratio (replaced elements don't stretch), spills over the cell
+     and covers the gaps — e.g. the photogallery's wide photo running under the
+     two thumbnails. (A <picture>'s inner <img> is out of reach from here:
+     give it width/height 100% and object-fit: cover yourself.) */
+  ::slotted(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   /* =====================
      VARIANT: navigation
      4 cols, 2 rows — item 1 featured (span 2), item 6 wide (span 2)

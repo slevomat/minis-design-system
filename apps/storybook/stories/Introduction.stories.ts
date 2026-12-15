@@ -587,6 +587,11 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Card Grid — slotted photos fill their cells</h3>
+      <ul>
+        <li><strong>Fix:</strong> a slotted <code>&lt;img&gt;</code> now fills its cell and crops (<code>object-fit: cover</code>). Before, it kept its own aspect ratio and covered the gaps — the photogallery's wide photo ran under the two thumbnails.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Page Templates — Deal detail in Storybook</h3>
       <ul>
         <li>New story <em>Page Templates → Deal detail</em>: the Figma deal detail template built from Mini*S web components — header band, breadcrumbs + save toggle, photo gallery card grid, title, tabs band, <code>&lt;minis-sidebar-layout&gt;</code> with the price box on the right, and more deals as a swipeable row of carousel Deal Cards. Below 1008px the sidebar stacks under the main column.</li>

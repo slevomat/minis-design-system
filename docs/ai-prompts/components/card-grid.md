@@ -158,7 +158,7 @@ Override the height with the `--card-grid-height` CSS custom property:
 
 ### Navigation grid
 
-Use travel-themed placeholder images from Unsplash (`https://images.unsplash.com/photo-{id}?w={width}&h={height}&fit=crop`). Every `<img>` inside the grid should have `style="width:100%;height:100%;object-fit:cover"`.
+Use travel-themed placeholder images from Unsplash (`https://images.unsplash.com/photo-{id}?w={width}&h={height}&fit=crop`). An `<img>` slotted **directly** fills its cell and crops on its own (`object-fit: cover`, since 2026-12-15). An `<img>` wrapped in a link or a `<picture>` is out of the component's reach: give it `style="width:100%;height:100%;object-fit:cover"` yourself.
 
 ```html
 <minis-card-grid variant="navigation" style="height:420px">
