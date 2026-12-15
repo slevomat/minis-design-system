@@ -28,12 +28,12 @@ const IMG = `data:image/svg+xml,${encodeURIComponent(
     '</svg>',
 )}`;
 
-/** Text stand-in for the Slevomat logo (the real SVG lives in the Topbar stories). */
-const logo = html`<span
-  slot="logo"
-  style="font-family:var(--typography-font-family-sans);font-weight:var(--typography-weight-bold);font-size:var(--typography-size-lg);letter-spacing:.04em;color:var(--color-text-accent-link,#00b2e5)"
-  >SLEVOMAT</span
->`;
+/**
+ * The real Slevomat logo (same artwork as the Topbar stories), served from
+ * apps/storybook/public. Relative path, so it also works under the GitHub
+ * Pages subpath.
+ */
+const logo = html`<img slot="logo" src="slevomat-logo.svg" width="124" height="30" alt="Slevomat" />`;
 
 const categories = ['Cestování', 'Zážitky a zábava', 'Krása a relax', 'Restaurace a bary', 'Zboží', 'Dárky'];
 const navItems = (active: string) =>

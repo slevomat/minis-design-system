@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Page Templates — Deal detail in Storybook
 
+- Both page stories now show the real Slevomat logo in the topbar (`apps/storybook/public/slevomat-logo.svg`, the same artwork as the Topbar stories) instead of a text stand-in.
 - **New story *Page Templates → Deal detail*** (`apps/storybook/stories/PageTemplates.stories.ts`): the Figma `page template/deal detail` built from Mini*S web components — header band, breadcrumbs + `Uložit` toggle, `<minis-card-grid variant="photogallery">`, title, tabs band, `<minis-sidebar-layout>` (description and inclusions left, price box and location right), and more deals as a swipeable row of `usage="carousel"` Deal Cards. Below 1008px the sidebar stacks under the main column.
 - The header band is now one helper shared by both page stories. `layouts/index.md` and `layouts/deal-detail.md` point to the story; the Figma Page templates card's dev notes too.
 

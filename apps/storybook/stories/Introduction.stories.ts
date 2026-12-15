@@ -595,6 +595,7 @@ const changelogHTML = `
       <h3 style="margin-top:1rem">Page Templates — Deal detail in Storybook</h3>
       <ul>
         <li>New story <em>Page Templates → Deal detail</em>: the Figma deal detail template built from Mini*S web components — header band, breadcrumbs + save toggle, photo gallery card grid, title, tabs band, <code>&lt;minis-sidebar-layout&gt;</code> with the price box on the right, and more deals as a swipeable row of carousel Deal Cards. Below 1008px the sidebar stacks under the main column.</li>
+        <li>Both page stories show the real Slevomat logo in the topbar instead of a text stand-in.</li>
       </ul>
 
       <h3 style="margin-top:1rem">Page Templates — Listing in Storybook</h3>
