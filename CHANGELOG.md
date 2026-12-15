@@ -23,6 +23,12 @@ Built from production's breadcrumbs (`_breadcrumb.latte`, `components/_breadcrum
 - **New** `--breadcrumbs-gap`: `var(--linear-sp-linear-2)`; `--breadcrumbs-separator-size`: `var(--pixel-px-10)`; `--breadcrumbs-item-padding-y`: `var(--linear-sp-linear-3)`; `--breadcrumbs-line-height`: `var(--pixel-px-24)`; `--breadcrumbs-bleed`: `var(--container-padding)`.
 - The two dark values sit in a new `[data-mode="dark"]` block after the component `:root` block: production's breadcrumbs use utilities whose dark colours are not `text-primary` / `text-secondary`.
 
+### Plugin — `minis` 0.3.7: `/minis:app` doesn't force the website layout
+
+- **`/minis:app`**: the side of a `<minis-sidebar-layout>` sidebar is the vibe app's own choice. Vibe apps don't have to copy the Slevomat website, so 0.3.5's "a listing with filters puts them on the left" now applies only when the page is a Slevomat web page (`variant="web"`). The rule itself stays where Figma-to-production work and "build me this design" prompts read it: `docs/ai-prompts/layouts/index.md` and `components/sidebar-layout.md`.
+- Plugin README version table: rows for 0.3.6 and 0.3.7.
+- Version `0.3.6` → `0.3.7`.
+
 ### Plugin — `minis` 0.3.6: page-to-figma knows the breadcrumbs
 
 - **`/minis:page-to-figma`**: the mapping maps production's `.breadcrumb` (with the save toggle) to the new Figma `breadcrumbs` (`6898:1032`, `Action` = save toggle) and no longer lists breadcrumbs among the gaps.

@@ -598,6 +598,11 @@ const changelogHTML = `
         <li><strong>Tokens:</strong> new <code>--breadcrumbs-text</code> (<code>var(--color-text-primary)</code>, dark <code>var(--color-grey-90)</code>), <code>--breadcrumbs-separator</code> (<code>var(--color-text-secondary)</code>, dark <code>var(--color-grey-70)</code>), <code>--breadcrumbs-fade</code> (<code>var(--color-background)</code>), <code>--breadcrumbs-gap</code>, <code>--breadcrumbs-separator-size</code>, <code>--breadcrumbs-item-padding-y</code>, <code>--breadcrumbs-line-height</code>, <code>--breadcrumbs-bleed</code> (<code>var(--container-padding)</code>).</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.7: <code>/minis:app</code> doesn't force the website layout</h3>
+      <ul>
+        <li><code>/minis:app</code>: the sidebar side is the vibe app's own choice. The production listing layout (filters on the left) applies only when the page is a Slevomat web page; the rule stays in the layout docs for Figma-to-production work.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.6: page-to-figma knows the breadcrumbs</h3>
       <ul>
         <li><code>/minis:page-to-figma</code>: production's <code>.breadcrumb</code> (with the save toggle) maps to the Figma <code>breadcrumbs</code> component and is no longer a gap.</li>
