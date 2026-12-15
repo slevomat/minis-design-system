@@ -35,7 +35,7 @@ Compared with production, our header was `--color-surface-primary` (#363b3e) in 
 - **New** `--color-surface-header`: `var(--color-surface-primary)` (#ffffff), dark `var(--color-background)` (#1b1c20). Figma: new Foundation variable `Color/Surface/header` (light → `Color/Surface/primary`, dark → `Color/background`, scopes frame and shape fill), a swatch in both Foundation Surface overviews.
 - Figma bindings moved from `Color/Surface/primary` to `Color/Surface/header`: TopBar (web, vibe-apps), Navigation main nav and Tabs, the header bands of all six page templates and the deal detail Tabs band. Changelog rows on the Foundation colours, TopBar, Navigation and Page templates docs cards give the production comparison as the reason.
 - Header and tabs bands use it in the layout docs (`layouts/index.md`, `deal-detail.md`, `checkout.md`), the `create-minis` app template and the Page Templates stories.
-- `tokens.json` / `tokens.rgb.json` don't have it until the next Figma export; `tokens.css` was merged by hand from the Figma variable.
+- Figma re-export (exporter 1.3.2, 2026-12-15): `tokens.json` / `tokens.rgb.json` now carry `--color-surface-header` with the same values as `tokens.css`, plus the six card spacing tokens already in `tokens.css` (`--deal-card-texts-gap`, `--deal-card-carousel-texts-gap`, `--deal-card-inset`, `--deal-card-features-padding-y`, `--promo-card-inset`, `--promo-card-texts-gap`) — added to the export, values unchanged. Nothing removed or re-valued; Storybook Tier unchanged.
 
 ### Tokens — dark-mode colours match Figma and production
 

@@ -608,7 +608,8 @@ const changelogHTML = `
       <ul>
         <li><strong>New</strong> <code>--color-surface-header</code>: <code>var(--color-surface-primary)</code> (#ffffff), dark <code>var(--color-background)</code> (#1b1c20). Compared with production, our dark header was #363b3e; production's header and tabs band are the page background.</li>
         <li>Figma: new Foundation variable <code>Color/Surface/header</code>, bound on TopBar, Navigation (main nav, Tabs), every page template header band and the deal detail Tabs band.</li>
-        <li>Header and tabs bands in the layout docs, the <code>create-minis</code> template and the Page Templates stories use it. Not in <code>tokens.json</code> until the next Figma export.</li>
+        <li>Header and tabs bands in the layout docs, the <code>create-minis</code> template and the Page Templates stories use it. </li>
+        <li>Figma re-export: <code>tokens.json</code> / <code>tokens.rgb.json</code> now carry <code>--color-surface-header</code> and the six Deal Card / Promo Card spacing tokens already in <code>tokens.css</code>; nothing removed or re-valued.</li>
       </ul>
 
       <h3 style="margin-top:1rem">Tokens — dark-mode colours match Figma and production</h3>

@@ -1433,6 +1433,12 @@
     "oklch": "var(--theme-surface-faded)",
     "heritage": ""
   },
+  "--color-surface-header": {
+    "hex": "#1b1c20",
+    "rgb": "rgb(27, 28, 32)",
+    "oklch": "var(--color-background)",
+    "heritage": "Header and navigation bands (TopBar + main nav, tabs band): white in light mode, the page background in dark mode, as production (.horizontal-nav-wrapper and .navigation: light-dark(#fff, $color-dark-background)). CSS --color-surface-header."
+  },
   "--color-surface-primary": {
     "hex": "#363b3e",
     "rgb": "rgb(54, 59, 62)",
@@ -2363,6 +2369,30 @@
     "oklch": "var(--spacing-layout-xs)",
     "heritage": ""
   },
+  "--deal-card-carousel-texts-gap": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
+    "heritage": "Gap between the title, labels and info blocks (carousel)."
+  },
+  "--deal-card-features-padding-y": {
+    "hex": "4px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-1)",
+    "heritage": "Top/bottom padding of the feature row."
+  },
+  "--deal-card-inset": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
+    "heritage": "Left/right inset of the text block and the feature row (photo stays full width)."
+  },
+  "--deal-card-texts-gap": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
+    "heritage": "Gap between the title, labels and info blocks (list)."
+  },
   "--input-border": {
     "hex": "#cbccce",
     "rgb": "rgb(203, 204, 206)",
@@ -2416,6 +2446,18 @@
     "rgb": null,
     "oklch": "var(--linear-sp-linear-1)",
     "heritage": ""
+  },
+  "--promo-card-inset": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
+    "heritage": "Left/right inset of the text block at both widths (photo stays full width)."
+  },
+  "--promo-card-texts-gap": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
+    "heritage": "Gap between the title and the description."
   },
   "--separator-color": {
     "hex": "rgba(0, 0, 0, 0.05)",
