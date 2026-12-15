@@ -189,3 +189,4 @@ repo or the plugin; the Slevomat name and marks are not covered by the MIT licen
 | 0.3.2 | 2026-12-11 | `/minis:illustration` and `/minis:animate`: the proposal issue is assigned to the illustration designer (`JirkaKlima`) when it is created |
 | 0.3.3 | 2026-12-11 | Same; when `JirkaKlima` can't be assigned, the issue goes to the backup illustrator `michalstrnadel` (Michal Strnadel), and only then unassigned |
 | 0.3.4 | 2026-12-15 | Coach: new rule set **Figma docs cards** — after a write to MiniS DS, Claude is reminded to update the docs card of every page it touched; `/minis:figma-docs` states the rule |
+| 0.3.5 | 2026-12-15 | `/minis:app`: a listing with filters gets them on the left (`sidebar-position="left"`), as production |

@@ -122,6 +122,11 @@ the Mini*S file (added 2026-11-27): `page template/listing`, `/deal detail`, `/c
 
 The Layouts page examples (web and vibe-apps sections) are instances of these templates.
 
+**In code:** Storybook *Page Templates → Listing* (`apps/storybook/stories/PageTemplates.stories.ts`) is the
+listing template built from Mini*S web components: topbar + main nav, page header, quick filters, filters
+left + Deal Card results (`<minis-sidebar-layout sidebar-position="left">`). The other templates have no
+code counterpart yet.
+
 ---
 
 ## Responsive Layout System

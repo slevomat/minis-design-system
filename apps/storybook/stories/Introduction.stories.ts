@@ -587,6 +587,17 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Page Templates — Listing in Storybook</h3>
+      <ul>
+        <li>New story <em>Page Templates → Listing</em>: the Figma listing template built from Mini*S web components — topbar + main nav, page header, quick-filter tags, then <code>&lt;minis-sidebar-layout sidebar-position="left"&gt;</code> with filters on the left and Deal Card results on the right. Below 1008px the filters stack above the results.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.5: listings get their filters on the left</h3>
+      <ul>
+        <li><code>/minis:app</code>: a listing with filters uses <code>sidebar-position="left"</code>, as production's category pages, and points to the Listing story.</li>
+        <li>Version <code>0.3.4</code> → <code>0.3.5</code>; reaches people once tagged and the catalog entry moves to that tag.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.4: the coach reminds you to update Figma docs cards</h3>
       <ul>
         <li>New coach rule set <strong>figma-docs</strong>: after any <code>use_figma</code> write to the MiniS DS file, Claude is reminded to update the docs card of every page the change touches (overview, usage, dev notes, a changelog row dated that day) with <code>/minis:figma-docs</code>, in the same session. Once per session; reads and other files stay quiet.</li>

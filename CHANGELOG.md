@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-15
 
+### Page Templates — Listing in Storybook
+
+- **New story *Page Templates → Listing*** (`apps/storybook/stories/PageTemplates.stories.ts`): the Figma `page template/listing` built from Mini*S web components — topbar + main nav, `<minis-page-header layout="content-left">`, quick-filter tags, then `<minis-sidebar-layout sidebar-position="left">` with checkbox filters on the left and Deal Card results (two a row on desktop) on the right. Below 1008px the filters stack above the results.
+- `docs/ai-prompts/layouts/index.md` points to it; Figma Page templates docs card dev notes link it.
+
+### Plugin — `minis` 0.3.5: listings get their filters on the left
+
+- **`/minis:app`**: the layout guidance now says a listing with filters uses `sidebar-position="left"` (filters stack above the results), as production's category pages, and points to the Listing story. Before, it only described a sidebar on the right.
+- Version `0.3.4` → `0.3.5`. It reaches people once it is tagged (`minis--v0.3.5`) and the catalog entry moves to that tag.
+
 ### Plugin — `minis` 0.3.4: the coach reminds you to update Figma docs cards
 
 - **New coach rule set `figma-docs`** (`plugins/minis/skills/coach/rules/figma-docs.ts`): after any `use_figma` write to the MiniS DS file, Claude gets a note — update the docs card of every page the change touches (overview, usage, dev notes, a changelog row dated that day) with `/minis:figma-docs`, in the same session. Once per session; reads and other files stay quiet. Two new tests.
