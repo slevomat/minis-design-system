@@ -23,6 +23,11 @@ Built from production's breadcrumbs (`_breadcrumb.latte`, `components/_breadcrum
 - **New** `--breadcrumbs-gap`: `var(--linear-sp-linear-2)`; `--breadcrumbs-separator-size`: `var(--pixel-px-10)`; `--breadcrumbs-item-padding-y`: `var(--linear-sp-linear-3)`; `--breadcrumbs-line-height`: `var(--pixel-px-24)`; `--breadcrumbs-bleed`: `var(--container-padding)`.
 - The two dark values sit in a new `[data-mode="dark"]` block after the component `:root` block: production's breadcrumbs use utilities whose dark colours are not `text-primary` / `text-secondary`.
 
+### Plugin — `minis` 0.3.6: page-to-figma knows the breadcrumbs
+
+- **`/minis:page-to-figma`**: the mapping maps production's `.breadcrumb` (with the save toggle) to the new Figma `breadcrumbs` (`6898:1032`, `Action` = save toggle) and no longer lists breadcrumbs among the gaps.
+- Version `0.3.5` → `0.3.6`. It reaches people once it is tagged (`minis--v0.3.6`) and the catalog entry moves to that tag.
+
 ### Tokens — `--color-surface-header`
 
 Compared with production, our header was `--color-surface-primary` (#363b3e) in dark mode, while production's header and tabs band (`.horizontal-nav-wrapper`, `.navigation`: `light-dark(#fff, $color-dark-background)`) are the page background. No token said "white in light, page background in dark", so one was added.
