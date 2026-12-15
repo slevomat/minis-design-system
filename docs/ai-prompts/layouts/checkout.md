@@ -26,7 +26,7 @@ Same as all Slevomat pages: `<minis-topbar>` followed by `<minis-navigation vari
 container like every page; only the content below narrows.
 
 ```html
-<div style="background: var(--color-surface-primary, white); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
+<div style="background: var(--color-surface-header, white); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
   <minis-container>
     <minis-topbar>
       <svg slot="logo" viewBox="0 0 124 30" height="30"><!-- Slevomat logo SVG --></svg>
@@ -48,7 +48,7 @@ A step indicator for a multi-step checkout, in the **medium** container. Tab nav
 sits in a full-width surface band with borders top and bottom ([Layouts](./index.md#tab-navigation-band)).
 
 ```html
-<div style="background: var(--color-surface-primary, white); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
+<div style="background: var(--color-surface-header, white); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
   <minis-container variant="medium">
     <minis-navigation variant="tabs">
       <minis-navigation-item active>1. Košík</minis-navigation-item>
@@ -185,7 +185,7 @@ body {
 <body>
 
   <!-- 1. Header band (default container, like every page) -->
-  <div style="background: var(--color-surface-primary); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
+  <div style="background: var(--color-surface-header, white); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
     <minis-container>
       <minis-topbar>
         <svg slot="logo" viewBox="0 0 124 30" height="30"><!-- logo --></svg>
@@ -214,7 +214,7 @@ body {
   </div>
 
   <!-- 2. Checkout steps (medium container, in a bordered surface band) -->
-  <div style="background: var(--color-surface-primary); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
+  <div style="background: var(--color-surface-header, white); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
     <minis-container variant="medium">
       <minis-navigation variant="tabs">
         <minis-navigation-item active>1. Košík</minis-navigation-item>

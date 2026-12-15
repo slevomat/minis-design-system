@@ -272,17 +272,17 @@ on every page:
 
 ```css
 .header-band {
-  background: var(--color-surface-primary, white);
+  background: var(--color-surface-header, white); /* white in light, the page background in dark (production) */
   border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);
 }
 ```
 
 ### Tab Navigation Band
 
-> **Rule:** `<minis-navigation variant="tabs">` is **ALWAYS** wrapped in a full-width band with surface-primary background and border-subtle borders on top and bottom. Never place tab navigation without this wrapper.
+> **Rule:** `<minis-navigation variant="tabs">` is **ALWAYS** wrapped in a full-width band with `--color-surface-header` background and border-subtle borders on top and bottom. Never place tab navigation without this wrapper.
 
 ```html
-<div style="background: var(--color-surface-primary, white); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
+<div style="background: var(--color-surface-header, white); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
   <minis-container>
     <minis-navigation variant="tabs">
       <minis-navigation-item active>Tab 1</minis-navigation-item>

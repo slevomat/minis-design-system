@@ -438,6 +438,7 @@
   --color-surface-faded: var(--theme-surface-faded);
   --color-surface-primary: var(--theme-surface-primary);
   --color-surface-transparent: var(--color-core-transparent);
+  --color-surface-header: var(--color-surface-primary);   /* header + nav bands: white light, page background dark (production). Figma Color/Surface/header */
   --color-text-accent-attention: var(--color-yellow-25);
   --color-text-accent-danger: var(--color-red-45);
   --color-text-accent-link: var(--theme-text-accent-link);
@@ -500,6 +501,7 @@
   --color-interaction-cta-buy-hover-surface: var(--color-green-35);
   --color-interaction-danger-accent: var(--color-red-85);
   --color-interaction-danger-border: var(--color-interaction-danger-accent);
+  --color-surface-header: var(--color-background);
   --color-interaction-danger-surface: var(--color-surface-primary);
   --color-interaction-transparent-hover-border: var(--color-interaction-transparent-border);
   --color-interaction-danger-hover-accent: var(--color-red-75);

@@ -54,7 +54,7 @@ const navItems = (active: string) =>
 const headerBand = (active: string) => html`
   <!-- The band draws the full-width line under the main nav, as production's .horizontal-nav-wrapper does,
        so the nav's own line is switched off here (otherwise two lines stack). -->
-  <div style="background:var(--color-surface-primary);border-bottom:1px solid var(--navigation-border-color)">
+  <div style="background:var(--color-surface-header);border-bottom:1px solid var(--navigation-border-color)">
     <minis-container>
       <minis-topbar variant="web">
         ${logo}
@@ -225,7 +225,7 @@ export const DealDetail: Story = {
 
       <!-- Tabs always sit in a full-width band with border-subtle edges, like production's .navigation. -->
       <div
-        style="background:var(--color-surface-primary);border-top:1px solid var(--navigation-border-color);border-bottom:1px solid var(--navigation-border-color)"
+        style="background:var(--color-surface-header);border-top:1px solid var(--navigation-border-color);border-bottom:1px solid var(--navigation-border-color)"
       >
         <minis-container>
           <minis-navigation variant="tabs" aria-label="Části nabídky" style="--navigation-border-color:transparent">

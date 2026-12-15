@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-15
 
+### Tokens — `--color-surface-header`
+
+Compared with production, our header was `--color-surface-primary` (#363b3e) in dark mode, while production's header and tabs band (`.horizontal-nav-wrapper`, `.navigation`: `light-dark(#fff, $color-dark-background)`) are the page background. No token said "white in light, page background in dark", so one was added.
+
+- **New** `--color-surface-header`: `var(--color-surface-primary)` (#ffffff), dark `var(--color-background)` (#1b1c20). Figma: new Foundation variable `Color/Surface/header` (light → `Color/Surface/primary`, dark → `Color/background`, scopes frame and shape fill), a swatch in both Foundation Surface overviews.
+- Figma bindings moved from `Color/Surface/primary` to `Color/Surface/header`: TopBar (web, vibe-apps), Navigation main nav and Tabs, the header bands of all six page templates and the deal detail Tabs band. Changelog rows on the Foundation colours, TopBar, Navigation and Page templates docs cards give the production comparison as the reason.
+- Header and tabs bands use it in the layout docs (`layouts/index.md`, `deal-detail.md`, `checkout.md`), the `create-minis` app template and the Page Templates stories.
+- `tokens.json` / `tokens.rgb.json` don't have it until the next Figma export; `tokens.css` was merged by hand from the Figma variable.
+
 ### Tokens — dark-mode colours match Figma and production
 
 `tokens.css` had drifted from the export since the first token import; Figma and production agreed with each other. Re-valued (Figma and the exports unchanged):

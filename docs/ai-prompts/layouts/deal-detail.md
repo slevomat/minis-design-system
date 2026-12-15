@@ -25,7 +25,7 @@ White background with bottom border. Contains the brand topbar and main category
 This is **identical on every page** — see [layouts/index.md](./index.md) for the full pattern.
 
 ```html
-<div style="background: var(--color-surface-primary, white); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
+<div style="background: var(--color-surface-header, white); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
   <minis-container>
 
     <!-- Brand topbar -->
@@ -136,10 +136,10 @@ The deal title sits inside the container, below the gallery.
 
 ### 5. Tab Navigation Band
 
-> **Rule: Tab navigation is ALWAYS wrapped in a full-width band** with `--color-surface-primary` background and `--color-border-subtle` top+bottom borders. The `<minis-navigation variant="tabs">` sits inside a `<minis-container>` within that band. This pattern is never used without the wrapping band.
+> **Rule: Tab navigation is ALWAYS wrapped in a full-width band** with `--color-surface-header` background and `--color-border-subtle` top+bottom borders. The `<minis-navigation variant="tabs">` sits inside a `<minis-container>` within that band. This pattern is never used without the wrapping band.
 
 ```html
-<div style="background: var(--color-surface-primary, white); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
+<div style="background: var(--color-surface-header, white); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
   <minis-container>
     <minis-navigation variant="tabs">
       <minis-navigation-item active>Nabídka</minis-navigation-item>
@@ -302,7 +302,7 @@ body {
 <body>
 
   <!-- 1. Header band -->
-  <div style="background: var(--color-surface-primary); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
+  <div style="background: var(--color-surface-header, white); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
     <minis-container>
       <minis-topbar>
         <svg slot="logo" viewBox="0 0 124 30" height="30"><!-- Slevomat logo --></svg>
@@ -369,7 +369,7 @@ body {
   </minis-container>
 
   <!-- 5. Tab navigation band (ALWAYS wrapped in full-width surface band) -->
-  <div style="background: var(--color-surface-primary, white); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
+  <div style="background: var(--color-surface-header, white); border-top: 1px solid var(--color-border-subtle, #e3e4e6); border-bottom: 1px solid var(--color-border-subtle, #e3e4e6);">
     <minis-container>
       <minis-navigation variant="tabs">
         <minis-navigation-item active>Nabídka</minis-navigation-item>
@@ -422,7 +422,7 @@ body {
 
 ## Key Layout Rules
 
-1. **Tab navigation band** — `<minis-navigation variant="tabs">` is ALWAYS wrapped in a full-width `<div>` with `background: var(--color-surface-primary)` and `border: 1px solid var(--color-border-subtle)` on top and bottom. The `<minis-container>` goes inside that band.
+1. **Tab navigation band** — `<minis-navigation variant="tabs">` is ALWAYS wrapped in a full-width `<div>` with `background: var(--color-surface-header)` and `border: 1px solid var(--color-border-subtle)` on top and bottom. The `<minis-container>` goes inside that band.
 
 2. **Main + sidebar** — `<minis-sidebar-layout>` inside the default `<minis-container>`: main left (fluid), sidebar right (320px), gap `--spacing-layout-lg`. Below 1008px it stacks, main first. Don't build a 12-column grid for it.
 
@@ -446,7 +446,7 @@ body {
 > 2. Breadcrumbs row with `<minis-tag variant="toggle">` save button (heart icon) on the right
 > 3. Photo gallery with `<minis-card-grid variant="photogallery">` (exactly 4 photos)
 > 4. Deal title as `<h1>` using `--typography-heading-xl-size`
-> 5. Tab navigation in a full-width surface-primary band with border-subtle borders: `<minis-navigation variant="tabs">` (Nabídka, Hodnocení, O hotelu, Tipy na výlet, Dotazy)
+> 5. Tab navigation in a full-width surface-header band with border-subtle borders: `<minis-navigation variant="tabs">` (Nabídka, Hodnocení, O hotelu, Tipy na výlet, Dotazy)
 > 6. `<minis-sidebar-layout>`: main content in the default slot, price box and widgets in `slot="sidebar"` (320px, right). It stacks below 1008px by itself.
 > Wrap every band in the default `<minis-container>` (wide, 1240px — a browsing page). Use `--spacing-layout-*` tokens for spacing.
 > Background: `var(--color-background)`. Cards: `var(--color-surface-primary)` with `var(--border-radius-xl)`.
