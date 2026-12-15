@@ -32,7 +32,7 @@ export type TopbarVariant = 'web' | 'vibe-apps';
  * @example
  * ```html
  * <minis-topbar>
- *   <img slot="logo" src="/logo.svg" alt="Slevomat" />
+ *   <svg slot="logo" viewBox="0 0 124 30" width="124" height="30" role="img" aria-label="Slevomat"><!-- logo paths, fill="currentColor" --></svg>
  *   <minis-button slot="actions" variant="cta-buy">
  *     <minis-icon slot="icon" name="cart-fill"></minis-icon>
  *     Košík
@@ -40,7 +40,7 @@ export type TopbarVariant = 'web' | 'vibe-apps';
  * </minis-topbar>
  *
  * <minis-topbar variant="vibe-apps" app-name="My app">
- *   <img slot="logo" src="/logo.svg" alt="Slevomat" />
+ *   <svg slot="logo" viewBox="0 0 124 30" width="124" height="30" role="img" aria-label="Slevomat"><!-- logo paths, fill="currentColor" --></svg>
  *   <minis-tag slot="actions" variant="toggle" icon-only pressed>
  *     <minis-icon slot="icon" name="sun" label="Světlý režim"></minis-icon>
  *   </minis-tag>

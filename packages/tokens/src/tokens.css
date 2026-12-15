@@ -405,7 +405,7 @@
   --color-interaction-cta-buy-hover-surface: var(--color-green-35);
   --color-interaction-danger-accent: var(--color-red-45);
   --color-interaction-danger-border: var(--color-interaction-danger-accent);
-  --color-interaction-danger-surface: var(--color-core-white);
+  --color-interaction-danger-surface: var(--color-surface-primary);
   --color-interaction-danger-hover-accent: var(--color-red-35);
   --color-interaction-danger-hover-border: var(--color-interaction-danger-hover-accent);
   --color-interaction-danger-hover-surface: var(--color-red-95);
@@ -413,8 +413,8 @@
   --color-interaction-primary-border: var(--theme-interaction-primary-surface);
   --color-interaction-primary-surface: var(--theme-interaction-primary-surface);
   --color-interaction-primary-hover-accent: var(--color-core-white);
-  --color-interaction-primary-hover-border: var(--color-blue-35);
-  --color-interaction-primary-hover-surface: var(--color-blue-35);
+  --color-interaction-primary-hover-border: var(--theme-interaction-primary-hover-border);
+  --color-interaction-primary-hover-surface: var(--theme-interaction-primary-hover-surface);
   --color-interaction-secondary-accent: var(--color-core-black);
   --color-interaction-secondary-border: var(--color-grey-80);
   --color-interaction-secondary-surface: var(--color-core-white);
@@ -459,11 +459,11 @@
 [data-mode="dark"] {
   /* Schema overrides for dark mode */
   --schemas-classic-interaction-primary-accent: var(--color-core-white);
-  --schemas-classic-interaction-primary-border: var(--color-blue-45);
-  --schemas-classic-interaction-primary-surface: var(--color-blue-45);
+  --schemas-classic-interaction-primary-border: var(--color-blue-65);
+  --schemas-classic-interaction-primary-surface: var(--color-blue-65);
   --schemas-classic-interaction-primary-hover-accent: var(--color-core-white);
-  --schemas-classic-interaction-primary-hover-border: var(--color-blue-35);
-  --schemas-classic-interaction-primary-hover-surface: var(--color-blue-35);
+  --schemas-classic-interaction-primary-hover-border: var(--color-blue-75);
+  --schemas-classic-interaction-primary-hover-surface: var(--color-blue-75);
   --schemas-classic-text-accent-link: var(--color-blue-65);
   --schemas-classic-text-accent-link-hover: var(--color-blue-75);
   --schemas-classic-background: var(--color-grey-10);
@@ -500,12 +500,13 @@
   --color-interaction-cta-buy-hover-surface: var(--color-green-35);
   --color-interaction-danger-accent: var(--color-red-85);
   --color-interaction-danger-border: var(--color-interaction-danger-accent);
-  --color-interaction-danger-surface: var(--color-core-transparent);
+  --color-interaction-danger-surface: var(--color-surface-primary);
+  --color-interaction-transparent-hover-border: var(--color-interaction-transparent-border);
   --color-interaction-danger-hover-accent: var(--color-red-75);
   --color-interaction-danger-hover-border: var(--color-interaction-danger-hover-accent);
   --color-interaction-danger-hover-surface: var(--color-red-15);
   --color-interaction-secondary-accent: var(--color-core-white);
-  --color-interaction-secondary-border: var(--color-grey-80);
+  --color-interaction-secondary-border: var(--color-grey-70);
   --color-interaction-secondary-surface: var(--color-grey-35);
   --color-interaction-secondary-hover-accent: var(--color-core-white);
   --color-interaction-secondary-hover-border: var(--color-grey-60);
@@ -814,7 +815,7 @@
   --navigation-item-counter-active-surface: var(--button-primary-surface);         /* pill on the active item — blue */
   --navigation-item-counter-positive-active-surface: var(--button-cta-buy-surface); /* pill on active + positive — green */
   --navigation-gap: var(--linear-sp-linear-6);                    /* 24px — gap between items */
-  --navigation-border-color: var(--color-border);
+  --navigation-border-color: var(--color-border-subtle);         /* production .horizontal-nav-wrapper / .navigation: $color-border-subtle */
 
   /* Action Row */
   --action-row-border-radius: var(--border-radius-md);                       /*  8px */

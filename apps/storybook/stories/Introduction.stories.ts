@@ -587,6 +587,20 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Tokens — dark-mode colours match Figma and production</h3>
+      <ul>
+        <li>Dark <code>--schemas-classic-interaction-primary-surface</code> / <code>-border</code>: blue-45 (#006eb9) → blue-65 (#00b2e5); <code>-hover-surface</code> / <code>-hover-border</code>: blue-35 → blue-75 (#4dcdff).</li>
+        <li><code>--color-interaction-primary-hover-surface</code> / <code>-border</code> now go through <code>--theme-interaction-primary-hover-*</code>: classic light unchanged, the gift schema hovers to its own yellow.</li>
+        <li>Dark <code>--color-interaction-secondary-border</code>: grey-80 → grey-70; <code>--color-interaction-danger-surface</code> → <code>var(--color-surface-primary)</code>; new dark <code>--color-interaction-transparent-hover-border</code>.</li>
+        <li><code>--navigation-border-color</code>: <code>--color-border</code> → <code>--color-border-subtle</code>, as production; Figma Navigation strokes rebound to <code>Color/Border/subtle</code>.</li>
+        <li><code>pnpm tokens:check --css</code> now compares colour references in light and dark, so this drift fails the check next time.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Topbar — logo colour from the token</h3>
+      <ul>
+        <li><strong>Fix:</strong> the logo artwork hardcoded <code>#00B2E5</code>, the dark-mode colour, so light pages showed the wrong blue. <code>&lt;minis-topbar&gt;</code> now colours the logo with <code>--color-interaction-primary-surface</code> (override <code>--topbar-logo-color</code>), as production and Figma do; the artwork uses <code>fill="currentColor"</code>.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Card Grid — slotted photos fill their cells</h3>
       <ul>
         <li><strong>Fix:</strong> a slotted <code>&lt;img&gt;</code> now fills its cell and crops (<code>object-fit: cover</code>). Before, it kept its own aspect ratio and covered the gaps — the photogallery's wide photo ran under the two thumbnails.</li>

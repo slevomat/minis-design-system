@@ -29,11 +29,18 @@ const IMG = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 /**
- * The real Slevomat logo (same artwork as the Topbar stories), served from
- * apps/storybook/public. Relative path, so it also works under the GitHub
- * Pages subpath.
+ * The Slevomat logo, drawn the way production draws it: the SVG is only a
+ * mask, the colour is --color-interaction-primary-surface (#006eb9 light,
+ * #00b2e5 dark, follows the colour schema). Never show the SVG as an <img>:
+ * its own fill is one fixed colour. Relative URL, so it works under the
+ * GitHub Pages subpath.
  */
-const logo = html`<img slot="logo" src="slevomat-logo.svg" width="124" height="30" alt="Slevomat" />`;
+const logo = html`<span
+  slot="logo"
+  role="img"
+  aria-label="Slevomat"
+  style="display:block;width:124px;height:30px;background-color:var(--color-interaction-primary-surface);-webkit-mask:url(slevomat-logo.svg) center/contain no-repeat;mask:url(slevomat-logo.svg) center/contain no-repeat"
+></span>`;
 
 const categories = ['Cestování', 'Zážitky a zábava', 'Krása a relax', 'Restaurace a bary', 'Zboží', 'Dárky'];
 const navItems = (active: string) =>
@@ -45,7 +52,9 @@ const navItems = (active: string) =>
 
 /** Header band: topbar + main nav, identical on every Slevomat web page. */
 const headerBand = (active: string) => html`
-  <div style="background:var(--color-surface-primary);border-bottom:1px solid var(--color-separator)">
+  <!-- The band draws the full-width line under the main nav, as production's .horizontal-nav-wrapper does,
+       so the nav's own line is switched off here (otherwise two lines stack). -->
+  <div style="background:var(--color-surface-primary);border-bottom:1px solid var(--navigation-border-color)">
     <minis-container>
       <minis-topbar variant="web">
         ${logo}
@@ -56,7 +65,7 @@ const headerBand = (active: string) => html`
           <minis-icon slot="icon" name="cart-fill"></minis-icon>Košík
         </minis-button>
       </minis-topbar>
-      <minis-navigation variant="main-nav" aria-label="Hlavní menu">${navItems(active)}</minis-navigation>
+      <minis-navigation variant="main-nav" aria-label="Hlavní menu" style="--navigation-border-color:transparent">${navItems(active)}</minis-navigation>
     </minis-container>
   </div>
 `;
@@ -214,12 +223,12 @@ export const DealDetail: Story = {
         </h1>
       </minis-container>
 
-      <!-- Tabs always sit in a full-width band; its edges divide, so they use the separator. -->
+      <!-- Tabs always sit in a full-width band with border-subtle edges, like production's .navigation. -->
       <div
-        style="background:var(--color-surface-primary);border-top:1px solid var(--color-separator);border-bottom:1px solid var(--color-separator)"
+        style="background:var(--color-surface-primary);border-top:1px solid var(--navigation-border-color);border-bottom:1px solid var(--navigation-border-color)"
       >
         <minis-container>
-          <minis-navigation variant="tabs" aria-label="Části nabídky">
+          <minis-navigation variant="tabs" aria-label="Části nabídky" style="--navigation-border-color:transparent">
             <minis-navigation-item active>Nabídka</minis-navigation-item>
             <minis-navigation-item>Hodnocení</minis-navigation-item>
             <minis-navigation-item>O hotelu</minis-navigation-item>

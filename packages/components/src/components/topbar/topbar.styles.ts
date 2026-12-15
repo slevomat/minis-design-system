@@ -29,6 +29,10 @@ export const topbarStyles = css`
     height: 100%;
     padding-right: var(--topbar-logo-gap, 16px);
     flex-shrink: 0;
+    /* Logo colour = production's header logo ($color-interaction-primary-surface:
+       #006eb9 light, #00b2e5 dark) and Figma's .logo-slevomat binding. Inherited
+       by a slotted <svg> whose shapes use fill="currentColor". Never hardcode it. */
+    color: var(--topbar-logo-color, var(--color-interaction-primary-surface));
   }
 
   ::slotted([slot='logo']) {

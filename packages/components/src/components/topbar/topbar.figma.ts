@@ -32,7 +32,7 @@ figma.connect(
     },
     example: ({ variant, appName, trailing }) => html`
       <minis-topbar variant=${variant} ${appName}>
-        <img slot="logo" src="/logo.svg" alt="Slevomat" />
+        <svg slot="logo" viewBox="0 0 124 30" width="124" height="30" role="img" aria-label="Slevomat"><!-- logo paths, fill="currentColor" --></svg>
         ${trailing}
       </minis-topbar>
     `,

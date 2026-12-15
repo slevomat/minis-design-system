@@ -402,6 +402,52 @@ export function parseExport(text, label) {
   }
 }
 
+// Colour references per mode: tokens.css vs the references export (step 7)
+// ---------------------------------------------------------------------------
+// The Layout check above never looks at colour, so a hand-merged dark block could drift from Figma
+// unnoticed (2026-12-15: four classic primary tokens, the secondary border and the danger surface
+// were light-mode values in dark mode). This compares every foundation colour that is a single
+// var() reference in both places: light against :root, dark against [data-mode="dark"] (or :root
+// when the dark block doesn't override it).
+
+const SINGLE_VAR = /^var\(\s*(--[\w-]+)\s*\)$/;
+/** tokens.json writes the schema tokens as --color-schemas-*; tokens.css as --schemas-*. */
+const cssColourName = (n) => n.replace(/^--color-schemas-/, '--schemas-');
+
+/** Declarations of every `[data-mode="dark"] { … }` block (comments stripped). */
+export function readDarkDecls(cssText) {
+  const text = cssText.replace(/\/\*[\s\S]*?\*\//g, '');
+  const out = new Map();
+  for (const m of text.matchAll(/\[data-mode=["']?dark["']?\]\s*\{([^{}]*)\}/g)) {
+    for (const d of m[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out.set(d[1], d[2].trim());
+  }
+  return out;
+}
+
+export function checkCssColours(refs, cssText) {
+  const foundation = refs?.color?.foundation;
+  if (!foundation?.light || !foundation?.dark) return [warn('css-colours', 'the references export has no color.foundation light/dark modes; colour check skipped')];
+  const base = readTokensCss(cssText).tiers[0].decls;
+  const dark = readDarkDecls(cssText);
+  const diffs = [];
+  let compared = 0;
+  for (const mode of ['light', 'dark']) {
+    for (const l of collectLeaves({ m: foundation[mode] })) {
+      const exp = SINGLE_VAR.exec(String(l.value ?? '').trim());
+      if (!exp || !l.cssName) continue;
+      const name = cssColourName(l.cssName);
+      const actualRaw = mode === 'dark' ? (dark.get(name) ?? base.get(name)) : base.get(name);
+      const act = actualRaw ? SINGLE_VAR.exec(actualRaw) : null;
+      if (!act) continue;
+      compared++;
+      const want = cssColourName(exp[1]);
+      if (act[1] !== want) diffs.push(`${mode}: ${name}  css var(${act[1]})  Figma var(${want})`);
+    }
+  }
+  if (diffs.length) return [fail('css-colours', `tokens.css colour references differ from the export in ${diffs.length} place(s)`, diffs.slice(0, 40))];
+  return [pass('css-colours', `tokens.css matches the export for all ${compared} colour references in light and dark`)];
+}
+
 export function runChecks(o) {
   const results = [];
   const readChecked = (p, label) => {
@@ -438,6 +484,7 @@ export function runChecks(o) {
   if (o.css) {
     if (!resolved) results.push(fail('css', 'the css check needs the resolved export (tokens.rgb.json)'));
     else results.push(...checkCss(resolved, fs.readFileSync(path.resolve(o.css), 'utf8'), { spacingSet: o.spacingSet }));
+    if (refs) results.push(...checkCssColours(refs, fs.readFileSync(path.resolve(o.css), 'utf8')));
   }
   return results;
 }

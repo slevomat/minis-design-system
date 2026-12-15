@@ -17,7 +17,7 @@ export const navigationStyles = css`
     overflow-x: auto;
     /* Hide scrollbar visually but keep scrollable */
     scrollbar-width: none;
-    border-bottom: 1px solid var(--navigation-border-color, var(--color-border, #cbccce));
+    border-bottom: 1px solid var(--navigation-border-color, var(--color-border-subtle, #e3e4e6));
   }
 
   nav::-webkit-scrollbar {

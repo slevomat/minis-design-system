@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-15
 
+### Tokens — dark-mode colours match Figma and production
+
+`tokens.css` had drifted from the export since the first token import; Figma and production agreed with each other. Re-valued (Figma and the exports unchanged):
+
+- `[data-mode="dark"]` `--schemas-classic-interaction-primary-surface` and `-border`: `var(--color-blue-45)` (#006eb9) → `var(--color-blue-65)` (#00b2e5). Primary buttons, the logo and everything on `--color-interaction-primary-*` in dark mode.
+- `[data-mode="dark"]` `--schemas-classic-interaction-primary-hover-surface` and `-hover-border`: `var(--color-blue-35)` (#005685) → `var(--color-blue-75)` (#4dcdff).
+- `--color-interaction-primary-hover-surface` and `-hover-border`: `var(--color-blue-35)` → `var(--theme-interaction-primary-hover-surface)` / `-border`, so hover follows the schema. Classic light is unchanged (blue-35); the **gift** schema now hovers to its own `--color-yellow-35` instead of blue.
+- `[data-mode="dark"]` `--color-interaction-secondary-border`: `var(--color-grey-80)` (#cbccce) → `var(--color-grey-70)` (#a8a9a8).
+- `--color-interaction-danger-surface`: light `var(--color-core-white)` → `var(--color-surface-primary)` (same white); dark `var(--color-core-transparent)` → `var(--color-surface-primary)` (#363b3e).
+- New dark override `--color-interaction-transparent-hover-border: var(--color-interaction-transparent-border)`.
+- `--navigation-border-color`: `var(--color-border)` (#cbccce / #8f8f8f) → `var(--color-border-subtle)` (#e3e4e6 / #51585d), production's nav line. Figma `Navigation` main nav and Tabs strokes rebound to `Color/Border/subtle`; Navigation docs card has a changelog row.
+- **`pnpm tokens:check --css` now compares colours** (`css-colours`): every foundation colour that is one `var()` reference in both the references export and `tokens.css`, light against `:root`, dark against `[data-mode="dark"]`. Before, it only compared Layout values, so this drift passed. Three tests added.
+
+### Topbar — logo colour from the token
+
+- **Fix:** every code copy of the Slevomat logo hardcoded `#00B2E5` — the **dark-mode** colour — so on light pages it was the wrong blue. Production paints its header logo with `$color-interaction-primary-surface` (`#006eb9` light, `#00b2e5` dark) and Figma's `.logo-slevomat` is bound to `Color/Interaction/primary/default/surface`, so both were right.
+- `<minis-topbar>` now sets `color: var(--topbar-logo-color, var(--color-interaction-primary-surface))` on the logo area; a slotted `<svg>` with `fill="currentColor"` takes it in every mode and colour schema. New override hook `--topbar-logo-color`.
+- The logo artwork in the Topbar stories and the `create-minis` app template now uses `fill="currentColor"`; the Page Templates stories draw it as a mask painted with the token, as production does.
+- Docs (`topbar.md`, `principles.md`, the component's JSDoc and Code Connect example) no longer suggest `<img slot="logo" src="/logo.svg">`; `topbar.md` has a **Logo colour** rule: never hardcode it.
+
 ### Card Grid — slotted photos fill their cells
 
 - **Fix:** a slotted `<img>` now fills its grid cell and crops (`width/height: 100%; object-fit: cover`). Before, it kept its own aspect ratio, spilled over the cell and covered the gaps — in `variant="photogallery"` the wide photo ran under the two thumbnails, so the right half showed no gaps. Found in *Page Templates → Deal detail*; the Card Grid stories slot plain boxes, so they never showed it. A `<picture>`'s inner `<img>` can't be reached from the shadow DOM: style it yourself.

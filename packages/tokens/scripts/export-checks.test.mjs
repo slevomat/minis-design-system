@@ -7,7 +7,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkCss, checkExport, checkGroupFile, checkPair, exitCode, parseExport } from './check-export.mjs';
+import { checkCss, checkCssColours, checkExport, checkGroupFile, checkPair, exitCode, parseExport } from './check-export.mjs';
 import { diffExports } from './diff-export.mjs';
 import { cascadeAt, compareVersions, readTokensCss, resolveVars, sameValue, spacingNameToEm } from './lib/export-utils.mjs';
 
@@ -333,4 +333,40 @@ test('a resolved value in a references export names the export mode', () => {
   const comp = res.find((r) => r.check === 'typography-composites');
   assert.equal(comp.level, 'fail');
   assert.match(comp.details.join('\n'), /export mode was not References/);
+});
+
+// ─── colour references per mode (checkCssColours) ────────────────────────────
+
+const colourRefs = (darkPrimary) => ({
+  color: {
+    foundation: {
+      light: { interaction: { primary: { surface: leaf('--color-interaction-primary-surface', 'var(--theme-interaction-primary-surface)') } }, schemas: { classic: { surface: leaf('--color-schemas-classic-interaction-primary-surface', 'var(--color-blue-45)') } } },
+      dark: { interaction: { primary: { surface: leaf('--color-interaction-primary-surface', 'var(--theme-interaction-primary-surface)') } }, schemas: { classic: { surface: leaf('--color-schemas-classic-interaction-primary-surface', `var(${darkPrimary})`) } } },
+    },
+  },
+});
+const COLOUR_CSS = `:root {
+  --color-interaction-primary-surface: var(--theme-interaction-primary-surface);
+  --schemas-classic-interaction-primary-surface: var(--color-blue-45);
+}
+[data-mode="dark"] {
+  --schemas-classic-interaction-primary-surface: var(--color-blue-65);
+}`;
+
+test('css-colours: light and dark references that match the export pass', () => {
+  const res = checkCssColours(colourRefs('--color-blue-65'), COLOUR_CSS);
+  assert.deepEqual(failed(res), []);
+  assert.match(res[0].message, /all 4 colour references/);
+});
+
+test('css-colours: a dark block holding the light value fails and names the token', () => {
+  const res = checkCssColours(colourRefs('--color-blue-65'), COLOUR_CSS.replace('var(--color-blue-65)', 'var(--color-blue-45)'));
+  assert.deepEqual(failed(res), ['css-colours']);
+  assert.match(res[0].details.join('\n'), /dark: --schemas-classic-interaction-primary-surface {2}css var\(--color-blue-45\) {2}Figma var\(--color-blue-65\)/);
+});
+
+test('css-colours: a token the dark block does not override falls back to :root', () => {
+  const css = COLOUR_CSS.replace(/\[data-mode="dark"\] \{[^}]*\}/, '[data-mode="dark"] {}');
+  assert.deepEqual(failed(checkCssColours(colourRefs('--color-blue-45'), css)), []);
+  assert.deepEqual(failed(checkCssColours(colourRefs('--color-blue-65'), css)), ['css-colours']);
 });

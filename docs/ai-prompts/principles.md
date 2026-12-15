@@ -47,7 +47,7 @@ optional there — add one only if the app genuinely has top-level sections.
 
 <minis-container>
   <minis-topbar variant="vibe-apps" app-name="Refund Console">
-    <img slot="logo" src="/logo.svg" alt="Slevomat" />
+    <svg slot="logo" viewBox="0 0 124 30" width="124" height="30" role="img" aria-label="Slevomat"><!-- logo paths, fill="currentColor" --></svg>
   </minis-topbar>
 </minis-container>
 

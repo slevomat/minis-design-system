@@ -50,7 +50,7 @@
 
 | Slot | Description |
 |------|-------------|
-| `logo` | Brand logo (left) — typically an `<img>` or `<svg>`, max-height 30px |
+| `logo` | Brand logo (left) — an inline `<svg>` whose shapes use `fill="currentColor"`, max-height 30px. The topbar colours it (see **Logo colour**) |
 | `search` | Optional search field, **`web` variant only**. The design system has no input component yet, so nothing is rendered for you — slot your own. The slot reserves no width while it is empty. |
 | `actions` | Right-side actions. `web`: several `<minis-button>` elements (shortcuts, account, cart). `vibe-apps`: app-level controls, typically a toggle group — icon-only `<minis-tag variant="toggle">` with a `label` on each icon. Empty by default in both. |
 
@@ -93,7 +93,7 @@ The topbar is **layout-neutral**: no background and no max-width of its own. Wra
 ```html
 <minis-container>
   <minis-topbar variant="web">
-    <img slot="logo" src="/logo.svg" alt="Slevomat" />
+    <svg slot="logo" viewBox="0 0 124 30" width="124" height="30" role="img" aria-label="Slevomat"><!-- logo paths, fill="currentColor" --></svg>
     <input slot="search" type="search" aria-label="Hledat" placeholder="Co potřebujete nalézt?" />
     <minis-button slot="actions" variant="tertiary" size="sm">
       <minis-icon slot="icon" name="heart-fill" size="16"></minis-icon>
@@ -118,7 +118,7 @@ Logo and app name on the left; the `actions` slot on the right takes app-level c
 ```html
 <minis-container>
   <minis-topbar variant="vibe-apps" app-name="My app">
-    <img slot="logo" src="/logo.svg" alt="Slevomat" />
+    <svg slot="logo" viewBox="0 0 124 30" width="124" height="30" role="img" aria-label="Slevomat"><!-- logo paths, fill="currentColor" --></svg>
   </minis-topbar>
 </minis-container>
 ```
@@ -128,7 +128,7 @@ With a toggle group on the right (keep one option pressed; release the others in
 ```html
 <minis-container>
   <minis-topbar variant="vibe-apps" app-name="My app">
-    <img slot="logo" src="/logo.svg" alt="Slevomat" />
+    <svg slot="logo" viewBox="0 0 124 30" width="124" height="30" role="img" aria-label="Slevomat"><!-- logo paths, fill="currentColor" --></svg>
     <minis-tag slot="actions" variant="toggle" icon-only pressed>
       <minis-icon slot="icon" name="sun" label="Světlý režim"></minis-icon>
     </minis-tag>
@@ -144,7 +144,7 @@ With a toggle group on the right (keep one option pressed; release the others in
 ```html
 <minis-container>
   <minis-topbar>
-    <img slot="logo" src="/logo.svg" alt="Slevomat" />
+    <svg slot="logo" viewBox="0 0 124 30" width="124" height="30" role="img" aria-label="Slevomat"><!-- logo paths, fill="currentColor" --></svg>
     <minis-button slot="actions" variant="cta-buy">
       <minis-icon slot="icon" name="cart-fill"></minis-icon>
       Košík
@@ -163,6 +163,7 @@ With a toggle group on the right (keep one option pressed; release the others in
 
 - Bar height is 64px (`min-height`), background is `--color-surface-primary` on the band that wraps it
 - Logo area has 16px right padding; the logo itself is 124×30
+- **Logo colour** is `--color-interaction-primary-surface` — `#006eb9` light, `#00b2e5` dark, and the schema's colour in other schemas — exactly as production (`.logo--mask`, `$color-interaction-primary-surface`) and Figma (`.logo-slevomat`, bound to `Color/Interaction/primary/default/surface`). The topbar sets it as `color` on the logo area (override: `--topbar-logo-color`), so an inline SVG with `fill="currentColor"` gets it in every mode. **Never hardcode the logo colour** and never slot a coloured logo file as `<img>`: a fixed fill is right in one mode only (the old `#00B2E5` artwork was the dark-mode colour on a light page). Need a file? Use it as a CSS mask painted with the token, as production does.
 - Right-side buttons use `variant="tertiary" size="sm"` for secondary actions (Oblíbené, Neoblíbené) and `variant="cta-buy"` for the cart button
 - Icons in tertiary buttons use `size="16"` (sm button size)
 - Actions gap is 10px

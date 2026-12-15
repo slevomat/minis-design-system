@@ -168,7 +168,7 @@ Active items are bold (`font-weight: 700`). To prevent sibling items from shifti
 |---|---|---|
 | `--navigation-gap` | `--linear-sp-linear-6` (24px) | Gap between items (`tabs`); minimum gap before scrolling for `main-nav` |
 | `--menu-*` | see [`menu.md`](./menu.md) | The overflow menu's panel, trigger and row tokens |
-| `--navigation-border-color` | `--color-border` | Bottom border of the nav bar |
+| `--navigation-border-color` | `--color-border-subtle` | Bottom line of the nav bar — `#e3e4e6` light, `#51585d` dark, as production (`$color-border-subtle`). When a full-width band draws the line (page header band, tabs band), set it to `transparent` on the nav so two lines don't stack |
 | `--navigation-item-height` | `38px` | Item box height (off the pixel scale — Figma value) |
 | `--navigation-item-padding-bottom` | `--fibonachi-sp-fib-2` (2px) | Gap between label and underline (no horizontal padding) |
 | `--navigation-item-gap` | `--menu-item-gap` (4px) | Gap between icon and label within an item |
