@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-15
+
+### Plugin — `minis` 0.3.4: the coach reminds you to update Figma docs cards
+
+- **New coach rule set `figma-docs`** (`plugins/minis/skills/coach/rules/figma-docs.ts`): after any `use_figma` write to the MiniS DS file, Claude gets a note — update the docs card of every page the change touches (overview, usage, dev notes, a changelog row dated that day) with `/minis:figma-docs`, in the same session. Once per session; reads and other files stay quiet. Two new tests.
+- **`/minis:figma-docs`** states the rule ("Every change to Mini*S in Figma updates its docs card"); it is also in `CLAUDE.md` → Figma. Why: the 2026-12-11 sidebar-layout change touched Figma without updating the docs cards.
+- The Figma-write pattern is shared by the rule sets (`rules/patterns.ts`) and now also counts `description`, layout-sizing, `itemSpacing`, `setBoundVariable` and `setValueForMode` as writes.
+- Version `0.3.3` → `0.3.4`. It reaches people once it is tagged (`minis--v0.3.4`) and the catalog entry moves to that tag.
+
+### Figma docs — sidebar-layout and page templates
+
+- Breakpoints & Containers changelog card (`1536:2620`): 11 Dec 2026 row for the `Sidebar position` property and the hugging variants.
+- Page templates docs card (`6485:7617`): listing filters on the left in the overview, usage and dev notes; 11 Dec 2026 changelog row.
+
 ## 2026-12-11
 
 ### Sidebar Layout — sidebar on the left for listings

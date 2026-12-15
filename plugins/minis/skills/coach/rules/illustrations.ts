@@ -7,6 +7,7 @@
 //
 // Data only — see schema.ts. The hook runs `detect`; /minis:coach reads it all.
 
+import { FIGMA_WRITES } from './patterns';
 import type { RuleSet } from './schema';
 
 const CARD = {
@@ -20,8 +21,8 @@ const DOCS = {
 
 const TAG = 'minis-illustration';
 const HAS_COG = { attr: 'cog', notIn: ['none'], missing: 'none' };
-/** A use_figma script that changes the file: assignments, creation, removal, structure. */
-const WRITES = String.raw`\.(fills|strokes|effects|name|characters|opacity|visible)\s*=[^=]|\bcreate[A-Z]\w*\(|\.(remove|appendChild|insertChild|resize|rescale|clone|detachInstance|swapComponent|setProperties|combineAsVariants)\(|figma\.(group|flatten|union|subtract)\(`;
+/** A use_figma script that changes the file (shared with the other sets). */
+const WRITES = FIGMA_WRITES;
 /** Any animation in the file: CSS, Web Animations API, or a motion library. */
 const ANIMATES = String.raw`@keyframes|animation(-name)?\s*:|\.animate\(|lottie|rive`;
 

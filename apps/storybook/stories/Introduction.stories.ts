@@ -578,6 +578,31 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
+      <!-- 2026-12-15 (minis 0.3.4: coach reminds to update Figma docs cards) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-15" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-15</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-15">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.4: the coach reminds you to update Figma docs cards</h3>
+      <ul>
+        <li>New coach rule set <strong>figma-docs</strong>: after any <code>use_figma</code> write to the MiniS DS file, Claude is reminded to update the docs card of every page the change touches (overview, usage, dev notes, a changelog row dated that day) with <code>/minis:figma-docs</code>, in the same session. Once per session; reads and other files stay quiet.</li>
+        <li><code>/minis:figma-docs</code> and <code>CLAUDE.md</code> state the rule: every change to Mini*S in Figma updates its docs card.</li>
+        <li>The Figma-write pattern is shared by the rule sets and also counts descriptions, layout sizing, spacing and variable bindings as writes.</li>
+        <li>Version <code>0.3.3</code> → <code>0.3.4</code>; reaches people once tagged and the catalog entry moves to that tag.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Figma docs — sidebar-layout and page templates</h3>
+      <ul>
+        <li>Breakpoints &amp; Containers changelog card: 11 Dec 2026 row for the <code>Sidebar position</code> property.</li>
+        <li>Page templates docs card: listing filters on the left in the overview, usage and dev notes, plus an 11 Dec 2026 changelog row.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
       <!-- 2026-12-11 (minis 0.3.2: proposal issues assigned to the illustration designer) -->
       <div class="cl-heading">
         <h2 id="2026-12-11" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-11</h2>
@@ -2860,7 +2885,7 @@ export const VibeCodingGuide: Story = {
           <tr>
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><strong><code>/minis:coach</code></strong> <span style="display:inline-block;margin-left:.25rem;padding:0 .4rem;border-radius:4px;font-size:.75rem;font-weight:600;background:var(--color-surface-faded,#f1f3f5);border:1px solid var(--color-border,#cbccce)">Beta</span></td>
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">Anyone building with Mini*S</td>
-            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">The <strong>design coach</strong>. In Claude Code it watches live: after an edit or a Figma write that breaks a Mini*S design rule, Claude gets a short note with the rule and the fix, and you get a toast. Advice, never a block; each rule once per file per session. <code>/minis:coach</code> reviews a screen, file, diff or Figma frame on request, anywhere. First rule set: illustrations (one per screen, sizes, the brand cog, motion, proposals only).</td>
+            <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top">The <strong>design coach</strong>. In Claude Code it watches live: after an edit or a Figma write that breaks a Mini*S design rule, Claude gets a short note with the rule and the fix, and you get a toast. Advice, never a block; each rule once per file per session. <code>/minis:coach</code> reviews a screen, file, diff or Figma frame on request, anywhere. Rule sets: illustrations (one per screen, sizes, the brand cog, motion, proposals only) and Figma docs cards (a change to MiniS DS updates its docs card).</td>
             <td style="padding:.75rem 1rem;border:1px solid var(--color-border,#cbccce);vertical-align:top"><em>"Review my empty state against Mini*S"</em><br/><br/><code>/minis:coach src/offline.html</code></td>
           </tr>
           <tr>

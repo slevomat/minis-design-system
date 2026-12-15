@@ -222,6 +222,12 @@ Never put changelog entries as loose text on the canvas, on another page, or in 
 **When.** Write the entry the same day as the Figma change, dated the day of the change, not the
 day it was documented. Code-side entries keep the date from `CHANGELOG.md`.
 
+**Every change to Mini*S in Figma updates its docs card, in the same session.** Whoever changes a
+component, variant, variable, style or page template in the MiniS DS file also updates the docs
+card of every page the change touches (overview, usage, dev notes and a changelog row), before
+reporting the work done, even when the request didn't mention docs. It is part of the change, not
+a follow-up to offer. The design coach reminds you after a write to the file.
+
 **Empty means absent.** If there is no real history, delete the changelog card rather than show
 placeholders, just as with an empty roadmap.
 

@@ -35,7 +35,7 @@ This reads the catalog through claude.ai, so you need no GitHub access. Start a 
 | `/minis:page-to-figma` | Beta | Design-system team, designers | Rebuilds a live slevomat.cz page in the MiniS DS Figma file from Mini*S library instances and bound variables (1280 / 768 / 375), with findings cards beside it: what Mini*S is missing, where it conflicts with production. `/minis:page-to-figma / skip-audit` = rebuild only. Read-only on production. Plan 031 | Claude in Chrome connected (the in-app browser can't open slevomat.cz), Figma MCP with edit access to MiniS DS |
 | `/minis:illustration` | Beta | Anyone needing an illustration; the illustration designer | Draws a new piece for the Slevomat illustration set (empty states, offline, onboarding, bottom sheets) so it matches the 16 in the library: contour, light, gloss, Mini*S token palette, size. Measures it against library neighbours and hands it in as a **proposal**: drawn in your own Figma file (design-system owners: a proposals section in MiniS DS), with a ready Figma comment and GitHub issue for the illustration designer, who alone moves it into the library. Plan 034 | Figma MCP or connector, the Slevomat Illustration library enabled in your file |
 | `/minis:animate` | Beta | The illustration designer, design-system owners | Animates an illustration in Figma Motion in the fixed style (1.8 s, last frame = the static drawing, rigid shapes, static cog), on a copy, after asking you what it should do; checks it on video and hands it in as a proposal. Plan 034 | Figma MCP or connector; ffmpeg in a shell for the video check |
-| `/minis:coach` | Beta | Anyone building with Mini*S | The **design coach**. Reviews a screen, file, diff, Figma frame or pasted snippet against the Mini*S rule sets on request: what to change, what's fine, which command does the work. In Claude Code the same rules also run **live** (below). First rule set: illustrations. Plan 035 | Nothing for a pasted snippet; file access for files and diffs; the Figma tools for frames |
+| `/minis:coach` | Beta | Anyone building with Mini*S | The **design coach**. Reviews a screen, file, diff, Figma frame or pasted snippet against the Mini*S rule sets on request: what to change, what's fine, which command does the work. In Claude Code the same rules also run **live** (below). Rule sets: illustrations, Figma docs cards. Plan 035 | Nothing for a pasted snippet; file access for files and diffs; the Figma tools for frames |
 
 You can also just describe the task ("build me an app for refund requests"); Claude picks the skill
 from its description. Options go after the command: `/minis:app a refund-requests admin tool`, `/minis:page-to-figma /cestovani skip-audit`.
@@ -73,11 +73,12 @@ changed against the rule sets. When a rule applies:
 It is **advice, never a block**: it doesn't stop or change an edit, and writes nothing itself. Each
 rule speaks **once per file (or Figma file) per session**, and it stays silent on files that don't
 touch a rule set (for illustrations: no `<minis-illustration>`, no illustration asset, no `illu /`
-layers).
+layers; for Figma docs cards: no write to the MiniS DS file).
 
 | Rule set | Source of truth | Live checks |
 |---|---|---|
 | Illustrations | Figma card "Illustrations docs" (MiniS DS `6490:1026`) + `docs/ai-prompts/illustrations.md` | More than one illustration on a screen · a `size` outside `sm`/`md`/`lg`/`xl` · a cog at 64 px, in a row, or next to a Badge · an illustration in a list row or card · recolouring or stretching · a hard-coded cog colour · looping, slow or confetti motion · a moving cog · motion without a reduced-motion fallback · new illustration assets, or Figma writes to the illustration library (proposal rule) |
+| Figma docs cards | `skills/figma-docs/SKILL.md` → "Every change to Mini*S in Figma updates its docs card" | Any `use_figma` write to the MiniS DS file (`mfiAVMWkxiBRGnegjqLMNW`): update the docs card of every page it touches with `/minis:figma-docs`, in the same session |
 
 **Needs a current Claude Code.** The coach uses Claude Code's function-hooks API (early access;
 tested on 2.1.335). An older Claude Code ignores or rejects `hooks/hooks.json`; the skills still work.
@@ -187,3 +188,4 @@ repo or the plugin; the Slevomat name and marks are not covered by the MIT licen
 | 0.3.1 | 2026-12-08 | Illustrations: two versions only (the third version dropped), main components and animations now in MiniS DS; `/minis:illustration`, `/minis:animate` and the coach updated |
 | 0.3.2 | 2026-12-11 | `/minis:illustration` and `/minis:animate`: the proposal issue is assigned to the illustration designer (`JirkaKlima`) when it is created |
 | 0.3.3 | 2026-12-11 | Same; when `JirkaKlima` can't be assigned, the issue goes to the backup illustrator `michalstrnadel` (Michal Strnadel), and only then unassigned |
+| 0.3.4 | 2026-12-15 | Coach: new rule set **Figma docs cards** — after a write to MiniS DS, Claude is reminded to update the docs card of every page it touched; `/minis:figma-docs` states the rule |

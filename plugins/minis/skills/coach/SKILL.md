@@ -1,6 +1,6 @@
 ---
 description: >-
-  Mini*S design coach — review a screen, prototype, file, diff, Figma frame or pasted snippet against the Mini*S design rules and say what to keep, what to change and which /minis: command does the work. First rule set: illustrations (one per screen, sizes 224 / 120 / 96 / 64, the brand cog, motion, proposals only). Use when someone asks "is this right for Mini*S", "review my empty state / prototype / illustration", "what does Mini*S say about…", wants design advice on what they're building, or asks what a "Mini*S design coach" note meant. In Claude Code the same rules also run live after edits and Figma writes (the coach hook); this command is the full review on request. Works everywhere: reading files needs a shell or file access, Figma frames need the Figma tools; otherwise it reviews what is pasted.
+  Mini*S design coach — review a screen, prototype, file, diff, Figma frame or pasted snippet against the Mini*S design rules and say what to keep, what to change and which /minis: command does the work. Rule sets: illustrations (one per screen, sizes 224 / 120 / 96 / 64, the brand cog, motion, proposals only) and Figma docs cards (a change to MiniS DS updates its docs card). Use when someone asks "is this right for Mini*S", "review my empty state / prototype / illustration", "what does Mini*S say about…", wants design advice on what they're building, or asks what a "Mini*S design coach" note meant. In Claude Code the same rules also run live after edits and Figma writes (the coach hook); this command is the full review on request. Works everywhere: reading files needs a shell or file access, Figma frames need the Figma tools; otherwise it reviews what is pasted.
 argument-hint: "[file, folder, Figma URL, or what to review]"
 ---
 
@@ -52,8 +52,9 @@ Skip `node_modules`, `dist` and lockfiles. Read only; this skill never edits fil
 
 A set applies when the material touches its subject (for illustrations: `<minis-illustration>`, an
 illustration image, `illu /` layers, a cog, an empty / offline / onboarding screen or bottom sheet that
-could carry one). Say which sets you used and which you skipped. If none applies, say so in one line
-and stop: there is nothing to coach yet. The sets so far: illustrations. Coming (plan 035): tokens
+could carry one; for Figma docs cards: a change to the MiniS DS file — check that the docs card of each
+touched page has it). Say which sets you used and which you skipped. If none applies, say so in one line
+and stop: there is nothing to coach yet. The sets so far: illustrations, figma-docs. Coming (plan 035): tokens
 (was plan 026), layout (plan 030), patterns (plan 033).
 
 ## 3. Review

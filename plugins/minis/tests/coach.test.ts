@@ -196,3 +196,43 @@ test('a read-only Figma script that mentions the cog and motion stays quiet (liv
 
   expect(ran.context ?? []).toEqual([]);
 });
+
+test('a write to the MiniS DS file gets the docs-card rule once per session', async ($, on) => {
+  const toasts: Toasts = [];
+  engine(on, {}, toasts);
+
+  const write = {
+    tool: 'mcp__figma__use_figma' as const,
+    fileKey: 'mfiAVMWkxiBRGnegjqLMNW',
+    code: "const v = await figma.getNodeByIdAsync('6444:149'); v.name = 'Layout=columns, Sidebar position=right';",
+    description: 'rename a variant',
+  };
+  const first = await $.tool.call(write);
+  const note = (first.context ?? []).join('\n');
+  expect(note).toContain('updates its docs card');
+  expect(note).toContain('/minis:figma-docs');
+
+  const second = await $.tool.call(write);
+  expect((second.context ?? []).join('\n')).not.toContain('updates its docs card');
+});
+
+test('reading the MiniS DS file, or writing another file, gets no docs-card rule', async ($, on) => {
+  const toasts: Toasts = [];
+  engine(on, {}, toasts);
+
+  const read = await $.tool.call({
+    tool: 'mcp__figma__use_figma',
+    fileKey: 'mfiAVMWkxiBRGnegjqLMNW',
+    code: "return (await figma.getNodeByIdAsync('6444:155')).children.map(c => c.name);",
+    description: 'list variants',
+  });
+  expect((read.context ?? []).join('\n')).not.toContain('updates its docs card');
+
+  const other = await $.tool.call({
+    tool: 'mcp__figma__use_figma',
+    fileKey: 'someOtherFileKey12345678',
+    code: "const f = figma.createFrame(); f.name = 'x';",
+    description: 'build in another file',
+  });
+  expect((other.context ?? []).join('\n')).not.toContain('updates its docs card');
+});
