@@ -1032,6 +1032,9 @@
   --input-error-message-padding-y: var(--linear-sp-linear-1); /* 4px */
   --input-error-message-padding-x: var(--linear-sp-linear-2); /* 8px */
   --input-error-message-border-radius: var(--border-radius-md);
+  --input-counter-gap: var(--linear-sp-linear-2);            /* description ↔ character counter: 8px */
+  --input-counter-text: var(--color-text-secondary);         /* production .max-length-indicator: yellow-95 chip, see textarea AI doc */
+  --input-counter-over-text: var(--color-text-accent-danger); /* production .v-alert red-40 */
 
   /* Textarea — reuses every --input-* token; only what production's textarea adds (_base.styl:375-404) */
   --textarea-min-height: var(--pixel-px-40);                 /* size md: 40px, 32px from 1008px (override below) */
@@ -1040,9 +1043,6 @@
   --textarea-line-height: var(--typography-line-height-125); /* size md: 20px at 16px (production UA "normal"), 22px from 1008px */
   --textarea-lg-line-height: var(--typography-line-height-125);
   --textarea-max-height: none;                               /* autoresize ceiling; set e.g. 240px to scroll after that */
-  --textarea-counter-gap: var(--linear-sp-linear-2);         /* description ↔ counter: 8px */
-  --textarea-counter-text: var(--color-text-secondary);      /* production .max-length-indicator: yellow-95 chip, see AI doc */
-  --textarea-counter-over-text: var(--color-text-accent-danger); /* production .v-alert red-40 */
 }
 
 /* ========================================

@@ -23,8 +23,8 @@ Textarea adds:
 |---|---|---|---|
 | `rows` | number | `2` | Visible rows: the starting height (and the smallest one with `autoresize`). Production review forms use `4`. |
 | `autoresize` | boolean | `false` | Grows the field to fit its text and shrinks it back, from the `rows` height up to `--textarea-max-height` (then it scrolls). Production `.js-autoresize-textarea`. Turns the resize handle off. |
-| `maxlength` | number | — | Hard native limit. Also shows the `n/max` counter right-aligned in the description row. |
-| `no-counter` | boolean | `false` | Keeps `maxlength` but hides the counter. |
+| `maxlength` | number | — | Hard native limit. Also shows the `n/max` counter right-aligned in the description row (on by default here). |
+| `no-counter` | boolean | `false` | Keeps `maxlength` but hides the counter. (`counter` exists too, from the base class, and is a no-op here.) |
 | `minlength` | number | — | Native; reported as `tooShort` after the user edits. |
 | `autocomplete`, `wrap` | string | — | Passed to the native `<textarea>`. |
 | `size` | `md \| lg` | `md` | `md`: min-height 40 px, 16 px text on 20 px lines; **from 1008 px** min-height 32 px, 14 px text on 22 px lines (production `desktop()`). `lg`: always 16 px on 20 px lines, min-height 40 px. |
@@ -32,19 +32,22 @@ Textarea adds:
 Methods: `checkValidity()`, `reportValidity()`, `select()`, `focus()` (delegated). Getters: `form`,
 `validity`, `validationMessage`, `willValidate`.
 
-CSS parts: `label`, `control` (the native `<textarea>`), `control-wrap`, `description`, `counter`,
-`error-message`.
+CSS parts: `label`, `control` (the native `<textarea>`), `control-wrap`, `meta` (the description row),
+`description`, `counter`, `error-message`.
 
 Events: `input` (native, composed), `change` (re-dispatched from the host on commit).
 
 ## Character counter
+
+The counter lives in the shared base class `MinisFormField`, so `<minis-input>` has it too (opt-in
+there with `counter`; see [input.md](input.md) → "Character counter"). On a textarea it is on by default.
 
 - Shown whenever `maxlength` is set (hide with `no-counter`), as `120/500`, right-aligned on the
   description row; the description, if any, sits on its left. Tabular figures, 12 px, secondary text.
 - Linked to the textarea through `aria-describedby`, so screen readers read it with the field. It
   is not a live region — announcing every keystroke would be noise.
 - The limit is hard (native `maxlength`), so the user can't type past it. A longer value set from
-  code turns the counter red (`--textarea-counter-over-text`, medium weight).
+  code turns the counter red (`--input-counter-over-text`, medium weight).
 
 ## Usage
 
@@ -69,7 +72,7 @@ Events: `input` (native, composed), `change` (re-dispatched from the host on com
 
 ## Tokens
 
-Reuses every `--input-*` token (skin, states, label, description, error box). New (2026-12-16):
+Reuses every `--input-*` token (skin, states, label, description, counter, error box). New (2026-12-16):
 
 | Token | Value | Production |
 |---|---|---|
@@ -79,11 +82,11 @@ Reuses every `--input-*` token (skin, states, label, description, error box). Ne
 | `--textarea-line-height` | `var(--typography-line-height-125)`, `var(--pixel-px-22)` from 1008 px | UA `normal`, desktop `line-height 22px` |
 | `--textarea-lg-line-height` | `var(--typography-line-height-125)` | — |
 | `--textarea-max-height` | `none` | `max-height` read by the autoresize script |
-| `--textarea-counter-gap` | `var(--linear-sp-linear-2)` 8 px | — |
-| `--textarea-counter-text` | `var(--color-text-secondary)` | `.max-length-indicator` (see below) |
-| `--textarea-counter-over-text` | `var(--color-text-accent-danger)` | `.v-alert` `$color-red-40` |
 
-Figma: `.Components` `Textarea/padding/y`, `Textarea/counter/gap`, `Textarea/counter/text`; Layout
+The counter tokens are shared: `--input-counter-gap` (8 px), `--input-counter-text` (secondary text),
+`--input-counter-over-text` (`--color-text-accent-danger`, production `.v-alert` `$color-red-40`).
+
+Figma: `.Components` `Textarea/padding/y`, `Input/counter/gap`, `Input/counter/text`; Layout
 `textarea/min-height` (40 → 32 from `lg`). The value text's line height binds the Figma-only
 `figma-only/textarea/line-height` (20 → 22 px from `lg`) and `figma-only/textarea/lg-line-height`
 (20 px), because Figma applies a bound line height as pixels; they are never exported.

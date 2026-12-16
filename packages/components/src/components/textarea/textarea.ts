@@ -15,12 +15,12 @@ import { textareaStyles } from './textarea.styles.js';
  * Production behaviour, built in:
  * - `autoresize` — grows with its content between the `rows` height and
  *   `--textarea-max-height` (production `.js-autoresize-textarea`).
- * - character counter — shown right-aligned in the description row whenever
- *   `maxlength` is set (production `max-length-indicator.ts`); hide it with
- *   `no-counter`.
+ * - character counter — on by default here: any `maxlength` shows `n/max`
+ *   right-aligned on the description row (production `max-length-indicator.ts`);
+ *   hide it with `no-counter`.
  *
- * Label, description, inline error, form association, validity, `size` and
- * `loading` come from `MinisFormField`.
+ * Label, description, counter, inline error, form association, validity,
+ * `size` and `loading` come from `MinisFormField`.
  *
  * @slot label - Rich label content
  * @slot description - Rich help text
@@ -50,16 +50,8 @@ export class MinisTextarea extends MinisFormField {
   @property({ type: Boolean, reflect: true })
   autoresize = false;
 
-  /** Hard character limit. Shows the `n/max` counter unless `no-counter` is set. */
-  @property({ type: Number })
-  maxlength?: number;
-
   @property({ type: Number })
   minlength?: number;
-
-  /** Hides the character counter that `maxlength` turns on */
-  @property({ type: Boolean, attribute: 'no-counter', reflect: true })
-  noCounter = false;
 
   @property({ type: String }) autocomplete?: string;
 
@@ -80,14 +72,9 @@ export class MinisTextarea extends MinisFormField {
     this._textarea?.select();
   }
 
-  private get _showCounter() {
-    return this.maxlength !== undefined && this.maxlength >= 0 && !this.noCounter;
-  }
-
-  /** Counter id joins the native `aria-describedby`, so screen readers read "120/500" with the field */
-  protected get describedBy(): string {
-    const ids = super.describedBy;
-    return this._showCounter ? [ids, `${this.fieldId}-counter`].filter(Boolean).join(' ') : ids;
+  /** Free text: `maxlength` shows the counter unless `no-counter` is set */
+  protected get counterByDefault(): boolean {
+    return true;
   }
 
   connectedCallback() {
@@ -137,44 +124,30 @@ export class MinisTextarea extends MinisFormField {
     ta.style.overflowY = wanted > capped ? 'auto' : 'hidden';
   }
 
-  private _renderCounter() {
-    if (!this._showCounter) return nothing;
-    const length = this.value.length;
-    const over = length > (this.maxlength ?? 0);
-    return html`
-      <span class="counter" part="counter" id="${this.fieldId}-counter" ?data-over=${over}>
-        ${length}/${this.maxlength}
-      </span>
-    `;
-  }
-
   render() {
-    return html`
-      ${this.renderField(html`
-        <textarea
-          id=${this.controlId}
-          class="control"
-          part="control"
-          name=${ifDefined(this.name)}
-          .value=${live(this.value)}
-          rows=${this.rows}
-          placeholder=${ifDefined(this.placeholder)}
-          autocomplete=${ifDefined(this.autocomplete as HTMLTextAreaElement['autocomplete'] | undefined)}
-          wrap=${ifDefined(this.wrap)}
-          minlength=${ifDefined(this.minlength)}
-          maxlength=${ifDefined(this.maxlength)}
-          ?required=${this.required}
-          ?disabled=${this.disabled}
-          ?readonly=${this.readonly}
-          aria-label=${ifDefined(this.accessibleLabel)}
-          aria-describedby=${this.describedBy || nothing}
-          aria-busy=${this.loading ? 'true' : nothing}
-          @input=${this.handleInput}
-          @change=${this.handleChange}
-        ></textarea>
-      `)}
-      ${this._renderCounter()}
-    `;
+    return this.renderField(html`
+      <textarea
+        id=${this.controlId}
+        class="control"
+        part="control"
+        name=${ifDefined(this.name)}
+        .value=${live(this.value)}
+        rows=${this.rows}
+        placeholder=${ifDefined(this.placeholder)}
+        autocomplete=${ifDefined(this.autocomplete as HTMLTextAreaElement['autocomplete'] | undefined)}
+        wrap=${ifDefined(this.wrap)}
+        minlength=${ifDefined(this.minlength)}
+        maxlength=${ifDefined(this.maxlength)}
+        ?required=${this.required}
+        ?disabled=${this.disabled}
+        ?readonly=${this.readonly}
+        aria-label=${ifDefined(this.accessibleLabel)}
+        aria-describedby=${this.describedBy || nothing}
+        aria-busy=${this.loading ? 'true' : nothing}
+        @input=${this.handleInput}
+        @change=${this.handleChange}
+      ></textarea>
+    `);
   }
 }
 
