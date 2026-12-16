@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-16 (input, file upload, radio) -->
+      <!-- 2026-12-16 (input, file upload, textarea, radio) -->
       <div class="cl-heading">
         <h2 id="2026-12-16" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-16</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-16">
@@ -603,6 +603,16 @@ const changelogHTML = `
         <li>Click or drop, <code>accept</code>, <code>multiple</code>, <code>max-files</code>, <code>max-size</code>, duplicates; events <code>files-added</code>, <code>file-rejected</code>, <code>file-removed</code>, <code>change</code>. It never uploads — the app calls <code>setProgress()</code>, <code>setDone()</code>, <code>setError()</code>.</li>
         <li>Form-associated: submits the files under <code>name</code>, resets with the form, supports <code>required</code>.</li>
         <li>Production look on Mini*S semantic tokens, no new tokens; differences listed in <code>docs/ai-prompts/components/file-upload.md</code>. Figma: <code>file upload</code> on <code>📁 Inputs</code> with a docs card.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Textarea — new <code>&lt;minis-textarea&gt;</code></h3>
+      <ul>
+        <li>Production's textarea on the shared field anatomy (<code>MinisFormField</code>): label, description, inline error, form association, sizes <code>md</code> / <code>lg</code>, <code>loading</code>.</li>
+        <li>Production skin: min-height 40 px (32 px from 1008 px), padding 8 px, 22 px lines from 1008 px, <code>resize: vertical</code>; <code>rows</code> (default 2).</li>
+        <li><code>autoresize</code>: grows with the text and shrinks back, up to <code>--textarea-max-height</code>, then scrolls.</li>
+        <li>Character counter: any <code>maxlength</code> shows <code>n/max</code> right-aligned on the description row; <code>no-counter</code> hides it.</li>
+        <li>New story <em>Components → Inputs → Textarea</em>; Figma <code>textarea</code> component set (Size × State × Counter) with a docs card. Differences from production in <code>docs/ai-prompts/components/textarea.md</code>.</li>
+        <li><strong>Tokens:</strong> new <code>--textarea-min-height</code> (<code>var(--pixel-px-40)</code>, <code>var(--pixel-px-32)</code> from 1008px), <code>--textarea-lg-min-height</code> (<code>var(--pixel-px-40)</code>), <code>--textarea-padding-y</code> (<code>var(--linear-sp-linear-2)</code>), <code>--textarea-line-height</code> (<code>var(--typography-line-height-125)</code>, <code>var(--pixel-px-22)</code> from 1008px), <code>--textarea-lg-line-height</code>, <code>--textarea-max-height</code> (<code>none</code>), <code>--textarea-counter-gap</code> (<code>var(--linear-sp-linear-2)</code>), <code>--textarea-counter-text</code> (<code>var(--color-text-secondary)</code>), <code>--textarea-counter-over-text</code> (<code>var(--color-text-accent-danger)</code>).</li>
       </ul>
 
       <h3 style="margin-top:1rem">Radio — new <code>&lt;minis-radio&gt;</code> + <code>&lt;minis-radio-group&gt;</code></h3>

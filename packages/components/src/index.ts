@@ -34,6 +34,7 @@ export { MinisIllustration } from './components/illustration/illustration.js';
 export type { IllustrationName, IllustrationSize, IllustrationCog } from './components/illustration/illustration.js';
 export { MinisInput } from './components/input/input.js';
 export type { InputType } from './components/input/input.js';
+export { MinisTextarea } from './components/textarea/textarea.js';
 export { MinisFormField } from './components/field/form-field.js';
 export type { FieldSize } from './components/field/form-field.js';
 export { MinisFileUpload } from './components/file-upload/file-upload.js';
