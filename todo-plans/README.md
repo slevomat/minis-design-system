@@ -88,7 +88,7 @@ work on the plans in.
 | 008 | [Bug-reporting skill and /minis:bug command](008-bug-report-skill.md) | `draft` | 2026-10-29 |
 | 009 | [Token-update skill (typography first)](009-token-update-skill.md) | `in-progress` | 2026-11-30 |
 | 010 | [Distributing Mini*S skills and commands](010-skill-distribution.md) | `draft` | 2026-11-30 |
-| 011 | [Enforce "tokens only" with Stylelint](011-stylelint-tokens-only.md) | `draft` | 2026-11-13 |
+| 011 | [Enforce "tokens only" with Stylelint](011-stylelint-tokens-only.md) | `draft` | 2026-12-16 |
 | 012 | [Distribute tokens as a versioned package with a Style Dictionary source](012-token-distribution.md) | `draft` | 2026-11-13 |
 | 013 | [registry.json — the single inventory of everything Mini*S has](013-registry.md) | `draft` | 2026-11-13 |
 | 014 | [Porting rules — carrying tokens and recipes into each environment](014-porting-rules.md) | `draft` | 2026-11-20 |
@@ -114,3 +114,4 @@ work on the plans in.
 | 034 | [Illustrations and animation — /minis:illustration, /minis:animate and <minis-illustration>](034-illustration-skills.md) | `draft` | 2026-12-06 |
 | 035 | [Design coach — Mini*S design advice while you work, in the minis plugin](035-design-coach.md) (absorbs 026) | `draft` | 2026-12-06 |
 | 036 | [Inputs — bring production form controls into Mini*S as they are](036-inputs-from-production.md) | `in-progress` | 2026-12-16 |
+| 037 | [Figma binding audit — find variants that look right but lost their tokens](037-figma-binding-audit.md) | `draft` | 2026-12-16 |

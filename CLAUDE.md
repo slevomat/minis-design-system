@@ -195,6 +195,9 @@ Current plans:
 - `todo-plans/036-inputs-from-production.md` — production form controls (text input, radio, upload, textarea, select,
   password, stepper, phone, datepicker, autocomplete/search) as Mini*S components, production look on Mini*S tokens, one
   child session per control; frontend only. Text input + field anatomy lands first. Contains the production inventory.
+- `todo-plans/037-figma-binding-audit.md` — read-only audit of MiniS DS: every variant of every component set for unbound
+  values, detached copies and docs-kit leaks (the drift a visual check misses); run through `/minis:coach`, pilot on the
+  button. The Figma-side twin of 011.
 
 ## Changelog rules
 

@@ -3,7 +3,7 @@ id: 003
 title: Mini*S redefinition — overview of the rollout and every plan in it
 status: draft
 created: 2026-11-13
-updated: 2026-12-06
+updated: 2026-12-16
 owner: Lexislav
 ---
 
@@ -285,6 +285,7 @@ fully done.
 |---|---|---|
 | 5 | **011** Stylelint "tokens only" | Rule 2 by machine; extends production's existing config |
 | 6 | **022** Accessibility checks | Rule 3 by machine: token-pair contrast, axe over Storybook |
+| — | **037** Figma binding audit | Rule 2 on the Figma side: variants that lost their variable bindings. Its pilot (the button) waits on nothing |
 
 **Step 3 — Registry, review and the AI layer (January).**
 
@@ -428,6 +429,7 @@ Status as of 2026-11-20. "Open" counts unticked phase checkboxes.
 | 034 | Illustrations and animation — `/minis:illustration`, `/minis:animate`, static `<minis-illustration>` | draft | 1 / 7 | the illustration designer as reviewer of every proposal; motion export format for code (phase 6) |
 | 035 | Design coach — advice after edits and Figma writes, `/minis:coach`; absorbs 026 | draft | 4 / 3 | owner decisions 2026-12-06 (in the plugin, edit hook + toast + skill, panel later); phases 1–4 done 2026-12-06 (minis 0.3.0, live-tested); `tokens` set waits on 011 / 013 like 026 did |
 | 036 | Inputs from production — production form controls as Mini*S components (code + Figma + docs), one session each | in-progress | 0 / 11 | nothing; text input + field anatomy (session 1) gates waves 2–3 |
+| 037 | Figma binding audit — read-only check of every variant in MiniS DS for unbound values, detached copies and docs-kit leaks; run through `/minis:coach` | draft | 0 / 6 | nothing for the pilot; phase 5 needs 011/012's naming table, phase 6 a REST check (question 4) |
 
 **The three blockers that hold most of the rest:**
 
