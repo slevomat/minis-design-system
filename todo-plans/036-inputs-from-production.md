@@ -1,0 +1,182 @@
+---
+id: 036
+title: Inputs — bring production form controls into Mini*S as they are
+status: in-progress
+created: 2026-12-16
+updated: 2026-12-16
+owner: Lexislav
+---
+
+# 036 — Inputs from production
+
+> Asked for by the owner on 2026-12-16. Goal: the form controls production renders today, as Mini*S
+> components (code + Figma + docs). **No redesign yet.** The future redesign has its own discovery in
+> Figma, "Input anatomy" (node `1136:414`), and becomes a later plan once this one is done.
+
+## Is it "that easy"?
+
+Partly. The **base skin is easy**: every text-like input, `select` and `textarea` hangs off bare element
+selectors in `app/stylus/_base.styl:283-507` (one spec, two sizes). What makes it harder:
+
+- **Production is not one system.** It has four error styles, three base input definitions
+  (frontend `_base`, admin, partner), three search fields with different heights, and two
+  multiupload generations. We have to choose one of each.
+- **The interesting controls are bespoke**: datepicker (TheDatepicker library + 1,600 lines of TS),
+  autocomplete (in-house, ~200 template uses), stepper (Knockout), password toggle, phone prefix.
+- **There is no shared field markup.** Templates write `{label}` + `{input}` + `<small>` /
+  `.inline-error-message` by hand, about 3,500 times. Mini*S has to define the field anatomy that
+  production never had.
+
+## Decisions (owner, 2026-12-16)
+
+1. **Production look, Mini*S tokens.** Same sizes, spacing, states and behaviour as production, but
+   every value bound to a Mini*S token (nearest match). Each session lists the differences it accepts
+   (e.g. production error red `#bc0000` vs `--color-border-invalid` = red-55). The redesign later
+   changes tokens, not components.
+2. **Each session delivers code + Figma + docs**: Lit component, stories, `.figma.ts`,
+   `docs/ai-prompts/components/<name>.md`, both changelogs, the Figma component set on the
+   `📁 Inputs` page (`4192:4877`) with its docs card (`/minis-figma-docs`) and the Storybook dev-resource link.
+3. **One child session per control, each in its own worktree.** The owner merges them one by one.
+
+## Scope rules (proposed by the planning session — owner may override)
+
+- **Frontend only.** Admin/partner-only controls (Tom Select, `.form-switch`, admin 32 px inputs,
+  `.table-form-new`, the old multiupload) are out. They can follow once the frontend set exists.
+- **One error style**: `:user-invalid` / `.input--error` (red border + red glow) plus the
+  `.inline-error-message` box under the field. The other three (`.with-inline-error`, `.s-error`,
+  cart `.input-error`) map onto it. Client-side Nette validation uses a modal; Mini*S documents the
+  inline message only.
+- **Sizes**: production has the default (40 px / 16 px on mobile, 32 px / 14 px from 1008 px) and
+  `.input--big` (always 40 px / 16 px). Proposed `size="md"` (responsive, default) and `size="lg"`
+  (big). The Figma `Size` variant uses the same strings. The foundation session confirms this.
+- **No valid/success state** exists in production, so none ships now (the tokens
+  `--input-border-valid` exist; the redesign can use them).
+- **Placeholder stays italic 0.92em**, the global production rule (flag it for the redesign).
+- Checkbox is done (`<minis-checkbox>`). Its missing `checkbox.figma.ts` is fixed by the foundation session.
+
+## Sessions and order
+
+The foundation lands first: every other control reuses its skin, field anatomy (label, description,
+error message) and tokens. Wave 1 sessions that don't depend on it run beside it.
+
+| # | Session | Component(s) | Wave | Depends on |
+|---|---|---|---|---|
+| 1 | **Text input + field anatomy** | `<minis-input>` (text, email, tel, url, number, search, date/time native), shared field skin, label, description, inline error, loading; `--input-*` component tokens; `checkbox.figma.ts` | 1 | — |
+| 2 | **Radio** | `<minis-radio>`, `<minis-radio-group>` (native radio, 16 px, accent colour) | 1 | — (mirrors checkbox) |
+| 3 | **File upload** | `<minis-file-upload>` from the new multiupload dropzone | 1 | — |
+| 4 | **Textarea** | `<minis-textarea>` (auto-resize, character counter) | 2 | 1 |
+| 5 | **Select** | `<minis-select>` (native select, base skin, `lg`) | 2 | 1 |
+| 6 | **Password** | `<minis-input type="password">` show/hide toggle + caps-lock hint | 2 | 1 |
+| 7 | **Number stepper** | `<minis-stepper>` (dynamic-counter: − input +, min/max, disabled) | 2 | 1 |
+| 8 | **Phone** | `<minis-phone-input>` (country-prefix select + tel) | 2 | 1, 5 |
+| 9 | **Date picker + range** | `<minis-datepicker>` / range; decide: wrap TheDatepicker or own calendar | 3 | 1 |
+| 10 | **Autocomplete + search** | `<minis-autocomplete>`, one `<minis-search>` replacing the three search fields | 3 | 1 |
+| — | Range slider | `<minis-slider>` (one use: municipality radius) | later | 1 |
+
+Rules for every session:
+
+- Read this plan and the inventory below first; re-check the production file references yourself
+  (`../slevomat`, read-only, never write there).
+- Commit on the session's own branch; touch `CHANGELOG.md`, the Storybook Changelog and
+  `packages/components/src/index.ts` only with additive entries (merges will conflict there; keep
+  hunks small).
+- Figma: build in your own frame on `📁 Inputs`, never move another session's frames.
+- When done: tick your row's box below on your branch, bump `updated`.
+
+## Phases
+
+- [ ] 1 Text input + field anatomy
+- [ ] 2 Radio
+- [ ] 3 File upload
+- [ ] 4 Textarea
+- [ ] 5 Select
+- [ ] 6 Password
+- [ ] 7 Number stepper
+- [ ] 8 Phone
+- [ ] 9 Date picker + range
+- [ ] 10 Autocomplete + search
+- [ ] Range slider (later)
+
+## Open questions
+
+1. Size names `md` / `lg` for default / big — confirm in session 1.
+2. Datepicker: wrap TheDatepicker (behaviour identical to production) or build a Lit calendar
+   (no dependency)? Session 9 decides with the owner.
+3. Should the filter-panel controls (`.filter-item__checkbox` icon-font checkbox, chip radios in
+   `.tags--filter-form`) become variants of checkbox/radio/tag, or stay production-only?
+4. Admin/partner controls (Tom Select, form switch): ever in Mini*S?
+
+## Sources
+
+- **Production code** (authority): `../slevomat/app/stylus/_base.styl`, `components/*`, `_filters.styl`,
+  `_login.styl`, `_dynamic-counter.styl`, `app/js/**`, `app/ui/Form/**`.
+- **Láďa's styleguide** (`master.devslevomat.cz/styleguide/section-forms.html`, HTTP auth): a KSS build
+  of `_base.styl` only — input (+ `.input--big`), readonly/disabled, checkbox/radio, select
+  (+ `.select--big`), textarea, label. Accurate for what it shows, but it covers maybe a fifth of the
+  controls; its label note ("distance 6, Tooltip style, Medium") disagrees with the CSS (no weight set).
+- **Figma**: `📁 Inputs` page `4192:4877` (checkbox only so far); HTML-to-Figma grabs `1121:6347`
+  (2020 reservation form: label above, 220 px fields, phone prefix + number); mobile filter screenshot
+  `2529:3421` (search field with icon, filter checkboxes); redesign anatomy `1136:414`.
+
+## Appendix — production inventory (survey 2026-12-16)
+
+Values are light / dark. Breakpoint "desktop" = 1008 px.
+
+**Base skin** (`_base.styl:320-373, 454-507`, element selectors, no class): border 1px #cbccce / #51585d,
+radius 8px, bg #fff / #51585d, text #000 / #e3e4e6, inset shadow `1px 2px 4px rgba(0,0,0,.1)` (none in
+dark). Height 40 / font 16, padding 0 8px; desktop 32 / 14. Width 220px. `.input--big` / `.select--big`
+keep 40 / 16 (~89 uses). Hover border #6b6b70 / #e3e4e6. Focus border #00b2e5 + glow
+`0 0 4px rgba(0,178,229,.6)`. Error (`:user-invalid`, `.input--error`) border #bc0000 / #f8b5a3 + red glow.
+Disabled/readonly opacity .6. Loading `.s-loading` = three-dot SVG at 96% (email checker). Placeholder
+#6b6b70 / #e3e4e6, italic, .92em, -0.01em. Dark via `light-dark()` + `color-scheme`.
+
+**Label** (`_base.styl:259-281`): 16 / desktop 14, margin-right 12px, no weight in CSS; frontend forms
+mostly use `typo-caption-sm typo-bold` (14 / 150% / 700). No required marker on the frontend.
+**Help text**: `<small>` (Nette description); no frontend class. **Inline error**
+`.inline-error-message` (`_base.styl:488-494`): margin 4px 0, padding 4px 8px, radius 8px,
+bg #ffefec / #260600, text #260600 / #ffefec, line-height 18px, id `<inputId>-inline-error-message`.
+
+**Textarea**: same skin, min-height 40 (32), padding 8, desktop line-height 22, `resize: vertical`;
+auto-resize `js/form/autoresize-textarea.ts`; counter `js/lib/max-length-indicator.ts`. AI prompt
+textarea in filters is a separate special case (`_filters.styl:281-341`).
+
+**Select**: native, OS arrow, base skin; the only custom chevron is `.time-wrapper` (2 uses).
+Tom Select admin-only. Custom list `.select-list` for destination hints.
+
+**Password** (`_login.styl:102-146`, `js/login/password.ts`): input radius 8 0 0 8 + 52px toggle,
+border without left edge, eye icon `\e920` / active `\e91e`, active bg #e6f7fc; caps-lock hint
+`content-message v-info`.
+
+**Stepper** (`_dynamic-counter.styl`, `ui/Product/_dynamicCounter.latte`, `js/input/dynamic-counter.ts`):
+buttons 44×40 secondary, border #cbccce, bold 20px link colour, outer corners 8px; input 80px
+(`--wide` 142), radius 0; disabled button bg #f1f3f5 colour #cbccce; `--one-line` row variant.
+
+**Phone** (`ui/Form/Control/PhoneNumberInput.php:170-225`): prefix `<select>` + `input[type=tel]
+inputmode=numeric maxlength=30`.
+
+**Datepicker** (`thedatepicker` 3.1.3, `js/lib/datepicker.ts`, `components/_the-datepicker.styl`):
+`.the-datepicker-wrapper` calendar icon `\e004` right 10px; mobile full-screen dialog, tablet+ popover
+radius 8; day 38px circles, selected #006eb9 / #00b2e5; range pairs via `minControl`/`maxControl`,
+`.filter-terms__dates` layout with a dash; badges, holiday icons (`ui/_theDatepicker.latte`).
+
+**Autocomplete** (`components/_autocomplete.styl`, `js/lib/text-input-autocomplete/*`): wrapper border
+#cbccce, hover **#000** (differs from base), focus blue + glow; results panel radius 8, high shadow,
+max-height 280 / 400, items 9px 16px 14/22, active #e6f7fc; variants `--filters` (search icon, no
+border), `--fixed` (full-screen < 768), multiselect chips; clear button.
+
+**Search** — three versions: header `.header-search__form` 34px, error page `.search__form` 40px,
+filters `.autocomplete--filters`. Mini*S ships one.
+
+**Upload** (new: `components/_multiupload-new.styl`, KSS `Selection.multiupload`): dashed SVG border
+#cbccce, radius 8, hover rgba(#e6f7fc,.5), drag-over 4px dashed #00b2e5, padding 16 40, desktop
+min-height 240, thumbnail grid with progress.
+
+**Radio / checkbox** (`_base.styl:436-441`): native 16×16, margin-right 6, accent #006eb9 / #00b2e5,
+forced `color-scheme: light`. Filter variants `.filter-item__checkbox` / `__radio` (icon font, 18px) and
+chip `.tags--filter-form` exist.
+
+**Slider** (`_filters.styl:906-997`): track 8px #e3e4e6, fill interaction-primary, thumb 24px radius 4
+with drag-handle image, value bubble via anchor positioning.
+
+**Not in production**: floating labels, input groups / generic prefix-suffix, segmented OTP (OTP is one
+`input--big` number field), valid state, frontend switch.

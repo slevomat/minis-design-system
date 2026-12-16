@@ -113,3 +113,4 @@ work on the plans in.
 | 033 | [Design patterns — how to solve a common situation with Mini*S, then /minis:pattern](033-design-patterns.md) | `draft` | 2026-11-30 |
 | 034 | [Illustrations and animation — /minis:illustration, /minis:animate and <minis-illustration>](034-illustration-skills.md) | `draft` | 2026-12-06 |
 | 035 | [Design coach — Mini*S design advice while you work, in the minis plugin](035-design-coach.md) (absorbs 026) | `draft` | 2026-12-06 |
+| 036 | [Inputs — bring production form controls into Mini*S as they are](036-inputs-from-production.md) | `in-progress` | 2026-12-16 |

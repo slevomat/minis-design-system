@@ -192,6 +192,9 @@ Current plans:
   advice after edits and Figma writes (a note the agent reads + a toast), plus `/minis:coach` on request; rule sets are
   data files (`plugins/minis/skills/coach/rules/`), illustrations first. **Absorbs plan 026** (its checks become the
   `tokens` set); side panel later.
+- `todo-plans/036-inputs-from-production.md` — production form controls (text input, radio, upload, textarea, select,
+  password, stepper, phone, datepicker, autocomplete/search) as Mini*S components, production look on Mini*S tokens, one
+  child session per control; frontend only. Text input + field anatomy lands first. Contains the production inventory.
 
 ## Changelog rules
 
