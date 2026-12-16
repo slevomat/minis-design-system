@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-16
 
+### Navigation — Figma idle underline is transparent, as production
+
+- Figma `Navigation-item` (`3470:607`), `State=default` (both variants): the underline stroke is now `Color/core/transparent` (was `Color/white-a/white-a5`, a faint line in dark mode). Production's `.horizontal-nav__link` and `.navigation__link` have `border-bottom 3px solid transparent`; `<minis-navigation-item>` was already transparent, so code is unchanged. Navigation docs card has a 16 Dec 2026 changelog row.
+- Idle text stays `Color/Text/primary` / `--color-text-primary` (#f1f3f5 in dark), which is production's own semantic `$color-dark-text-primary`. Production's nav links and body text hardcode `light-dark(#000, $color-grey-90)` (#e3e4e6) instead; that is noted for production, not copied.
+
 ### Input — new `<minis-input>` and the shared field anatomy (plan 036, session 1)
 
 Production's text field (`_base.styl:259-507`) as a Mini*S component, production look on Mini*S tokens.
