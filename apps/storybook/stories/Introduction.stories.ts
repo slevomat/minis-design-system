@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-16 (input, file upload, textarea, radio) -->
+      <!-- 2026-12-16 (input, file upload, textarea, radio, select, stepper) -->
       <div class="cl-heading">
         <h2 id="2026-12-16" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-16</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-16">
@@ -586,6 +586,12 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Navigation — Figma idle underline is transparent, as production</h3>
+      <ul>
+        <li>Figma <code>Navigation-item</code>, <code>State=default</code>: the underline is now <code>Color/core/transparent</code> (was <code>white-a5</code>, a faint line in dark mode), as production's <code>border-bottom 3px solid transparent</code>. The web component was already transparent.</li>
+        <li>Idle text stays <code>--color-text-primary</code> (#f1f3f5 in dark), production's own semantic token; production's nav links hardcode grey-90 (#e3e4e6) instead.</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Input — new <code>&lt;minis-input&gt;</code> and the shared field anatomy</h3>
       <ul>
@@ -622,6 +628,24 @@ const changelogHTML = `
         <li><code>variant="list"</code> = production's settings list (bordered rows, separator, bold selected label).</li>
         <li>New story <em>Components → Inputs → Radio</em>; Figma <code>radio</code> and <code>radio-group</code> on the Inputs page with a docs card.</li>
         <li><strong>Tokens:</strong> new <code>--radio-accent</code> (<code>var(--color-interaction-primary-surface)</code>), <code>--radio-accent-hover</code> (<code>var(--color-interaction-primary-hover-surface)</code>), <code>--radio-border</code> (<code>var(--color-grey-50)</code>), <code>--radio-border-hover</code> (<code>var(--color-grey-40)</code>), <code>--radio-surface</code> (<code>var(--color-core-white)</code>), <code>--radio-label</code> (<code>var(--color-text-primary)</code>), <code>--radio-list-border</code> (<code>var(--color-border-subtle)</code>), <code>--radio-list-separator</code> (<code>var(--color-separator)</code>), <code>--radio-list-surface</code> (<code>var(--color-surface-primary)</code>).</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Select — new <code>&lt;minis-select&gt;</code></h3>
+      <ul>
+        <li>Production's native select on the shared field anatomy (label, description, error, form association, validity): sizes <code>md</code> (40 → 32 px from 1008 px) and <code>lg</code> (production <code>.select--big</code>), states hover, focus, invalid, disabled, readonly, <code>loading</code>.</li>
+        <li>Options are light-DOM <code>&lt;option&gt;</code> / <code>&lt;optgroup&gt;</code> children, kept in sync; <code>placeholder</code> adds production's empty first option (<em>Vyberte</em>).</li>
+        <li>Native OS arrow, no default width — as production.</li>
+        <li>New story <em>Components → Inputs → Select</em>; Figma <code>select</code> component set on the Inputs page with a docs card.</li>
+        <li><strong>Tokens:</strong> new <code>--select-option-disabled-text</code> (<code>var(--color-grey-80)</code>, dark <code>var(--color-grey-60)</code>).</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Stepper — new <code>&lt;minis-stepper&gt;</code></h3>
+      <ul>
+        <li>Production's dynamic counter (− number +) on the shared field anatomy: 44 × 40 px buttons with only the outer corners rounded, bold 20px link-coloured glyphs, 80px field (<code>input-width</code> = <code>narrow</code> 44 / <code>wide</code> 142), no shadow or glow.</li>
+        <li><code>min</code> / <code>max</code> / <code>step</code>; the value is clamped on commit, non-numbers revert. At a limit the button turns grey but stays clickable, and + at <code>max</code> shows <code>max-hint</code> for 2 s. Arrow Up / Down, Home / End, Escape.</li>
+        <li><code>unit</code> / <code>formatValue</code> show a count text ("2 ks") while not focused; <code>layout="one-line"</code> puts the label beside it (travel persons); <code>disabled</code> dims the whole counter to 50 %.</li>
+        <li>Form-associated like Input. New story <em>Components → Inputs → Stepper</em>; Figma <code>stepper</code> on the Inputs page with a docs card.</li>
+        <li><strong>Tokens:</strong> new <code>--stepper-height</code> (<code>var(--pixel-px-40)</code>), <code>--stepper-button-width</code> (<code>var(--pixel-px-44)</code>), <code>--stepper-button-border</code> (<code>var(--color-border)</code>, dark <code>var(--color-border-subtle)</code>), <code>--stepper-button-surface</code> / <code>--stepper-button-hover-surface</code> (<code>var(--color-interaction-secondary-surface)</code> / <code>-hover-surface</code>), <code>--stepper-button-accent</code> (<code>var(--color-text-accent-link)</code>), <code>--stepper-button-font-size</code> (<code>var(--typography-size-xl)</code>), <code>--stepper-button-font-weight</code> (<code>var(--typography-weight-bold)</code>), <code>--stepper-button-disabled-surface</code> (<code>var(--color-grey-95)</code>, dark <code>var(--color-background)</code>), <code>--stepper-button-disabled-accent</code> (<code>var(--color-grey-80)</code>, dark <code>var(--color-grey-70)</code>), <code>--stepper-input-width</code> (80px), <code>--stepper-input-wide-width</code> (142px), <code>--stepper-input-one-line-width</code> (<code>var(--pixel-px-48)</code>), <code>--stepper-one-line-max-width</code> (360px), <code>--stepper-disabled-opacity</code> (0.5).</li>
       </ul>
 
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.8: docs cards link their todo plan</h3>

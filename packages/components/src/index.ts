@@ -35,6 +35,9 @@ export type { IllustrationName, IllustrationSize, IllustrationCog } from './comp
 export { MinisInput } from './components/input/input.js';
 export type { InputType } from './components/input/input.js';
 export { MinisTextarea } from './components/textarea/textarea.js';
+export { MinisSelect } from './components/select/select.js';
+export { MinisStepper } from './components/stepper/stepper.js';
+export type { StepperLayout, StepperInputWidth } from './components/stepper/stepper.js';
 export { MinisFormField } from './components/field/form-field.js';
 export type { FieldSize } from './components/field/form-field.js';
 export { MinisFileUpload } from './components/file-upload/file-upload.js';

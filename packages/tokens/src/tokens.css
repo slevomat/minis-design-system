@@ -1043,6 +1043,28 @@
   --textarea-line-height: var(--typography-line-height-125); /* size md: 20px at 16px (production UA "normal"), 22px from 1008px */
   --textarea-lg-line-height: var(--typography-line-height-125);
   --textarea-max-height: none;                               /* autoresize ceiling; set e.g. 240px to scroll after that */
+
+  /* Select — <minis-select> reuses the --input-* skin; only the disabled option differs */
+  --select-option-disabled-text: var(--color-grey-80);       /* production option[disabled] grey-80 / dark grey-60 */
+
+  /* Stepper — <minis-stepper>, production dynamic counter (_dynamic-counter.styl).
+     The number field in the middle reuses --input-*; these cover the ± buttons and widths.
+     Differences in docs/ai-prompts/components/stepper.md. */
+  --stepper-height: var(--pixel-px-40);                               /* buttons + field, always 40px */
+  --stepper-button-width: var(--pixel-px-44);                         /* 44px */
+  --stepper-button-border: var(--color-border);                       /* grey-80; dark border-subtle (override below) */
+  --stepper-button-surface: var(--color-interaction-secondary-surface);
+  --stepper-button-hover-surface: var(--color-interaction-secondary-hover-surface);
+  --stepper-button-accent: var(--color-text-accent-link);             /* production $color-text-accent-link */
+  --stepper-button-font-size: var(--typography-size-xl);              /* 20px */
+  --stepper-button-font-weight: var(--typography-weight-bold);
+  --stepper-button-disabled-surface: var(--color-grey-95);            /* at a limit; dark --color-background */
+  --stepper-button-disabled-accent: var(--color-grey-80);             /* dark grey-70 */
+  --stepper-input-width: 80px;                                        /* production .dynamic-counter__input */
+  --stepper-input-wide-width: 142px;                                  /* production --wide */
+  --stepper-input-one-line-width: var(--pixel-px-48);                 /* production --one-line */
+  --stepper-one-line-max-width: 360px;
+  --stepper-disabled-opacity: 0.5;                                    /* production .s-disabled */
 }
 
 /* ========================================
@@ -1064,6 +1086,10 @@
   --input-shadow: none; /* production drops the inset shadow in dark */
   --input-color-scheme: dark;
   --input-error-message-surface: var(--color-red-10); /* #4f0a0a — nearest to production #260600; feedback-error-light is grey in dark */
+  --select-option-disabled-text: var(--color-grey-60);
+  --stepper-button-border: var(--color-border-subtle);   /* grey-35 */
+  --stepper-button-disabled-surface: var(--color-background);
+  --stepper-button-disabled-accent: var(--color-grey-70);
 }
 
 /* md tier and up — 768px+ */

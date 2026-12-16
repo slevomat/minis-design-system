@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-16
 
+### Navigation — Figma idle underline is transparent, as production
+
+- Figma `Navigation-item` (`3470:607`), `State=default` (both variants): the underline stroke is now `Color/core/transparent` (was `Color/white-a/white-a5`, a faint line in dark mode). Production's `.horizontal-nav__link` and `.navigation__link` have `border-bottom 3px solid transparent`; `<minis-navigation-item>` was already transparent, so code is unchanged. Navigation docs card has a 16 Dec 2026 changelog row.
+- Idle text stays `Color/Text/primary` / `--color-text-primary` (#f1f3f5 in dark), which is production's own semantic `$color-dark-text-primary`. Production's nav links and body text hardcode `light-dark(#000, $color-grey-90)` (#e3e4e6) instead; that is noted for production, not copied.
+
 ### Input — new `<minis-input>` and the shared field anatomy (plan 036, session 1)
 
 Production's text field (`_base.styl:259-507`) as a Mini*S component, production look on Mini*S tokens.
@@ -78,12 +83,44 @@ Production's form radio (plan 036, session 2), production look on Mini*S tokens.
 - **New** `--radio-label`: `var(--color-text-primary)`.
 - **New** `--radio-list-border`: `var(--color-border-subtle)`; `--radio-list-separator`: `var(--color-separator)`; `--radio-list-surface`: `var(--color-surface-primary)`.
 
+### Select — new `<minis-select>` (plan 036, session 5)
+
+Production's native select (`_base.styl:310-319, 390-410, 454-461`) on the shared field anatomy, production look on Mini*S tokens.
+
+- `<minis-select>` subclasses `MinisFormField`: label, description, error, `size` = `md` | `lg` (production `.select--big`), `loading`, `required`, `disabled`, `readonly` (blocked by the component, since a native select ignores it), form association and validity like `<minis-input>`.
+- Options are light-DOM `<option>` / `<optgroup>` children, mirrored into the shadow `<select>` and kept in sync (MutationObserver). `placeholder` adds production's empty first option (`Vyberte` when the attribute is empty); with `required` it blocks submit. Without `value`, the option marked `selected`, else the first one, is chosen — like a native select. Getters `options`, `selectedIndex`, `selectedText`.
+- Native OS arrow, as on every production select except `.time-wrapper` (owner, 2026-12-16). No default width (production has none): a select fits its longest option. Disabled options grey-80 / dark grey-60.
+- Stories *Components → Inputs → Select* (incl. the country-prefix use the phone input will build on); `select.figma.ts` passes `pnpm figma:parse`. Figma: `select` component set (`6929:349`, `Size` × `State` × `Placeholder`, cloned from `input`, same variable bindings) on 📁 Inputs with a docs card (`6929:1054`) and a Storybook dev resource.
+
+#### Tokens
+
+- **New** `--select-option-disabled-text`: `var(--color-grey-80)`, dark `var(--color-grey-60)` (production `option[disabled]`). CSS only — no Figma variable (the option list is native).
+
 ### Plugin — `minis` 0.3.8: docs cards link their todo plan
 
 - **`/minis:figma-docs`**: a card whose component is covered by a todo plan gets a `pills` row in its header — the Storybook pill, then a `TODO #<NNN>` pill (GitHub mark) linking `todo-plans/<NNN-…>.md` on GitHub. The docs-kit `.link` is now a component set, `Type` = `Storybook | TODO` (Figma-only kit). First use: the File upload card → `TODO #036`.
 - **`/minis:figma-docs`**: component sets and docs cards sit directly on the page, never inside a Figma section — a section changes how Figma organises the components. The File upload set and card were moved out of theirs.
 - Plugin README version table: row for 0.3.8.
 - Version `0.3.7` → `0.3.8`.
+
+
+### Stepper — new `<minis-stepper>` (plan 036, session 7)
+
+Production's dynamic counter (`_dynamic-counter.styl`, `Product/_dynamicCounter.latte`, `js/input/dynamic-counter.ts`) as a `MinisFormField` subclass, production look on Mini*S tokens.
+
+- − number + : buttons 44 × 40 px, only the outer corners rounded (8 px), bold 20 px link-coloured glyphs; field 80 px, radius 0, no shadow or glow. `input-width` = `narrow` (44) | `default` (80) | `wide` (142); `layout` = `stacked` | `one-line` (label beside, 48 px field, max 360 px).
+- `min` / `max` / `step`: typing is clamped on commit, non-numbers revert, Escape reverts. At a limit the button turns grey (`aria-disabled`) but stays clickable; + at `max` shows `max-hint` for 2 s in the description area (production tooltip). Arrow Up / Down, Home / End; wheel blurs the field.
+- `unit` / `formatValue` show a count text ("2 ks", "3 noci") over the field while it isn't focused, also as `aria-valuetext`. `disabled` dims the whole counter to 50 %. `stepUp()` / `stepDown()`, `valueAsNumber`, host `at-min` / `at-max`.
+- Form-associated, label / description / error like Input. Stories *Components → Inputs → Stepper*; `stepper.figma.ts` passes `pnpm figma:parse`; differences from production in `docs/ai-prompts/components/stepper.md`. Figma: `stepper` component set on 📁 Inputs with a docs card and a Storybook dev resource.
+
+#### Tokens
+
+- **New** `--stepper-height`: `var(--pixel-px-40)`; `--stepper-button-width`: `var(--pixel-px-44)`.
+- **New** `--stepper-button-border`: `var(--color-border)`, dark `var(--color-border-subtle)`.
+- **New** `--stepper-button-surface`: `var(--color-interaction-secondary-surface)`; `--stepper-button-hover-surface`: `var(--color-interaction-secondary-hover-surface)`; `--stepper-button-accent`: `var(--color-text-accent-link)`.
+- **New** `--stepper-button-font-size`: `var(--typography-size-xl)`; `--stepper-button-font-weight`: `var(--typography-weight-bold)`.
+- **New** `--stepper-button-disabled-surface`: `var(--color-grey-95)`, dark `var(--color-background)`; `--stepper-button-disabled-accent`: `var(--color-grey-80)`, dark `var(--color-grey-70)`.
+- **New** `--stepper-input-width`: `80px`; `--stepper-input-wide-width`: `142px`; `--stepper-input-one-line-width`: `var(--pixel-px-48)`; `--stepper-one-line-max-width`: `360px`; `--stepper-disabled-opacity`: `0.5`.
 
 ## 2026-12-15
 
