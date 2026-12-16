@@ -27,6 +27,7 @@ Individual UI elements with props and variants.
 - [Checkbox](./components/checkbox.md) - Binary selection input with checked / unchecked states and hover
 - [Input](./components/input.md) - Text field (text, email, tel, url, number, search, date, time) with the shared field anatomy: label, description, inline error; production skin, sizes md / lg
 - [File Upload](./components/file-upload.md) - Production's multiupload dropzone: click / drag-drop, thumbnail grid with per-file progress set by the app, form-associated; never uploads itself
+- [Select](./components/select.md) - Native select with the shared field anatomy: options as `<option>` children, `placeholder` ("Vyberte"), production skin, native OS arrow, sizes md / lg
 - [Radio](./components/radio.md) - Single choice from a short list: `<minis-radio-group>` + `<minis-radio>`, production look, optional settings-list variant
 - [Stepper](./components/stepper.md) - Production's dynamic counter (− number +): min / max with grey at-limit buttons and a max hint, count text ("2 ks"), stacked or one-line
 - [Action Row](./components/action-row.md) - Interactive list row for vertical menus and filters (label · icon · checkbox + optional counter)

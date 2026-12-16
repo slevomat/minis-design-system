@@ -91,7 +91,7 @@ Rules for every session:
 - [x] 2 Radio — `<minis-radio>` + `<minis-radio-group>` (2026-12-16); `variant="list"` (`.settings-form__radios`) kept as a variant (owner, 2026-12-16)
 - [x] 3 File upload — `<minis-file-upload>`, Figma `file upload` (`6923:500`) + docs card (`6923:623`), 2026-12-16
 - [ ] 4 Textarea
-- [ ] 5 Select
+- [x] 5 Select — `<minis-select>` (2026-12-16): native OS arrow (owner), light-DOM options, `placeholder`; Figma `select` set `6929:349` + docs card `6929:1054`
 - [ ] 6 Password
 - [x] 7 Number stepper — `<minis-stepper>` (2026-12-16), `--stepper-*` tokens, Figma `stepper` set `6929:1666` + docs card `6929:1686`; adds `unit` / `formatValue` count text and keyboard steps
 - [ ] 8 Phone
@@ -123,6 +123,10 @@ Rules for every session:
    `<minis-radio>`. Chip radios (`.tags--filter-form`, `.tags--radio`) are pill tags with checked =
    blue-45 fill — a candidate `<minis-tag>` variant. Neither built.
 4. Admin/partner controls (Tom Select, form switch): ever in Mini*S?
+5. **Select arrow: OS arrow or chevron?** **Answer (owner, 2026-12-16, session 5):** the native OS arrow,
+   literally as production (every select except `.time-wrapper`, 2 uses). A consistent chevron is left for the
+   redesign. The Figma `select` set draws a generic arrow as an approximation. `<minis-select>` has no default
+   width (production has no width rule); the phone input (session 8) uses it label-less with `aria-label`.
 
 ## Sources
 
