@@ -32,3 +32,5 @@ export { MinisPromoCard } from './components/promo-card/promo-card.js';
 export type { PromoCardTheme } from './components/promo-card/promo-card.js';
 export { MinisIllustration } from './components/illustration/illustration.js';
 export type { IllustrationName, IllustrationSize, IllustrationCog } from './components/illustration/illustration.js';
+export { MinisFileUpload } from './components/file-upload/file-upload.js';
+export type { FileUploadEntry, FileUploadStatus, FileUploadRejectReason, FileUploadLabels } from './components/file-upload/file-upload.js';

@@ -578,6 +578,25 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
+      <!-- 2026-12-16 (file upload) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-16" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-16</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-16">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">File Upload — new <code>&lt;minis-file-upload&gt;</code></h3>
+      <ul>
+        <li>Production's multiupload dropzone: dashed frame, hover tint, dashed focus outline, drag-over frame, thumbnail grid (3 / 4 / 6 per row by its own width) with a progress overlay and a remove button per file.</li>
+        <li>Click or drop, <code>accept</code>, <code>multiple</code>, <code>max-files</code>, <code>max-size</code>, duplicates; events <code>files-added</code>, <code>file-rejected</code>, <code>file-removed</code>, <code>change</code>. It never uploads — the app calls <code>setProgress()</code>, <code>setDone()</code>, <code>setError()</code>.</li>
+        <li>Form-associated: submits the files under <code>name</code>, resets with the form, supports <code>required</code>.</li>
+        <li>Production look on Mini*S semantic tokens, no new tokens; differences listed in <code>docs/ai-prompts/components/file-upload.md</code>. Figma: <code>file upload</code> on <code>📁 Inputs</code> with a docs card.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
       <!-- 2026-12-15 (minis 0.3.4: coach reminds to update Figma docs cards) -->
       <div class="cl-heading">
         <h2 id="2026-12-15" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-15</h2>

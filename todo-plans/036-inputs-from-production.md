@@ -87,7 +87,7 @@ Rules for every session:
 
 - [ ] 1 Text input + field anatomy
 - [ ] 2 Radio
-- [ ] 3 File upload
+- [x] 3 File upload — `<minis-file-upload>`, Figma `file upload` (`6923:500`) + docs card (`6923:623`), 2026-12-16
 - [ ] 4 Textarea
 - [ ] 5 Select
 - [ ] 6 Password
