@@ -93,7 +93,7 @@ Rules for every session:
 - [ ] 4 Textarea
 - [ ] 5 Select
 - [ ] 6 Password
-- [ ] 7 Number stepper
+- [x] 7 Number stepper — `<minis-stepper>` (2026-12-16), `--stepper-*` tokens, Figma `stepper` set `6929:1666` + docs card `6929:1686`; adds `unit` / `formatValue` count text and keyboard steps
 - [ ] 8 Phone
 - [ ] 9 Date picker + range
 - [ ] 10 Autocomplete + search

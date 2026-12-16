@@ -65,6 +65,25 @@ Production's form radio (plan 036, session 2), production look on Mini*S tokens.
 - Plugin README version table: row for 0.3.8.
 - Version `0.3.7` → `0.3.8`.
 
+
+### Stepper — new `<minis-stepper>` (plan 036, session 7)
+
+Production's dynamic counter (`_dynamic-counter.styl`, `Product/_dynamicCounter.latte`, `js/input/dynamic-counter.ts`) as a `MinisFormField` subclass, production look on Mini*S tokens.
+
+- − number + : buttons 44 × 40 px, only the outer corners rounded (8 px), bold 20 px link-coloured glyphs; field 80 px, radius 0, no shadow or glow. `input-width` = `narrow` (44) | `default` (80) | `wide` (142); `layout` = `stacked` | `one-line` (label beside, 48 px field, max 360 px).
+- `min` / `max` / `step`: typing is clamped on commit, non-numbers revert, Escape reverts. At a limit the button turns grey (`aria-disabled`) but stays clickable; + at `max` shows `max-hint` for 2 s in the description area (production tooltip). Arrow Up / Down, Home / End; wheel blurs the field.
+- `unit` / `formatValue` show a count text ("2 ks", "3 noci") over the field while it isn't focused, also as `aria-valuetext`. `disabled` dims the whole counter to 50 %. `stepUp()` / `stepDown()`, `valueAsNumber`, host `at-min` / `at-max`.
+- Form-associated, label / description / error like Input. Stories *Components → Inputs → Stepper*; `stepper.figma.ts` passes `pnpm figma:parse`; differences from production in `docs/ai-prompts/components/stepper.md`. Figma: `stepper` component set on 📁 Inputs with a docs card and a Storybook dev resource.
+
+#### Tokens
+
+- **New** `--stepper-height`: `var(--pixel-px-40)`; `--stepper-button-width`: `var(--pixel-px-44)`.
+- **New** `--stepper-button-border`: `var(--color-border)`, dark `var(--color-border-subtle)`.
+- **New** `--stepper-button-surface`: `var(--color-interaction-secondary-surface)`; `--stepper-button-hover-surface`: `var(--color-interaction-secondary-hover-surface)`; `--stepper-button-accent`: `var(--color-text-accent-link)`.
+- **New** `--stepper-button-font-size`: `var(--typography-size-xl)`; `--stepper-button-font-weight`: `var(--typography-weight-bold)`.
+- **New** `--stepper-button-disabled-surface`: `var(--color-grey-95)`, dark `var(--color-background)`; `--stepper-button-disabled-accent`: `var(--color-grey-80)`, dark `var(--color-grey-70)`.
+- **New** `--stepper-input-width`: `80px`; `--stepper-input-wide-width`: `142px`; `--stepper-input-one-line-width`: `var(--pixel-px-48)`; `--stepper-one-line-max-width`: `360px`; `--stepper-disabled-opacity`: `0.5`.
+
 ## 2026-12-15
 
 ### Breadcrumbs — new `<minis-breadcrumbs>` + `<minis-breadcrumbs-item>`
