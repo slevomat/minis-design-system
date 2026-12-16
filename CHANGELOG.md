@@ -9,6 +9,25 @@ All notable changes to this project will be documented in this file.
 - Figma `Navigation-item` (`3470:607`), `State=default` (both variants): the underline stroke is now `Color/core/transparent` (was `Color/white-a/white-a5`, a faint line in dark mode). Production's `.horizontal-nav__link` and `.navigation__link` have `border-bottom 3px solid transparent`; `<minis-navigation-item>` was already transparent, so code is unchanged. Navigation docs card has a 16 Dec 2026 changelog row.
 - Idle text stays `Color/Text/primary` / `--color-text-primary` (#f1f3f5 in dark), which is production's own semantic `$color-dark-text-primary`. Production's nav links and body text hardcode `light-dark(#000, $color-grey-90)` (#e3e4e6) instead; that is noted for production, not copied.
 
+### Search — new `<minis-search>` (plan 036, session 10a)
+
+One search field for production's three (header `.header-search__form`, error page `.search__form`, filters `.autocomplete--filters`). Owner's choices (2026-12-16): the base input skin, and with submit the magnifier moves right into the button.
+
+- Subclass of `MinisFormField` on the `<minis-input>` skin: `size` = `md` | `lg`, hover, focus, error, disabled, readonly, `loading`; native `<input type="search">` without its own decorations.
+- Leading magnifier in link colour (filters); a clear button once there is a value, Escape clears too (`clear` + `input` events).
+- `submit-label` adds a submit button with the magnifier, blue with a white icon while the field has focus (error page `--active`). Enter and the button fire a cancelable `search` event (`detail.value`) and submit the surrounding form.
+- The label is visually hidden by default and still names the field for screen readers; `label-visible` shows it. Width 100 % of its column.
+- A `results` slot / part is reserved for `<minis-autocomplete>` (session 10b). Differences from production in `docs/ai-prompts/components/search.md`.
+- Stories *Components → Inputs → Search*; `search.figma.ts` passes `pnpm figma:parse`. Figma: `search` component set on 📁 Inputs with a docs card and a Storybook dev resource.
+
+#### Tokens
+
+- **New** `--search-width`: `100%`.
+- **New** `--search-icon`: `var(--color-text-accent-link)`; `--search-icon-inset`: `var(--linear-sp-linear-3)`, `var(--pixel-px-10)` from 1008 px.
+- **New** `--search-padding-start`: `var(--pixel-px-32)`; `--search-padding-start-plain`: `var(--linear-sp-linear-3)`.
+- **New** `--search-clear-icon`: `var(--color-text-secondary)`; `--search-clear-icon-hover`: `var(--color-text-primary)`.
+- **New** `--search-submit-active-surface`: `var(--color-interaction-primary-surface)`; `--search-submit-active-icon`: `var(--color-interaction-primary-accent)`.
+
 ### Input — new `<minis-input>` and the shared field anatomy (plan 036, session 1)
 
 Production's text field (`_base.styl:259-507`) as a Mini*S component, production look on Mini*S tokens.

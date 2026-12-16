@@ -593,6 +593,15 @@ const changelogHTML = `
         <li>Idle text stays <code>--color-text-primary</code> (#f1f3f5 in dark), production's own semantic token; production's nav links hardcode grey-90 (#e3e4e6) instead.</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Search — new <code>&lt;minis-search&gt;</code></h3>
+      <ul>
+        <li>One search field for production's three (header, error page, filters), on the Input skin: sizes <code>md</code> / <code>lg</code>, hover, focus, error, disabled, <code>loading</code>.</li>
+        <li>Leading magnifier, clear button once there is a value (Escape clears too). <code>submit-label</code> adds a submit button: the magnifier moves into it and turns blue while the field has focus. Enter and the button fire a cancelable <code>search</code> event and submit the form.</li>
+        <li>Label visually hidden by default, still read by screen readers (<code>label-visible</code> shows it). A <code>results</code> slot is reserved for the autocomplete.</li>
+        <li>New story <em>Components → Inputs → Search</em>; Figma <code>search</code> on the Inputs page with a docs card.</li>
+        <li><strong>Tokens:</strong> new <code>--search-width</code> (100%), <code>--search-icon</code> (<code>var(--color-text-accent-link)</code>), <code>--search-icon-inset</code> (12px, 10px from 1008px), <code>--search-padding-start</code> (32px), <code>--search-padding-start-plain</code> (12px), <code>--search-clear-icon</code> (<code>var(--color-text-secondary)</code>), <code>--search-clear-icon-hover</code> (<code>var(--color-text-primary)</code>), <code>--search-submit-active-surface</code> (<code>var(--color-interaction-primary-surface)</code>), <code>--search-submit-active-icon</code> (<code>var(--color-interaction-primary-accent)</code>).</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Input — new <code>&lt;minis-input&gt;</code> and the shared field anatomy</h3>
       <ul>
         <li>Production's text field as a Mini*S component, production look on Mini*S tokens: types text, email, tel, url, number, search, date, time; sizes <code>md</code> (40 → 32 px from 1008 px) and <code>lg</code> (always 40 px, production <code>.input--big</code>).</li>
