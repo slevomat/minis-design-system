@@ -86,7 +86,7 @@ Rules for every session:
 ## Phases
 
 - [ ] 1 Text input + field anatomy
-- [ ] 2 Radio
+- [x] 2 Radio — `<minis-radio>` + `<minis-radio-group>` (2026-12-16); `variant="list"` (`.settings-form__radios`) built as a proposal, owner to confirm
 - [ ] 3 File upload
 - [ ] 4 Textarea
 - [ ] 5 Select
@@ -104,6 +104,11 @@ Rules for every session:
    (no dependency)? Session 9 decides with the owner.
 3. Should the filter-panel controls (`.filter-item__checkbox` icon-font checkbox, chip radios in
    `.tags--filter-form`) become variants of checkbox/radio/tag, or stay production-only?
+   *Findings (session 2, radio):* `.filter-item__radio` is an 18px icon-font glyph (`\e940` / `\e941`,
+   grey-50 / blue-45) inside a row-reversed filter row — used in listing sort (mobile) and the
+   distance filters. It belongs with a filter-row component (like `<minis-action-row>`), not with
+   `<minis-radio>`. Chip radios (`.tags--filter-form`, `.tags--radio`) are pill tags with checked =
+   blue-45 fill — a candidate `<minis-tag>` variant. Neither built.
 4. Admin/partner controls (Tom Select, form switch): ever in Mini*S?
 
 ## Sources

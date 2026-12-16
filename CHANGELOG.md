@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-16
+
+### Radio — new `<minis-radio>` + `<minis-radio-group>`
+
+Production's form radio (plan 036, session 2), production look on Mini*S tokens.
+
+- `<minis-radio-group>` owns the field: `name`, `value`, `label`, `required` (valueMissing validity), form reset, `<fieldset disabled>` and state restore (ElementInternals, like `<minis-checkbox>`). One Tab stop (the selected option, else the first enabled one); arrow keys move and select, skip disabled options and wrap; Space selects. Fires `change` with `{ value }`. `orientation` = `vertical | horizontal`.
+- `<minis-radio value>` is one option (`role="radio"`), `disabled` per option.
+- Looks like production's native radio (`_base.styl`): 16px circle, thin accent ring and 10px dot, white face in both modes (production forces `color-scheme: light`), label 6px right, 16px text and 14px from 1008px. Checked side by side with a native radio in Storybook.
+- `variant="list"` = production's `.settings-form__radios` (saved addresses in the voucher forms): bordered box, 12px rows divided by a separator, selected label bold. Proposed; the owner decides whether it stays.
+- Differences from production are listed in `docs/ai-prompts/components/radio.md`.
+- Stories *Components → Inputs → Radio*; `radio.figma.ts` passes `pnpm figma:parse`.
+- Figma: `radio` (`6923:185`, `Selected` = `Unselected | Selected` × `State` = `Default | Hover | Disabled`, `Label`, `Show label`) and `radio-group` (`6923:219`, `Variant` = `Default | List`) on the Inputs page, with a docs card and Storybook dev resources; new `Radio/*` variables in `.Components` (logged on its changelog card).
+
+#### Tokens
+
+- **New** `--radio-accent`: `var(--color-interaction-primary-surface)`; `--radio-accent-hover`: `var(--color-interaction-primary-hover-surface)`.
+- **New** `--radio-border`: `var(--color-grey-50)`; `--radio-border-hover`: `var(--color-grey-40)` (the native ring, same in both modes).
+- **New** `--radio-surface`: `var(--color-core-white)` (white in dark mode too, as production).
+- **New** `--radio-label`: `var(--color-text-primary)`.
+- **New** `--radio-list-border`: `var(--color-border-subtle)`; `--radio-list-separator`: `var(--color-separator)`; `--radio-list-surface`: `var(--color-surface-primary)`.
+
 ## 2026-12-15
 
 ### Breadcrumbs — new `<minis-breadcrumbs>` + `<minis-breadcrumbs-item>`
