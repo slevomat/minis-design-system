@@ -1,0 +1,188 @@
+import { css } from 'lit';
+
+/**
+ * Shared field anatomy + text-field skin.
+ *
+ * Every text-like Mini*S control (<minis-input> now; textarea, select,
+ * stepper, password… later) adds these styles and renders through
+ * `MinisFormField.renderField()`. The control element itself carries the
+ * class `control`.
+ *
+ * Production source: slevomat app/stylus/_base.styl:259-507 (label, base skin,
+ * states, .inline-error-message, ::placeholder). Every value is a Mini*S token;
+ * see docs/ai-prompts/components/input.md → "Differences from production".
+ */
+export const fieldStyles = css`
+  :host {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: top;
+    box-sizing: border-box;
+    width: var(--input-width, 220px);
+    max-width: 100%;
+    font-family: var(--typography-font-family-sans);
+    color: var(--input-value);
+  }
+
+  :host([hidden]) {
+    display: none;
+  }
+
+  /* ---- Label ------------------------------------------------------------ */
+
+  .label {
+    display: block;
+    margin: 0 0 var(--input-label-gap, 6px);
+    font-size: var(--input-label-font-size);
+    line-height: var(--input-label-line-height);
+    font-weight: var(--input-label-font-weight);
+    color: var(--input-label);
+    cursor: pointer;
+  }
+
+  /* ---- Control (text-field skin) ---------------------------------------- */
+
+  .control {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: var(--input-height);
+    margin: 0;
+    padding: 0 var(--input-padding-x);
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-border-radius);
+    background-color: var(--input-surface);
+    box-shadow: var(--input-shadow);
+    color: var(--input-value);
+    color-scheme: var(--input-color-scheme, light);
+    font: inherit;
+    font-size: var(--input-font-size);
+    outline: 0;
+    transition: border-color 0.1s ease;
+  }
+
+  :host([size='lg']) .control {
+    height: var(--input-lg-height);
+    font-size: var(--input-lg-font-size);
+  }
+
+  .control::placeholder {
+    color: var(--input-placeholder);
+    font-weight: var(--typography-weight-regular);
+    font-style: italic;            /* production global ::placeholder — flagged for the redesign */
+    font-size: 0.92em;
+    letter-spacing: var(--typography-spacing-n1);
+    opacity: 1;
+  }
+
+  /* Hover — only on devices that can hover (production +hover() mixin) */
+  @media (hover: hover) {
+    .control:hover:not(:disabled):not([readonly]):not(:focus) {
+      border-color: var(--input-field-border-hover);
+      box-shadow: none;
+    }
+  }
+
+  /* Invalid — :user-invalid-like (host [invalid] is set by MinisFormField) */
+  :host([invalid]) .control:not(:focus),
+  :host([invalid]) .control:hover:not(:disabled):not([readonly]):not(:focus) {
+    border-color: var(--input-border-invalid);
+    box-shadow: var(--input-invalid-shadow);
+  }
+
+  /* Focus — blue border + glow; wins over hover (production lets hover win, see
+     the AI doc) and over native invalid like production, but an explicit error
+     message keeps it red (production .with-inline-error). */
+  .control:focus {
+    border-color: var(--input-border-focus);
+    box-shadow: var(--input-focus-shadow);
+  }
+
+  :host([has-error]) .control:focus {
+    border-color: var(--input-border-invalid);
+    box-shadow: var(--input-invalid-shadow);
+  }
+
+  /* Disabled + readonly */
+  .control:disabled,
+  .control[readonly] {
+    opacity: var(--input-disabled-opacity);
+    cursor: default;
+  }
+
+  /* Loading — production .s-loading: three-dot loader at 96% */
+  .control-wrap {
+    position: relative;
+    display: block;
+  }
+
+  :host([loading]) .control {
+    padding-right: calc(var(--input-padding-x) * 2 + 24px);
+  }
+
+  .loader {
+    position: absolute;
+    top: 50%;
+    right: var(--input-padding-x);
+    display: none;
+    gap: 3px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  :host([loading]) .loader {
+    display: inline-flex;
+  }
+
+  .loader span {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--border-radius-full);
+    background: var(--input-loader-color);
+    opacity: 0;
+    animation: minis-field-dot 1s infinite;
+  }
+
+  .loader span:nth-child(2) { animation-delay: 0.1s; }
+  .loader span:nth-child(3) { animation-delay: 0.2s; }
+
+  @keyframes minis-field-dot {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loader span {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
+  /* ---- Description (help text) ------------------------------------------ */
+
+  .description {
+    display: block;
+    margin: var(--input-gap, 4px) 0 0;
+    font-size: var(--input-description-font-size);
+    line-height: var(--typography-line-height-150);
+    color: var(--input-description-text);
+  }
+
+  /* ---- Inline error message (production .inline-error-message) ---------- */
+
+  .error-message {
+    display: block;
+    margin: var(--input-gap, 4px) 0 0;
+    padding: var(--input-error-message-padding-y) var(--input-error-message-padding-x);
+    border-radius: var(--input-error-message-border-radius);
+    background-color: var(--input-error-message-surface);
+    color: var(--input-error-message-text);
+    font-size: var(--input-error-message-font-size);
+    line-height: var(--input-error-message-line-height);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+`;
