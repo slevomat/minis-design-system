@@ -9,7 +9,7 @@ and update this file.
 | Node | ID | Notes |
 |---|---|---|
 | `Docs card — template` | `6119:153` | **Clone this stack.** An auto-layout wrapper, no fill, gap `gap-stack`. Children: card `main` (`6113:142`, sections `header`, `overview`, `usage`, `construction`, `examples`, `status`) and cards `changelog`, `roadmap`, `dev-notes`, each wrapping one `content` frame |
-| `.link` | `3403:2913` | Storybook pill (label: `.docs/pill`). Always use the template's pill (`6113:150`, says `Storybook`). The URL is the label text's `hyperlink`; set it every time (see SKILL.md → "Storybook link") |
+| `.link` | set `6924:363` | Link pill (label: `.docs/pill`), `Type` = `Storybook` (`3403:2913`) \| `TODO` (`6924:354`, GitHub mark, links a todo plan). Always use the template's pill (`6113:150`, says `Storybook`). The URL is the label text's `hyperlink`; set it every time (see SKILL.md → "Storybook link", "TODO link") |
 | `.badge` | `169:5318` | `type` = `info · warning · black`. WIP = warning |
 | `.message` | `160:2967` | Callout box. `type` = `info · warning`, `Size` = `large · small` |
 
@@ -89,6 +89,7 @@ const card = tpl.clone();
 page.appendChild(card);
 card.name = '<Component> docs';
 card.x = /* left of the component, 120 px gap */; card.y = /* aligned to the page's top content */;
+// Card and component both sit straight on the page — never wrap them in a SECTION (see SKILL.md → "Placement")
 const main = card.children.find(c => c.name === 'main');
 // header…status live in `main`; changelog/roadmap/dev-notes are sibling cards, each holding `content`
 const sec = name => main.children.find(c => c.name === name) || card.children.find(c => c.name === name)?.children.find(c => c.name === 'content');
