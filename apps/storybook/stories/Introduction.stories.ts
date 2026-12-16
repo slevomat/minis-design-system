@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-16 -->
+      <!-- 2026-12-16 (input, file upload, radio) -->
       <div class="cl-heading">
         <h2 id="2026-12-16" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-16</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-16">
@@ -586,6 +586,24 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Input — new <code>&lt;minis-input&gt;</code> and the shared field anatomy</h3>
+      <ul>
+        <li>Production's text field as a Mini*S component, production look on Mini*S tokens: types text, email, tel, url, number, search, date, time; sizes <code>md</code> (40 → 32 px from 1008 px) and <code>lg</code> (always 40 px, production <code>.input--big</code>).</li>
+        <li>States hover, focus (blue + glow), invalid (red + glow, like <code>:user-invalid</code>), disabled, readonly and <code>loading</code>.</li>
+        <li>Field anatomy: <code>label</code>, <code>description</code>, <code>error</code> (production <code>.inline-error-message</code>), each with a slot — from the base class <code>MinisFormField</code> that textarea, select, password, stepper and phone will reuse.</li>
+        <li>Form-associated: value, name, reset, <code>&lt;fieldset disabled&gt;</code>, native validity mirrored.</li>
+        <li>New story <em>Components → Inputs → Input</em>; Figma <code>input</code> component set with a docs card. <code>checkbox.figma.ts</code> added.</li>
+        <li><strong>Tokens:</strong> new <code>--input-field-border-hover</code> (<code>var(--color-border-strong)</code>), <code>--input-border-focus</code>, <code>--input-shadow</code> (none in dark), <code>--input-focus-shadow</code>, <code>--input-invalid-shadow</code>, <code>--input-border-radius</code>, <code>--input-padding-x</code>, <code>--input-width</code> (220px), <code>--input-height</code> / <code>--input-font-size</code> (40 / 16, 32 / 14 from 1008px), <code>--input-lg-height</code>, <code>--input-lg-font-size</code>, <code>--input-disabled-opacity</code>, <code>--input-loader-color</code>, <code>--input-gap</code>, <code>--input-label-gap</code>, <code>--input-color-scheme</code>, <code>--input-label-*</code>, <code>--input-description-*</code>, <code>--input-error-message-*</code> (surface <code>var(--color-feedback-error-light)</code>, dark <code>var(--color-red-10)</code>).</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">File Upload — new <code>&lt;minis-file-upload&gt;</code></h3>
+      <ul>
+        <li>Production's multiupload dropzone: dashed frame, hover tint, dashed focus outline, drag-over frame, thumbnail grid (3 / 4 / 6 per row by its own width) with a progress overlay and a remove button per file.</li>
+        <li>Click or drop, <code>accept</code>, <code>multiple</code>, <code>max-files</code>, <code>max-size</code>, duplicates; events <code>files-added</code>, <code>file-rejected</code>, <code>file-removed</code>, <code>change</code>. It never uploads — the app calls <code>setProgress()</code>, <code>setDone()</code>, <code>setError()</code>.</li>
+        <li>Form-associated: submits the files under <code>name</code>, resets with the form, supports <code>required</code>.</li>
+        <li>Production look on Mini*S semantic tokens, no new tokens; differences listed in <code>docs/ai-prompts/components/file-upload.md</code>. Figma: <code>file upload</code> on <code>📁 Inputs</code> with a docs card.</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Radio — new <code>&lt;minis-radio&gt;</code> + <code>&lt;minis-radio-group&gt;</code></h3>
       <ul>

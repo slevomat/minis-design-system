@@ -125,8 +125,9 @@ are split by divider lines. The follow-up cards have no divider, because the car
 job. Order is fixed:
 
 1. **header**: `.link` pill, **always labelled `Storybook`** and hyperlinked to the closest
-   Storybook page (see "Storybook link" below). Then the title in `.docs/heading-1` and the
-   description in `.docs/description`.
+   Storybook page (see "Storybook link" below). When a todo plan covers the component, a `pills`
+   row instead: Storybook pill, then a `Type=TODO` pill (see "TODO link"). Then the title in
+   `.docs/heading-1` and the description in `.docs/description`.
 2. **overview**: label FUNCTIONALITY OVERVIEW. 2–4 columns, each a `.docs/column-title` + a
    bulleted `.docs/small` list (Variants, Size, States, Breakpoint, Other). Use the Figma property
    names and values exactly (`sm | md | lg`, not "small"). If one component set has sub-parts,
@@ -161,6 +162,27 @@ easiest mistake to make here.
 - **Set the link** with `textNode.hyperlink = {type:'URL', value:url}`.
 - **The label is always `Storybook`.** The template's pill already says it. If a card has an old
   `Docs` or `Component` pill, replace it with a clone of the template's pill.
+
+### TODO link
+
+When a todo plan in `todo-plans/` covers the component (it's being built, redesigned or extended
+under that plan), link the plan next to the Storybook pill, never by wrapping or naming canvas nodes
+after it.
+
+- Put the pills in a horizontal auto-layout frame `pills` (first child of `header`, no fill, gap bound
+  to `docs/dimensioning/gap-stack`): the Storybook pill, then an instance of `.link` `Type=TODO`.
+- URL on the TODO label's text: `https://github.com/slevomat/minis-design-system/blob/master/todo-plans/<NNN-kebab-title>.md`.
+  Label: `TODO #<NNN>`, the plan's three-digit number (`TODO #036`). Set it with the label's fonts
+  loaded and put the hyperlink back after changing the characters. One pill per plan.
+- When the plan is `done` or `abandoned`, remove the TODO pill (and log it in the card's changelog if
+  the component changed).
+
+### Placement
+
+Component sets and their docs cards sit **directly on the page**, side by side (card to the left,
+120 px gap), never inside a Figma **section**: a section changes how Figma groups and lists
+components in the assets panel and library, so component pages keep every component alone at the
+top level. Don't add a section to tie a component to a plan or session — use the TODO link.
 
 Labels vs. titles: **fixed** sections (Functionality overview, Changelog, Roadmap, Dev notes)
 use `.docs/section-label`, which uppercases on its own, so type them in sentence case. **Content**

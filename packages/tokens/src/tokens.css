@@ -995,6 +995,43 @@
   --input-placeholder: var(--color-text-secondary);
   --input-surface: var(--color-surface-primary);
   --input-value: var(--color-text-primary);
+
+  /* Input — text field skin (<minis-input> and every later text-like control).
+     Production look (_base.styl:283-507) bound to Mini*S tokens; differences in
+     docs/ai-prompts/components/input.md → "Differences from production".
+     --input-border-hover above stays the blue selection-control hover (checkbox);
+     text fields darken on hover instead, with --input-field-border-hover. */
+  --input-field-border-hover: var(--color-border-strong);    /* production grey-50 / grey-90 */
+  --input-border-focus: var(--color-border-focus);           /* blue-65 #00b2e5, both modes */
+  --input-shadow: inset 1px 2px 4px 0px var(--color-black-a-black-a10); /* production shadow-inset(); none in dark */
+  --input-focus-shadow: 0px 0px 4px 0px color-mix(in srgb, var(--input-border-focus) 60%, transparent);   /* production shadow-glow() */
+  --input-invalid-shadow: 0px 0px 4px 0px color-mix(in srgb, var(--input-border-invalid) 60%, transparent);
+  --input-border-radius: var(--border-radius-md);            /* 8px */
+  --input-padding-x: var(--linear-sp-linear-2);              /* 8px */
+  --input-width: 220px;                                      /* production default field width */
+  --input-height: var(--pixel-px-40);                        /* size md: 40px, 32px from 1008px (override below) */
+  --input-font-size: var(--typography-size-md);              /* size md: 16px, 14px from 1008px */
+  --input-lg-height: var(--pixel-px-40);                     /* size lg (production .input--big): always 40px */
+  --input-lg-font-size: var(--typography-size-md);           /* always 16px */
+  --input-disabled-opacity: 0.6;                             /* disabled + readonly */
+  --input-loader-color: var(--color-border-focus);           /* production three-dot loader #00b2e5 */
+  --input-gap: var(--linear-sp-linear-1);                    /* control → description / error message: 4px (production margin 4px 0) */
+  --input-label-gap: var(--pixel-px-6);                      /* label → control: 6px (production styleguide "distance 6") */
+  --input-color-scheme: light;                               /* native date/time/search widgets follow data-mode */
+
+  /* Field anatomy — label, description, inline error message */
+  --input-label-font-size: var(--typography-size-sm);        /* production typo-caption-sm typo-bold: 14 / 150% / 700 */
+  --input-label-line-height: var(--typography-line-height-150);
+  --input-label-font-weight: var(--typography-weight-bold);
+  --input-description-text: var(--color-text-secondary);
+  --input-description-font-size: var(--typography-size-xs);  /* 12px — production <small> */
+  --input-error-message-surface: var(--color-feedback-error-light); /* production .inline-error-message: red-95 #ffefec */
+  --input-error-message-text: var(--color-text-primary);
+  --input-error-message-font-size: var(--typography-size-sm);
+  --input-error-message-line-height: var(--typography-line-height-130); /* production 18px at 14px */
+  --input-error-message-padding-y: var(--linear-sp-linear-1); /* 4px */
+  --input-error-message-padding-x: var(--linear-sp-linear-2); /* 8px */
+  --input-error-message-border-radius: var(--border-radius-md);
 }
 
 /* ========================================
@@ -1013,6 +1050,9 @@
 [data-mode="dark"] {
   --breadcrumbs-text: var(--color-grey-90);
   --breadcrumbs-separator: var(--color-grey-70);
+  --input-shadow: none; /* production drops the inset shadow in dark */
+  --input-color-scheme: dark;
+  --input-error-message-surface: var(--color-red-10); /* #4f0a0a — nearest to production #260600; feedback-error-light is grey in dark */
 }
 
 /* md tier and up — 768px+ */
@@ -1021,5 +1061,14 @@
     /* Row content box: 24 + 24 padding + 23.94 heading line box ≈ 72px.
        Below this breakpoint: 20 + 20 + 22.08 ≈ 62px. */
     --accordion-padding-y: var(--linear-sp-linear-6); /* 24px */
+  }
+}
+
+/* lg tier and up — 1008px+ (production desktop()) */
+@media (min-width: 1008px) {
+  :root {
+    /* Input size md shrinks on desktop like production; size lg (.input--big) stays 40 / 16. */
+    --input-height: var(--pixel-px-32);
+    --input-font-size: var(--typography-size-sm);
   }
 }
