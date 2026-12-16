@@ -1032,6 +1032,9 @@
   --input-error-message-padding-y: var(--linear-sp-linear-1); /* 4px */
   --input-error-message-padding-x: var(--linear-sp-linear-2); /* 8px */
   --input-error-message-border-radius: var(--border-radius-md);
+
+  /* Select — <minis-select> reuses the --input-* skin; only the disabled option differs */
+  --select-option-disabled-text: var(--color-grey-80);       /* production option[disabled] grey-80 / dark grey-60 */
 }
 
 /* ========================================
@@ -1053,6 +1056,7 @@
   --input-shadow: none; /* production drops the inset shadow in dark */
   --input-color-scheme: dark;
   --input-error-message-surface: var(--color-red-10); /* #4f0a0a — nearest to production #260600; feedback-error-light is grey in dark */
+  --select-option-disabled-text: var(--color-grey-60);
 }
 
 /* md tier and up — 768px+ */
