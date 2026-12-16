@@ -605,6 +605,12 @@ const changelogHTML = `
         <li>Production look on Mini*S semantic tokens, no new tokens; differences listed in <code>docs/ai-prompts/components/file-upload.md</code>. Figma: <code>file upload</code> on <code>📁 Inputs</code> with a docs card.</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.8: docs cards link their todo plan</h3>
+      <ul>
+        <li><code>/minis:figma-docs</code>: next to the Storybook pill, a <code>TODO #NNN</code> pill links the todo plan that covers the component on GitHub.</li>
+        <li><code>/minis:figma-docs</code>: components and docs cards sit directly on the page, never inside a Figma section.</li>
+      </ul>
+
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
       <!-- 2026-12-15 (minis 0.3.4: coach reminds to update Figma docs cards) -->
