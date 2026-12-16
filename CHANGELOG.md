@@ -58,6 +58,19 @@ Production's form radio (plan 036, session 2), production look on Mini*S tokens.
 - **New** `--radio-label`: `var(--color-text-primary)`.
 - **New** `--radio-list-border`: `var(--color-border-subtle)`; `--radio-list-separator`: `var(--color-separator)`; `--radio-list-surface`: `var(--color-surface-primary)`.
 
+### Select — new `<minis-select>` (plan 036, session 5)
+
+Production's native select (`_base.styl:310-319, 390-410, 454-461`) on the shared field anatomy, production look on Mini*S tokens.
+
+- `<minis-select>` subclasses `MinisFormField`: label, description, error, `size` = `md` | `lg` (production `.select--big`), `loading`, `required`, `disabled`, `readonly` (blocked by the component, since a native select ignores it), form association and validity like `<minis-input>`.
+- Options are light-DOM `<option>` / `<optgroup>` children, mirrored into the shadow `<select>` and kept in sync (MutationObserver). `placeholder` adds production's empty first option (`Vyberte` when the attribute is empty); with `required` it blocks submit. Without `value`, the option marked `selected`, else the first one, is chosen — like a native select. Getters `options`, `selectedIndex`, `selectedText`.
+- Native OS arrow, as on every production select except `.time-wrapper` (owner, 2026-12-16). No default width (production has none): a select fits its longest option. Disabled options grey-80 / dark grey-60.
+- Stories *Components → Inputs → Select* (incl. the country-prefix use the phone input will build on); `select.figma.ts` passes `pnpm figma:parse`. Figma: `select` component set (`6929:349`, `Size` × `State` × `Placeholder`, cloned from `input`, same variable bindings) on 📁 Inputs with a docs card (`6929:1054`) and a Storybook dev resource.
+
+#### Tokens
+
+- **New** `--select-option-disabled-text`: `var(--color-grey-80)`, dark `var(--color-grey-60)` (production `option[disabled]`). CSS only — no Figma variable (the option list is native).
+
 ### Plugin — `minis` 0.3.8: docs cards link their todo plan
 
 - **`/minis:figma-docs`**: a card whose component is covered by a todo plan gets a `pills` row in its header — the Storybook pill, then a `TODO #<NNN>` pill (GitHub mark) linking `todo-plans/<NNN-…>.md` on GitHub. The docs-kit `.link` is now a component set, `Type` = `Storybook | TODO` (Figma-only kit). First use: the File upload card → `TODO #036`.
