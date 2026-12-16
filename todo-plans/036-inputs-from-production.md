@@ -90,7 +90,7 @@ Rules for every session:
 - [x] 1 Text input + field anatomy — 2026-12-16: `<minis-input>`, `MinisFormField` + `fieldStyles` (`components/field/`), `--input-*` tokens, Figma `input` set `6923:622` + docs card, `checkbox.figma.ts`
 - [x] 2 Radio — `<minis-radio>` + `<minis-radio-group>` (2026-12-16); `variant="list"` (`.settings-form__radios`) kept as a variant (owner, 2026-12-16)
 - [x] 3 File upload — `<minis-file-upload>`, Figma `file upload` (`6923:500`) + docs card (`6923:623`), 2026-12-16
-- [ ] 4 Textarea
+- [x] 4 Textarea — `<minis-textarea>` (2026-12-16): `autoresize`, counter from `maxlength` (`no-counter`; the counter moved into `MinisFormField`, so `<minis-input counter>` has it too), `--textarea-*` tokens, Figma `textarea` (`6929:1053`) + docs card (`6929:1391`)
 - [x] 5 Select — `<minis-select>` (2026-12-16): native OS arrow (owner), light-DOM options, `placeholder`; Figma `select` set `6929:349` + docs card `6929:1054`
 - [ ] 6 Password
 - [x] 7 Number stepper — `<minis-stepper>` (2026-12-16), `--stepper-*` tokens, Figma `stepper` set `6929:1666` + docs card `6929:1686`; adds `unit` / `formatValue` count text and keyboard steps

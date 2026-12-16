@@ -43,6 +43,26 @@ Production's new multiupload dropzone (`components/_multiupload-new.styl`, KSS `
 - Production look on Mini*S semantic tokens; no new tokens. Accepted differences are listed in `docs/ai-prompts/components/file-upload.md`.
 - Stories *Components → File Upload*; `file-upload.figma.ts` passes `pnpm figma:parse`. Figma: `file upload` component set on `📁 Inputs` with a docs card and a Storybook dev resource.
 
+### Textarea — new `<minis-textarea>` (plan 036, session 4)
+
+Production's `textarea` (`_base.styl:375-404`) on the shared field anatomy, production look on Mini*S tokens.
+
+- `<minis-textarea>` subclasses `MinisFormField`: label, description, inline error, form association, validity, `size` (`md` | `lg`), `loading` work like `<minis-input>`.
+- Production skin: min-height 40 px (32 px from 1008 px), padding 8 px, 22 px lines from 1008 px, `resize: vertical`; `rows` (default 2).
+- `autoresize`: grows with the text and shrinks back, from the `rows` height up to `--textarea-max-height`, then scrolls (production `.js-autoresize-textarea`).
+- Character counter: any `maxlength` shows `n/max` right-aligned on the description row (production `max-length-indicator.ts`), linked via `aria-describedby`; `no-counter` hides it; a longer value set from code turns it red.
+- The counter lives in the shared base `MinisFormField` (new `maxlength`, `counter`, `no-counter`; description row wrapped in a `meta` part), so **`<minis-input>` gets it too**, opt-in with `counter` (codes and phone numbers don't want one). Subclasses choose the default through `counterByDefault`.
+- Stories *Components → Inputs → Textarea*; `textarea.figma.ts` passes `pnpm figma:parse`. Differences from production (mobile line height, counter look, hard limit, autoresize also shrinks) are in `docs/ai-prompts/components/textarea.md`.
+- Figma: `textarea` component set (`6929:1053`, `Size` × `State` × `Counter`) on 📁 Inputs with a docs card and a Storybook dev resource; new `.Components` `Textarea/padding/y`, `Input/counter/gap`, `Input/counter/text`, Layout `textarea/min-height`, and the Figma-only `figma-only/textarea/line-height`, `figma-only/textarea/lg-line-height`.
+
+#### Tokens
+
+- **New** `--textarea-min-height`: `var(--pixel-px-40)`, `var(--pixel-px-32)` from 1008 px; `--textarea-lg-min-height`: `var(--pixel-px-40)`.
+- **New** `--textarea-padding-y`: `var(--linear-sp-linear-2)`.
+- **New** `--textarea-line-height`: `var(--typography-line-height-125)`, `var(--pixel-px-22)` from 1008 px; `--textarea-lg-line-height`: `var(--typography-line-height-125)`.
+- **New** `--textarea-max-height`: `none` (autoresize ceiling).
+- **New** `--input-counter-gap`: `var(--linear-sp-linear-2)`; `--input-counter-text`: `var(--color-text-secondary)`; `--input-counter-over-text`: `var(--color-text-accent-danger)` (shared by every field with a counter).
+
 ### Radio — new `<minis-radio>` + `<minis-radio-group>`
 
 Production's form radio (plan 036, session 2), production look on Mini*S tokens.

@@ -126,6 +126,8 @@ export const FieldAnatomy: Story = {
         <span slot="description">Rich help text with <strong>markup</strong>.</span>
       </minis-input>
       <minis-input aria-label="No visible label" placeholder="No label (aria-label)"></minis-input>
+      <minis-input label="With counter" maxlength="55" counter description="Titulek dárku"></minis-input>
+      <minis-input label="Counter, no description" maxlength="30" counter value="Narozeniny"></minis-input>
     </div>
   `,
 };

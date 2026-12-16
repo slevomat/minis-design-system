@@ -206,7 +206,7 @@ export const stepperStyles = [
       grid-row: 1;
     }
 
-    :host([layout='one-line']) .description,
+    :host([layout='one-line']) .meta,
     :host([layout='one-line']) .error-message,
     :host([layout='one-line']) .hint {
       grid-column: 1 / -1;
