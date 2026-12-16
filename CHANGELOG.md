@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-16
 
+### Input — new `<minis-input>` and the shared field anatomy (plan 036, session 1)
+
+Production's text field (`_base.styl:259-507`) as a Mini*S component, production look on Mini*S tokens.
+
+- `<minis-input>`: `type` = `text | email | tel | url | number | search | date | time`; `size` = `md` (40 px / 16 px, 32 px / 14 px from 1008 px) | `lg` (always 40 px / 16 px, production `.input--big`); states hover, focus (blue border + glow), invalid (red border + glow), disabled, readonly (60 % opacity) and `loading` (three-dot loader, production `.s-loading`). Placeholder italic 0.92 em as production.
+- Field anatomy: `label`, `description` and `error` attributes, each with a slot. The error box is production's `.inline-error-message`. The invalid skin follows `:user-invalid` (after editing or a submit attempt); `error` keeps it red even when focused.
+- Form-associated via `ElementInternals`: submits `value` under `name`, resets, follows `<fieldset disabled>`, mirrors native validity (`required`, `pattern`, `type`…) and reports `error` as a custom validity error. Host `aria-label` is forwarded to the native input.
+- The anatomy and form plumbing live in the base class `MinisFormField` (`components/field/`, exported) and the shared skin `fieldStyles`, so textarea, select, password, stepper and phone reuse them. Why not a `<minis-field>` wrapper: `docs/ai-prompts/components/input.md`.
+- Stories *Components → Inputs → Input*; `input.figma.ts` and the missing `checkbox.figma.ts` pass `pnpm figma:parse`. Differences from production are listed in the AI doc.
+- Figma: `input` component set (`6923:622`, `Size` × `State`, text properties Label / Value / Description / Error) on 📁 Inputs with a docs card and a Storybook dev resource; new `Input/*` variables in `.Components` and responsive `input/height`, `input/font-size` in Layout.
+
+#### Tokens
+
+- **New** `--input-field-border-hover`: `var(--color-border-strong)` (text-field hover; `--input-border-hover` stays the blue checkbox hover).
+- **New** `--input-border-focus`: `var(--color-border-focus)`.
+- **New** `--input-shadow`: `inset 1px 2px 4px 0px var(--color-black-a-black-a10)`, dark `none`.
+- **New** `--input-focus-shadow` / `--input-invalid-shadow`: `0px 0px 4px 0px color-mix(in srgb, var(--input-border-focus | --input-border-invalid) 60%, transparent)`.
+- **New** `--input-border-radius`: `var(--border-radius-md)`; `--input-padding-x`: `var(--linear-sp-linear-2)`; `--input-width`: `220px`; `--input-disabled-opacity`: `0.6`; `--input-loader-color`: `var(--color-border-focus)`; `--input-gap`: `var(--linear-sp-linear-1)`; `--input-label-gap`: `var(--pixel-px-6)`; `--input-color-scheme`: `light`, dark `dark`.
+- **New** `--input-height`: `var(--pixel-px-40)`, `var(--pixel-px-32)` from 1008 px; `--input-font-size`: `var(--typography-size-md)`, `var(--typography-size-sm)` from 1008 px (new `@media (min-width: 1008px)` block after the component `:root`).
+- **New** `--input-lg-height`: `var(--pixel-px-40)`; `--input-lg-font-size`: `var(--typography-size-md)`.
+- **New** `--input-label-font-size`: `var(--typography-size-sm)`; `--input-label-line-height`: `var(--typography-line-height-150)`; `--input-label-font-weight`: `var(--typography-weight-bold)`.
+- **New** `--input-description-text`: `var(--color-text-secondary)`; `--input-description-font-size`: `var(--typography-size-xs)`.
+- **New** `--input-error-message-surface`: `var(--color-feedback-error-light)`, dark `var(--color-red-10)`; `--input-error-message-text`: `var(--color-text-primary)`; `--input-error-message-font-size`: `var(--typography-size-sm)`; `--input-error-message-line-height`: `var(--typography-line-height-130)`; `--input-error-message-padding-y`: `var(--linear-sp-linear-1)`; `--input-error-message-padding-x`: `var(--linear-sp-linear-2)`; `--input-error-message-border-radius`: `var(--border-radius-md)`.
+
 ### File Upload — new `<minis-file-upload>`
 
 Production's new multiupload dropzone (`components/_multiupload-new.styl`, KSS `Selection.multiupload`) as a component — plan 036, session 3.

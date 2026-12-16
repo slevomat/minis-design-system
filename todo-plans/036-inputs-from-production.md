@@ -85,7 +85,7 @@ Rules for every session:
 
 ## Phases
 
-- [ ] 1 Text input + field anatomy
+- [x] 1 Text input + field anatomy — 2026-12-16: `<minis-input>`, `MinisFormField` + `fieldStyles` (`components/field/`), `--input-*` tokens, Figma `input` set `6923:622` + docs card, `checkbox.figma.ts`
 - [ ] 2 Radio
 - [x] 3 File upload — `<minis-file-upload>`, Figma `file upload` (`6923:500`) + docs card (`6923:623`), 2026-12-16
 - [ ] 4 Textarea
@@ -99,7 +99,18 @@ Rules for every session:
 
 ## Open questions
 
-1. Size names `md` / `lg` for default / big — confirm in session 1.
+1. Size names `md` / `lg` for default / big — confirm in session 1. **Answer (session 1, 2026-12-16):**
+   kept `md` (responsive default) and `lg` (production `.input--big`), Figma `Size` = `md | lg` on the
+   `input` set. Nobody asked for a third size; the owner can still rename before the wave-2 controls copy it.
+   In Figma, `md` binds the new **Layout** variables `input/height` / `input/font-size` (40 / 16, 32 / 14
+   from `lg`), so it follows the Layout mode like the CSS.
+1a. **Field anatomy: base class, not a wrapper (session 1, 2026-12-16).** Label, description and error are
+   attributes + slots on each control, rendered by `MinisFormField` (`packages/components/src/components/field/form-field.ts`)
+   with the shared skin `fieldStyles`. A `<minis-field>` wrapper can't work cleanly: `<label for>` and
+   `aria-describedby` don't cross shadow roots, so the label and messages must live next to the native control.
+   Wave-2 sessions subclass `MinisFormField`, render their native control with `class="control"` through
+   `this.renderField()`, and get form association, validity mirroring, `:user-invalid`-like `invalid`,
+   `size`, `loading` and `error` for free. Details: `docs/ai-prompts/components/input.md`.
 2. Datepicker: wrap TheDatepicker (behaviour identical to production) or build a Lit calendar
    (no dependency)? Session 9 decides with the owner.
 3. Should the filter-panel controls (`.filter-item__checkbox` icon-font checkbox, chip radios in
