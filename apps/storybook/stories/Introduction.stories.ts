@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-16 (file upload) -->
+      <!-- 2026-12-16 (input, file upload, radio) -->
       <div class="cl-heading">
         <h2 id="2026-12-16" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-16</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-16">
@@ -603,6 +603,15 @@ const changelogHTML = `
         <li>Click or drop, <code>accept</code>, <code>multiple</code>, <code>max-files</code>, <code>max-size</code>, duplicates; events <code>files-added</code>, <code>file-rejected</code>, <code>file-removed</code>, <code>change</code>. It never uploads — the app calls <code>setProgress()</code>, <code>setDone()</code>, <code>setError()</code>.</li>
         <li>Form-associated: submits the files under <code>name</code>, resets with the form, supports <code>required</code>.</li>
         <li>Production look on Mini*S semantic tokens, no new tokens; differences listed in <code>docs/ai-prompts/components/file-upload.md</code>. Figma: <code>file upload</code> on <code>📁 Inputs</code> with a docs card.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Radio — new <code>&lt;minis-radio&gt;</code> + <code>&lt;minis-radio-group&gt;</code></h3>
+      <ul>
+        <li>Production's form radio, production look on Mini*S tokens. The group owns <code>name</code>, <code>value</code>, <code>label</code>, <code>required</code>, form reset and <code>&lt;fieldset disabled&gt;</code>; one Tab stop, arrow keys move and select (skipping disabled options, wrapping). <code>orientation</code> = <code>vertical | horizontal</code>.</li>
+        <li>Native look: 16px circle, thin accent ring and 10px dot, white face in both modes, label 6px right, 16px text (14px from 1008px).</li>
+        <li><code>variant="list"</code> = production's settings list (bordered rows, separator, bold selected label).</li>
+        <li>New story <em>Components → Inputs → Radio</em>; Figma <code>radio</code> and <code>radio-group</code> on the Inputs page with a docs card.</li>
+        <li><strong>Tokens:</strong> new <code>--radio-accent</code> (<code>var(--color-interaction-primary-surface)</code>), <code>--radio-accent-hover</code> (<code>var(--color-interaction-primary-hover-surface)</code>), <code>--radio-border</code> (<code>var(--color-grey-50)</code>), <code>--radio-border-hover</code> (<code>var(--color-grey-40)</code>), <code>--radio-surface</code> (<code>var(--color-core-white)</code>), <code>--radio-label</code> (<code>var(--color-text-primary)</code>), <code>--radio-list-border</code> (<code>var(--color-border-subtle)</code>), <code>--radio-list-separator</code> (<code>var(--color-separator)</code>), <code>--radio-list-surface</code> (<code>var(--color-surface-primary)</code>).</li>
       </ul>
 
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.8: docs cards link their todo plan</h3>

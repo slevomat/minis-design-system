@@ -37,6 +37,8 @@ selectors in `app/stylus/_base.styl:283-507` (one spec, two sizes). What makes i
    `docs/ai-prompts/components/<name>.md`, both changelogs, the Figma component set on the
    `📁 Inputs` page (`4192:4877`) with its docs card (`/minis-figma-docs`) and the Storybook dev-resource link.
 3. **One child session per control, each in its own worktree.** The owner merges them one by one.
+4. **Radio keeps the settings list** (`.settings-form__radios`) as `<minis-radio-group variant="list">`
+   (asked in session 2).
 
 ## Scope rules (proposed by the planning session — owner may override)
 
@@ -86,7 +88,7 @@ Rules for every session:
 ## Phases
 
 - [x] 1 Text input + field anatomy — 2026-12-16: `<minis-input>`, `MinisFormField` + `fieldStyles` (`components/field/`), `--input-*` tokens, Figma `input` set `6923:622` + docs card, `checkbox.figma.ts`
-- [ ] 2 Radio
+- [x] 2 Radio — `<minis-radio>` + `<minis-radio-group>` (2026-12-16); `variant="list"` (`.settings-form__radios`) kept as a variant (owner, 2026-12-16)
 - [x] 3 File upload — `<minis-file-upload>`, Figma `file upload` (`6923:500`) + docs card (`6923:623`), 2026-12-16
 - [ ] 4 Textarea
 - [ ] 5 Select
@@ -115,6 +117,11 @@ Rules for every session:
    (no dependency)? Session 9 decides with the owner.
 3. Should the filter-panel controls (`.filter-item__checkbox` icon-font checkbox, chip radios in
    `.tags--filter-form`) become variants of checkbox/radio/tag, or stay production-only?
+   *Findings (session 2, radio):* `.filter-item__radio` is an 18px icon-font glyph (`\e940` / `\e941`,
+   grey-50 / blue-45) inside a row-reversed filter row — used in listing sort (mobile) and the
+   distance filters. It belongs with a filter-row component (like `<minis-action-row>`), not with
+   `<minis-radio>`. Chip radios (`.tags--filter-form`, `.tags--radio`) are pill tags with checked =
+   blue-45 fill — a candidate `<minis-tag>` variant. Neither built.
 4. Admin/partner controls (Tom Select, form switch): ever in Mini*S?
 
 ## Sources

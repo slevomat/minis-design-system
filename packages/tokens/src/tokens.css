@@ -970,6 +970,18 @@
   --promo-card-title-text: var(--color-text-primary);
   --promo-card-description-text: var(--color-text-secondary);
 
+  /* Radio — production's native radio (_base.styl): forced color-scheme light, so the
+     face and ring stay light in dark mode; only the accent follows the mode. */
+  --radio-accent: var(--color-interaction-primary-surface);
+  --radio-accent-hover: var(--color-interaction-primary-hover-surface);
+  --radio-border: var(--color-grey-50);
+  --radio-border-hover: var(--color-grey-40);
+  --radio-label: var(--color-text-primary);
+  --radio-list-border: var(--color-border-subtle);
+  --radio-list-separator: var(--color-separator);
+  --radio-list-surface: var(--color-surface-primary);
+  --radio-surface: var(--color-core-white);
+
   /* Effects */
   --effect-background-blur-10: blur(var(--blur-blur-10));
   --effect-elevation: 0px 1px 4px 0px rgba(0, 0, 0, 0.08), 0px 4px 24px 0px rgba(0, 0, 0, 0.08);

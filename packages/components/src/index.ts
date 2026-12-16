@@ -38,3 +38,4 @@ export { MinisFormField } from './components/field/form-field.js';
 export type { FieldSize } from './components/field/form-field.js';
 export { MinisFileUpload } from './components/file-upload/file-upload.js';
 export type { FileUploadEntry, FileUploadStatus, FileUploadRejectReason, FileUploadLabels } from './components/file-upload/file-upload.js';
+export { MinisRadio, MinisRadioGroup } from './components/radio/radio.js';

@@ -415,6 +415,7 @@ Full component references with API tables, token lists, usage examples, and copy
 - `docs/ai-prompts/components/checkbox.md`
 - `docs/ai-prompts/components/input.md` — `<minis-input>` + the shared field anatomy (`MinisFormField` base class) every later form control reuses
 - `docs/ai-prompts/components/file-upload.md` — production's multiupload dropzone; the app uploads, the component shows progress
+- `docs/ai-prompts/components/radio.md`
 - `docs/ai-prompts/components/action-row.md`
 - `docs/ai-prompts/components/badge.md`
 - `docs/ai-prompts/components/accordion.md`
