@@ -192,3 +192,4 @@ repo or the plugin; the Slevomat name and marks are not covered by the MIT licen
 | 0.3.5 | 2026-12-15 | `/minis:app`: a listing with filters gets them on the left (`sidebar-position="left"`), as production |
 | 0.3.6 | 2026-12-15 | `/minis:page-to-figma`: production's `.breadcrumb` maps to the new Figma `breadcrumbs` |
 | 0.3.7 | 2026-12-15 | `/minis:app`: the sidebar side is the vibe app's choice; the production listing layout (filters left) applies only to Slevomat web pages |
+| 0.3.8 | 2026-12-16 | `/minis:figma-docs`: a `TODO #NNN` pill next to the Storybook pill links the component's todo plan on GitHub; components and docs cards never go inside a Figma section |

@@ -614,6 +614,12 @@ const changelogHTML = `
         <li><strong>Tokens:</strong> new <code>--radio-accent</code> (<code>var(--color-interaction-primary-surface)</code>), <code>--radio-accent-hover</code> (<code>var(--color-interaction-primary-hover-surface)</code>), <code>--radio-border</code> (<code>var(--color-grey-50)</code>), <code>--radio-border-hover</code> (<code>var(--color-grey-40)</code>), <code>--radio-surface</code> (<code>var(--color-core-white)</code>), <code>--radio-label</code> (<code>var(--color-text-primary)</code>), <code>--radio-list-border</code> (<code>var(--color-border-subtle)</code>), <code>--radio-list-separator</code> (<code>var(--color-separator)</code>), <code>--radio-list-surface</code> (<code>var(--color-surface-primary)</code>).</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.8: docs cards link their todo plan</h3>
+      <ul>
+        <li><code>/minis:figma-docs</code>: next to the Storybook pill, a <code>TODO #NNN</code> pill links the todo plan that covers the component on GitHub.</li>
+        <li><code>/minis:figma-docs</code>: components and docs cards sit directly on the page, never inside a Figma section.</li>
+      </ul>
+
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
       <!-- 2026-12-15 (minis 0.3.4: coach reminds to update Figma docs cards) -->

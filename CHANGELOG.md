@@ -58,6 +58,13 @@ Production's form radio (plan 036, session 2), production look on Mini*S tokens.
 - **New** `--radio-label`: `var(--color-text-primary)`.
 - **New** `--radio-list-border`: `var(--color-border-subtle)`; `--radio-list-separator`: `var(--color-separator)`; `--radio-list-surface`: `var(--color-surface-primary)`.
 
+### Plugin — `minis` 0.3.8: docs cards link their todo plan
+
+- **`/minis:figma-docs`**: a card whose component is covered by a todo plan gets a `pills` row in its header — the Storybook pill, then a `TODO #<NNN>` pill (GitHub mark) linking `todo-plans/<NNN-…>.md` on GitHub. The docs-kit `.link` is now a component set, `Type` = `Storybook | TODO` (Figma-only kit). First use: the File upload card → `TODO #036`.
+- **`/minis:figma-docs`**: component sets and docs cards sit directly on the page, never inside a Figma section — a section changes how Figma organises the components. The File upload set and card were moved out of theirs.
+- Plugin README version table: row for 0.3.8.
+- Version `0.3.7` → `0.3.8`.
+
 ## 2026-12-15
 
 ### Breadcrumbs — new `<minis-breadcrumbs>` + `<minis-breadcrumbs-item>`
