@@ -37,6 +37,8 @@ selectors in `app/stylus/_base.styl:283-507` (one spec, two sizes). What makes i
    `docs/ai-prompts/components/<name>.md`, both changelogs, the Figma component set on the
    `📁 Inputs` page (`4192:4877`) with its docs card (`/minis-figma-docs`) and the Storybook dev-resource link.
 3. **One child session per control, each in its own worktree.** The owner merges them one by one.
+4. **Radio keeps the settings list** (`.settings-form__radios`) as `<minis-radio-group variant="list">`
+   (asked in session 2).
 
 ## Scope rules (proposed by the planning session — owner may override)
 
@@ -86,7 +88,7 @@ Rules for every session:
 ## Phases
 
 - [ ] 1 Text input + field anatomy
-- [x] 2 Radio — `<minis-radio>` + `<minis-radio-group>` (2026-12-16); `variant="list"` (`.settings-form__radios`) built as a proposal, owner to confirm
+- [x] 2 Radio — `<minis-radio>` + `<minis-radio-group>` (2026-12-16); `variant="list"` (`.settings-form__radios`) kept as a variant (owner, 2026-12-16)
 - [ ] 3 File upload
 - [ ] 4 Textarea
 - [ ] 5 Select

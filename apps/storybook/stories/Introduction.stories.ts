@@ -591,7 +591,7 @@ const changelogHTML = `
       <ul>
         <li>Production's form radio, production look on Mini*S tokens. The group owns <code>name</code>, <code>value</code>, <code>label</code>, <code>required</code>, form reset and <code>&lt;fieldset disabled&gt;</code>; one Tab stop, arrow keys move and select (skipping disabled options, wrapping). <code>orientation</code> = <code>vertical | horizontal</code>.</li>
         <li>Native look: 16px circle, thin accent ring and 10px dot, white face in both modes, label 6px right, 16px text (14px from 1008px).</li>
-        <li><code>variant="list"</code> = production's settings list (bordered rows, separator, bold selected label) — proposed, owner decides.</li>
+        <li><code>variant="list"</code> = production's settings list (bordered rows, separator, bold selected label).</li>
         <li>New story <em>Components → Inputs → Radio</em>; Figma <code>radio</code> and <code>radio-group</code> on the Inputs page with a docs card.</li>
         <li><strong>Tokens:</strong> new <code>--radio-accent</code> (<code>var(--color-interaction-primary-surface)</code>), <code>--radio-accent-hover</code> (<code>var(--color-interaction-primary-hover-surface)</code>), <code>--radio-border</code> (<code>var(--color-grey-50)</code>), <code>--radio-border-hover</code> (<code>var(--color-grey-40)</code>), <code>--radio-surface</code> (<code>var(--color-core-white)</code>), <code>--radio-label</code> (<code>var(--color-text-primary)</code>), <code>--radio-list-border</code> (<code>var(--color-border-subtle)</code>), <code>--radio-list-separator</code> (<code>var(--color-separator)</code>), <code>--radio-list-surface</code> (<code>var(--color-surface-primary)</code>).</li>
       </ul>
