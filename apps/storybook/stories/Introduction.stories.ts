@@ -587,6 +587,12 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Navigation — Figma idle underline is transparent, as production</h3>
+      <ul>
+        <li>Figma <code>Navigation-item</code>, <code>State=default</code>: the underline is now <code>Color/core/transparent</code> (was <code>white-a5</code>, a faint line in dark mode), as production's <code>border-bottom 3px solid transparent</code>. The web component was already transparent.</li>
+        <li>Idle text stays <code>--color-text-primary</code> (#f1f3f5 in dark), production's own semantic token; production's nav links hardcode grey-90 (#e3e4e6) instead.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Input — new <code>&lt;minis-input&gt;</code> and the shared field anatomy</h3>
       <ul>
         <li>Production's text field as a Mini*S component, production look on Mini*S tokens: types text, email, tel, url, number, search, date, time; sizes <code>md</code> (40 → 32 px from 1008 px) and <code>lg</code> (always 40 px, production <code>.input--big</code>).</li>
