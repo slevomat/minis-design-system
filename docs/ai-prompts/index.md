@@ -26,6 +26,7 @@ Individual UI elements with props and variants.
 - [Topbar](./components/topbar.md) - The bar at the top of any Slevomat web page or vibe-coded app; `web` (logo, search, actions) + `vibe-apps` (logo + app name only) variants
 - [Checkbox](./components/checkbox.md) - Binary selection input with checked / unchecked states and hover
 - [Input](./components/input.md) - Text field (text, email, tel, url, number, search, date, time) with the shared field anatomy: label, description, inline error; production skin, sizes md / lg
+- [File Upload](./components/file-upload.md) - Production's multiupload dropzone: click / drag-drop, thumbnail grid with per-file progress set by the app, form-associated; never uploads itself
 - [Action Row](./components/action-row.md) - Interactive list row for vertical menus and filters (label · icon · checkbox + optional counter)
 - [Tile](./components/tile.md) - Vertical icon-based navigation tile for primary shortcuts, typically arranged in a grid
 - [Badge](./components/badge.md) - Decorative scalloped seal badge with a white checkmark; six `color` values (brand, yellow, summer, pink, green, blue)

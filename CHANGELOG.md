@@ -28,6 +28,16 @@ Production's text field (`_base.styl:259-507`) as a Mini*S component, production
 - **New** `--input-description-text`: `var(--color-text-secondary)`; `--input-description-font-size`: `var(--typography-size-xs)`.
 - **New** `--input-error-message-surface`: `var(--color-feedback-error-light)`, dark `var(--color-red-10)`; `--input-error-message-text`: `var(--color-text-primary)`; `--input-error-message-font-size`: `var(--typography-size-sm)`; `--input-error-message-line-height`: `var(--typography-line-height-130)`; `--input-error-message-padding-y`: `var(--linear-sp-linear-1)`; `--input-error-message-padding-x`: `var(--linear-sp-linear-2)`; `--input-error-message-border-radius`: `var(--border-radius-md)`.
 
+### File Upload — new `<minis-file-upload>`
+
+Production's new multiupload dropzone (`components/_multiupload-new.styl`, KSS `Selection.multiupload`) as a component — plan 036, session 3.
+
+- Dashed SVG frame (4px stroke, dash 6/14, radius 8), hover tint, 3px dashed focus outline, drag-over frame and text, padding 16 / 40 (24 / 40 and min-height 240 from 600px of its own width), thumbnail grid (3 / 4 / 6 per row) with a progress overlay and a remove button per file.
+- Client behaviour only: click or drop, `accept`, `multiple`, `max-files`, `max-size`, duplicates; events `files-added`, `file-rejected`, `file-removed`, `change`. **It never uploads** — the app calls `setProgress()`, `setDone()`, `setError()`.
+- Form-associated (ElementInternals): submits every file under `name`, resets with the form, `required` → `valueMissing`, follows `<fieldset disabled>`.
+- Production look on Mini*S semantic tokens; no new tokens. Accepted differences are listed in `docs/ai-prompts/components/file-upload.md`.
+- Stories *Components → File Upload*; `file-upload.figma.ts` passes `pnpm figma:parse`. Figma: `file upload` component set on `📁 Inputs` with a docs card and a Storybook dev resource.
+
 ## 2026-12-15
 
 ### Breadcrumbs — new `<minis-breadcrumbs>` + `<minis-breadcrumbs-item>`

@@ -87,7 +87,7 @@ Rules for every session:
 
 - [x] 1 Text input + field anatomy — 2026-12-16: `<minis-input>`, `MinisFormField` + `fieldStyles` (`components/field/`), `--input-*` tokens, Figma `input` set `6923:622` + docs card, `checkbox.figma.ts`
 - [ ] 2 Radio
-- [ ] 3 File upload
+- [x] 3 File upload — `<minis-file-upload>`, Figma `file upload` (`6923:500`) + docs card (`6923:623`), 2026-12-16
 - [ ] 4 Textarea
 - [ ] 5 Select
 - [ ] 6 Password
