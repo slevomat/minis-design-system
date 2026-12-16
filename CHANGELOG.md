@@ -101,6 +101,13 @@ Production's native select (`_base.styl:310-319, 390-410, 454-461`) on the share
 - The `--textarea-*` tokens reach `tokens.css` with the textarea branch (PR #49); until then `tokens:check --css` warns about `--textarea-min-height` only.
 - Figma binds two of them differently from `tokens.css`, same values: `--input-border-radius` → `--radius-radius-8` (CSS `--border-radius-md`), `--stepper-button-disabled-accent` → `--color-interaction-secondary-border` (CSS grey-80 / dark grey-70 primitives).
 
+### Plugin — `minis` 0.3.9: the docs card template carries the TODO pill
+
+- **`/minis:figma-docs`**: the `Docs card — template` header is now a `pills` row — Storybook, then `TODO #NNN` (both with `REPLACE-ME` URLs). Set the TODO pill when a todo plan covers the component, delete it otherwise; the clone recipe in `kit.md` picks both pills by position.
+- Figma (docs kit, Figma-only): TODO pills added to the cards of every open plan that covers one — #001 (Primitives, Heritage palette), #002 (Deal Card, Promo Card), #030 (Breakpoints, Containers, Production layouts report), #031 (Homepage findings), #034 (Illustrations), #036 (Input, Radio, File upload).
+- Plugin README version table: row for 0.3.9.
+- Version `0.3.8` → `0.3.9`.
+
 ### Plugin — `minis` 0.3.8: docs cards link their todo plan
 
 - **`/minis:figma-docs`**: a card whose component is covered by a todo plan gets a `pills` row in its header — the Storybook pill, then a `TODO #<NNN>` pill (GitHub mark) linking `todo-plans/<NNN-…>.md` on GitHub. The docs-kit `.link` is now a component set, `Type` = `Storybook | TODO` (Figma-only kit). First use: the File upload card → `TODO #036`.

@@ -653,6 +653,12 @@ const changelogHTML = `
         <li>The <code>--textarea-*</code> tokens reach <code>tokens.css</code> with the textarea branch (PR #49); until then <code>tokens:check --css</code> warns about <code>--textarea-min-height</code>.</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.9: the docs card template carries the TODO pill</h3>
+      <ul>
+        <li><code>/minis:figma-docs</code>: the Figma docs card template has a TODO pill next to Storybook — set it when a todo plan covers the component, delete it otherwise.</li>
+        <li>Figma: TODO pills on the cards of every open plan that covers one (#001, #002, #030, #031, #034, #036).</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.8: docs cards link their todo plan</h3>
       <ul>
         <li><code>/minis:figma-docs</code>: next to the Storybook pill, a <code>TODO #NNN</code> pill links the todo plan that covers the component on GitHub.</li>
