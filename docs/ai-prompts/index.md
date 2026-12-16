@@ -29,6 +29,7 @@ Individual UI elements with props and variants.
 - [File Upload](./components/file-upload.md) - Production's multiupload dropzone: click / drag-drop, thumbnail grid with per-file progress set by the app, form-associated; never uploads itself
 - [Select](./components/select.md) - Native select with the shared field anatomy: options as `<option>` children, `placeholder` ("Vyberte"), production skin, native OS arrow, sizes md / lg
 - [Radio](./components/radio.md) - Single choice from a short list: `<minis-radio-group>` + `<minis-radio>`, production look, optional settings-list variant
+- [Stepper](./components/stepper.md) - Production's dynamic counter (− number +): min / max with grey at-limit buttons and a max hint, count text ("2 ks"), stacked or one-line
 - [Action Row](./components/action-row.md) - Interactive list row for vertical menus and filters (label · icon · checkbox + optional counter)
 - [Tile](./components/tile.md) - Vertical icon-based navigation tile for primary shortcuts, typically arranged in a grid
 - [Badge](./components/badge.md) - Decorative scalloped seal badge with a white checkmark; six `color` values (brand, yellow, summer, pink, green, blue)

@@ -629,6 +629,15 @@ const changelogHTML = `
         <li><strong>Tokens:</strong> new <code>--select-option-disabled-text</code> (<code>var(--color-grey-80)</code>, dark <code>var(--color-grey-60)</code>).</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Stepper — new <code>&lt;minis-stepper&gt;</code></h3>
+      <ul>
+        <li>Production's dynamic counter (− number +) on the shared field anatomy: 44 × 40 px buttons with only the outer corners rounded, bold 20px link-coloured glyphs, 80px field (<code>input-width</code> = <code>narrow</code> 44 / <code>wide</code> 142), no shadow or glow.</li>
+        <li><code>min</code> / <code>max</code> / <code>step</code>; the value is clamped on commit, non-numbers revert. At a limit the button turns grey but stays clickable, and + at <code>max</code> shows <code>max-hint</code> for 2 s. Arrow Up / Down, Home / End, Escape.</li>
+        <li><code>unit</code> / <code>formatValue</code> show a count text ("2 ks") while not focused; <code>layout="one-line"</code> puts the label beside it (travel persons); <code>disabled</code> dims the whole counter to 50 %.</li>
+        <li>Form-associated like Input. New story <em>Components → Inputs → Stepper</em>; Figma <code>stepper</code> on the Inputs page with a docs card.</li>
+        <li><strong>Tokens:</strong> new <code>--stepper-height</code> (<code>var(--pixel-px-40)</code>), <code>--stepper-button-width</code> (<code>var(--pixel-px-44)</code>), <code>--stepper-button-border</code> (<code>var(--color-border)</code>, dark <code>var(--color-border-subtle)</code>), <code>--stepper-button-surface</code> / <code>--stepper-button-hover-surface</code> (<code>var(--color-interaction-secondary-surface)</code> / <code>-hover-surface</code>), <code>--stepper-button-accent</code> (<code>var(--color-text-accent-link)</code>), <code>--stepper-button-font-size</code> (<code>var(--typography-size-xl)</code>), <code>--stepper-button-font-weight</code> (<code>var(--typography-weight-bold)</code>), <code>--stepper-button-disabled-surface</code> (<code>var(--color-grey-95)</code>, dark <code>var(--color-background)</code>), <code>--stepper-button-disabled-accent</code> (<code>var(--color-grey-80)</code>, dark <code>var(--color-grey-70)</code>), <code>--stepper-input-width</code> (80px), <code>--stepper-input-wide-width</code> (142px), <code>--stepper-input-one-line-width</code> (<code>var(--pixel-px-48)</code>), <code>--stepper-one-line-max-width</code> (360px), <code>--stepper-disabled-opacity</code> (0.5).</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.8: docs cards link their todo plan</h3>
       <ul>
         <li><code>/minis:figma-docs</code>: next to the Storybook pill, a <code>TODO #NNN</code> pill links the todo plan that covers the component on GitHub.</li>

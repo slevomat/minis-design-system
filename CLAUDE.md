@@ -417,6 +417,7 @@ Full component references with API tables, token lists, usage examples, and copy
 - `docs/ai-prompts/components/file-upload.md` — production's multiupload dropzone; the app uploads, the component shows progress
 - `docs/ai-prompts/components/select.md` — `<minis-select>`, native select on the field anatomy; options as light-DOM `<option>` children (the phone input reuses it)
 - `docs/ai-prompts/components/radio.md`
+- `docs/ai-prompts/components/stepper.md` — production's dynamic counter (− number +), subclass of `MinisFormField`
 - `docs/ai-prompts/components/action-row.md`
 - `docs/ai-prompts/components/badge.md`
 - `docs/ai-prompts/components/accordion.md`
