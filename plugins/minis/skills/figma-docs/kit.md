@@ -9,7 +9,7 @@ and update this file.
 | Node | ID | Notes |
 |---|---|---|
 | `Docs card — template` | `6119:153` | **Clone this stack.** An auto-layout wrapper, no fill, gap `gap-stack`. Children: card `main` (`6113:142`, sections `header`, `overview`, `usage`, `construction`, `examples`, `status`) and cards `changelog`, `roadmap`, `dev-notes`, each wrapping one `content` frame |
-| `.link` | set `6924:363` | Link pill (label: `.docs/pill`), `Type` = `Storybook` (`3403:2913`) \| `TODO` (`6924:354`, GitHub mark, links a todo plan). Always use the template's pill (`6113:150`, says `Storybook`). The URL is the label text's `hyperlink`; set it every time (see SKILL.md → "Storybook link", "TODO link") |
+| `.link` | set `6924:363` | Link pill (label: `.docs/pill`), `Type` = `Storybook` (`3403:2913`) \| `TODO` (`6924:354`, GitHub mark, links a todo plan; label `TODO #<NNN>`). Always use the template's pill (`6113:150`, says `Storybook`). The URL is the label text's `hyperlink`; set it every time (see SKILL.md → "Storybook link", "TODO link") |
 | `.badge` | `169:5318` | `type` = `info · warning · black`. WIP = warning |
 | `.message` | `160:2967` | Callout box. `type` = `info · warning`, `Size` = `large · small` |
 

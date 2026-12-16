@@ -172,7 +172,8 @@ after it.
 - Put the pills in a horizontal auto-layout frame `pills` (first child of `header`, no fill, gap bound
   to `docs/dimensioning/gap-stack`): the Storybook pill, then an instance of `.link` `Type=TODO`.
 - URL on the TODO label's text: `https://github.com/slevomat/minis-design-system/blob/master/todo-plans/<NNN-kebab-title>.md`.
-  The label stays `TODO`; the plan number lives in the URL.
+  Label: `TODO #<NNN>`, the plan's three-digit number (`TODO #036`). Set it with the label's fonts
+  loaded and put the hyperlink back after changing the characters. One pill per plan.
 - When the plan is `done` or `abandoned`, remove the TODO pill (and log it in the card's changelog if
   the component changed).
 
