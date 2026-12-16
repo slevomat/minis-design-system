@@ -1601,6 +1601,18 @@
     "oklch": "0px",
     "heritage": ""
   },
+  "--input-font-size": {
+    "hex": "14px",
+    "rgb": null,
+    "oklch": "var(--typography-size-sm)",
+    "heritage": "Input size md: 16px, 14px from lg (1008px)."
+  },
+  "--input-height": {
+    "hex": "32px",
+    "rgb": null,
+    "oklch": "var(--pixel-px-32)",
+    "heritage": "Input size md: 40px, 32px from lg (1008px) — production desktop()."
+  },
   "--layout-sidebar-width": {
     "hex": "320px",
     "rgb": null,
@@ -1653,6 +1665,12 @@
     "hex": "24px",
     "rgb": null,
     "oklch": "var(--linear-sp-linear-6)",
+    "heritage": ""
+  },
+  "--textarea-min-height": {
+    "hex": "32px",
+    "rgb": null,
+    "oklch": "var(--pixel-px-32)",
     "heritage": ""
   },
   "--typography-body-md-line-height": {
@@ -2399,6 +2417,12 @@
     "oklch": "var(--color-border)",
     "heritage": ""
   },
+  "--input-border-focus": {
+    "hex": "#00b2e5",
+    "rgb": "rgb(0, 178, 229)",
+    "oklch": "var(--color-border-focus)",
+    "heritage": "Focus border + glow colour (glow = 60 % alpha, 4px blur)."
+  },
   "--input-border-hover": {
     "hex": "#00b2e5",
     "rgb": "rgb(0, 178, 229)",
@@ -2411,16 +2435,76 @@
     "oklch": "var(--color-border-invalid)",
     "heritage": ""
   },
+  "--input-border-radius": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--radius-radius-8)",
+    "heritage": ""
+  },
   "--input-border-valid": {
     "hex": "#1aad17",
     "rgb": "rgb(26, 173, 23)",
     "oklch": "var(--color-border-valid)",
     "heritage": ""
   },
+  "--input-description-text": {
+    "hex": "#6b6b70",
+    "rgb": "rgb(107, 107, 112)",
+    "oklch": "var(--color-text-secondary)",
+    "heritage": ""
+  },
+  "--input-error-message-padding-x": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
+    "heritage": ""
+  },
+  "--input-error-message-padding-y": {
+    "hex": "4px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-1)",
+    "heritage": ""
+  },
+  "--input-error-message-surface": {
+    "hex": "#ffefec",
+    "rgb": "rgb(255, 239, 236)",
+    "oklch": "var(--color-feedback-error-light)",
+    "heritage": "Inline error box. tokens.css overrides it to red-10 in dark (feedback-error-light is grey there)."
+  },
+  "--input-error-message-text": {
+    "hex": "#000000",
+    "rgb": "rgb(0, 0, 0)",
+    "oklch": "var(--color-text-primary)",
+    "heritage": ""
+  },
+  "--input-field-border-hover": {
+    "hex": "#616266",
+    "rgb": "rgb(97, 98, 102)",
+    "oklch": "var(--color-border-strong)",
+    "heritage": "Text-field hover border (production grey-50). Input/border/hover stays the blue selection-control hover."
+  },
+  "--input-gap": {
+    "hex": "4px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-1)",
+    "heritage": ""
+  },
   "--input-label": {
     "hex": "#000000",
     "rgb": "rgb(0, 0, 0)",
     "oklch": "var(--color-text-primary)",
+    "heritage": ""
+  },
+  "--input-lg-height": {
+    "hex": "40px",
+    "rgb": null,
+    "oklch": "var(--pixel-px-40)",
+    "heritage": "Size lg (production .input--big): always 40px."
+  },
+  "--input-padding-x": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
     "heritage": ""
   },
   "--input-placeholder": {
@@ -2459,6 +2543,60 @@
     "oklch": "var(--linear-sp-linear-2)",
     "heritage": "Gap between the title and the description."
   },
+  "--radio-accent": {
+    "hex": "#006eb9",
+    "rgb": "rgb(0, 110, 185)",
+    "oklch": "var(--color-interaction-primary-surface)",
+    "heritage": ""
+  },
+  "--radio-accent-hover": {
+    "hex": "#005685",
+    "rgb": "rgb(0, 86, 133)",
+    "oklch": "var(--color-interaction-primary-hover-surface)",
+    "heritage": ""
+  },
+  "--radio-border": {
+    "hex": "#6b6b70",
+    "rgb": "rgb(107, 107, 112)",
+    "oklch": "var(--color-grey-50)",
+    "heritage": ""
+  },
+  "--radio-border-hover": {
+    "hex": "#616266",
+    "rgb": "rgb(97, 98, 102)",
+    "oklch": "var(--color-grey-40)",
+    "heritage": ""
+  },
+  "--radio-label": {
+    "hex": "#000000",
+    "rgb": "rgb(0, 0, 0)",
+    "oklch": "var(--color-text-primary)",
+    "heritage": ""
+  },
+  "--radio-list-border": {
+    "hex": "#e3e4e6",
+    "rgb": "rgb(227, 228, 230)",
+    "oklch": "var(--color-border-subtle)",
+    "heritage": ""
+  },
+  "--radio-list-separator": {
+    "hex": "rgba(0, 0, 0, 0.05)",
+    "rgb": "rgba(0, 0, 0, 0.05)",
+    "oklch": "var(--color-separator)",
+    "heritage": ""
+  },
+  "--radio-list-surface": {
+    "hex": "#ffffff",
+    "rgb": "rgb(255, 255, 255)",
+    "oklch": "var(--color-surface-primary)",
+    "heritage": ""
+  },
+  "--radio-surface": {
+    "hex": "#ffffff",
+    "rgb": "rgb(255, 255, 255)",
+    "oklch": "var(--color-core-white)",
+    "heritage": ""
+  },
   "--separator-color": {
     "hex": "rgba(0, 0, 0, 0.05)",
     "rgb": "rgba(0, 0, 0, 0.05)",
@@ -2469,6 +2607,78 @@
     "hex": "1px",
     "rgb": null,
     "oklch": "var(--border-width-thin)",
+    "heritage": ""
+  },
+  "--stepper-button-accent": {
+    "hex": "#006eb9",
+    "rgb": "rgb(0, 110, 185)",
+    "oklch": "var(--color-text-accent-link)",
+    "heritage": ""
+  },
+  "--stepper-button-border": {
+    "hex": "#cbccce",
+    "rgb": "rgb(203, 204, 206)",
+    "oklch": "var(--color-border)",
+    "heritage": ""
+  },
+  "--stepper-button-disabled-accent": {
+    "hex": "#cbccce",
+    "rgb": "rgb(203, 204, 206)",
+    "oklch": "var(--color-interaction-secondary-border)",
+    "heritage": ""
+  },
+  "--stepper-button-disabled-surface": {
+    "hex": "#f1f3f5",
+    "rgb": "rgb(241, 243, 245)",
+    "oklch": "var(--color-grey-95)",
+    "heritage": ""
+  },
+  "--stepper-button-hover-surface": {
+    "hex": "#e6f7fc",
+    "rgb": "rgb(230, 247, 252)",
+    "oklch": "var(--color-interaction-secondary-hover-surface)",
+    "heritage": ""
+  },
+  "--stepper-button-surface": {
+    "hex": "#ffffff",
+    "rgb": "rgb(255, 255, 255)",
+    "oklch": "var(--color-interaction-secondary-surface)",
+    "heritage": ""
+  },
+  "--stepper-button-width": {
+    "hex": "44px",
+    "rgb": null,
+    "oklch": "var(--pixel-px-44)",
+    "heritage": ""
+  },
+  "--stepper-height": {
+    "hex": "40px",
+    "rgb": null,
+    "oklch": "var(--pixel-px-40)",
+    "heritage": ""
+  },
+  "--stepper-input-one-line-width": {
+    "hex": "48px",
+    "rgb": null,
+    "oklch": "var(--pixel-px-48)",
+    "heritage": ""
+  },
+  "--stepper-input-wide-width": {
+    "hex": "142px",
+    "rgb": null,
+    "oklch": "142px",
+    "heritage": ""
+  },
+  "--stepper-input-width": {
+    "hex": "80px",
+    "rgb": null,
+    "oklch": "80px",
+    "heritage": ""
+  },
+  "--stepper-one-line-max-width": {
+    "hex": "360px",
+    "rgb": null,
+    "oklch": "360px",
     "heritage": ""
   },
   "--tag-_togglestate": {
@@ -2505,6 +2715,24 @@
     "hex": "0px",
     "rgb": null,
     "oklch": "var(--spacing-layout-none)",
+    "heritage": ""
+  },
+  "--textarea-counter-gap": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
+    "heritage": ""
+  },
+  "--textarea-counter-text": {
+    "hex": "#6b6b70",
+    "rgb": "rgb(107, 107, 112)",
+    "oklch": "var(--color-text-secondary)",
+    "heritage": ""
+  },
+  "--textarea-padding-y": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
     "heritage": ""
   },
   "--tile-gap-elements-x": {

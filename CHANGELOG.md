@@ -76,6 +76,12 @@ Production's native select (`_base.styl:310-319, 390-410, 454-461`) on the share
 
 - **New** `--select-option-disabled-text`: `var(--color-grey-80)`, dark `var(--color-grey-60)` (production `option[disabled]`). CSS only — no Figma variable (the option list is native).
 
+### Tokens — Figma re-export with the input variables
+
+- Figma re-export (exporter 1.3.2, 2026-12-16): `tokens.json` / `tokens.rgb.json` now carry the plan 036 input variables — 3 Layout (`--input-height`, `--input-font-size`, `--textarea-min-height`) and 35 Components (`--input-*`, `--radio-*`, `--textarea-*`, `--stepper-*`), all resolving to the values in `tokens.css`. Nothing removed, renamed or re-valued; `tokens:check` passes; the Storybook Tier toolbar shows the 3 new Layout tokens after a restart.
+- The `--textarea-*` tokens reach `tokens.css` with the textarea branch (PR #49); until then `tokens:check --css` warns about `--textarea-min-height` only.
+- Figma binds two of them differently from `tokens.css`, same values: `--input-border-radius` → `--radius-radius-8` (CSS `--border-radius-md`), `--stepper-button-disabled-accent` → `--color-interaction-secondary-border` (CSS grey-80 / dark grey-70 primitives).
+
 ### Plugin — `minis` 0.3.8: docs cards link their todo plan
 
 - **`/minis:figma-docs`**: a card whose component is covered by a todo plan gets a `pills` row in its header — the Storybook pill, then a `TODO #<NNN>` pill (GitHub mark) linking `todo-plans/<NNN-…>.md` on GitHub. The docs-kit `.link` is now a component set, `Type` = `Storybook | TODO` (Figma-only kit). First use: the File upload card → `TODO #036`.

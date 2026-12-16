@@ -638,6 +638,12 @@ const changelogHTML = `
         <li><strong>Tokens:</strong> new <code>--stepper-height</code> (<code>var(--pixel-px-40)</code>), <code>--stepper-button-width</code> (<code>var(--pixel-px-44)</code>), <code>--stepper-button-border</code> (<code>var(--color-border)</code>, dark <code>var(--color-border-subtle)</code>), <code>--stepper-button-surface</code> / <code>--stepper-button-hover-surface</code> (<code>var(--color-interaction-secondary-surface)</code> / <code>-hover-surface</code>), <code>--stepper-button-accent</code> (<code>var(--color-text-accent-link)</code>), <code>--stepper-button-font-size</code> (<code>var(--typography-size-xl)</code>), <code>--stepper-button-font-weight</code> (<code>var(--typography-weight-bold)</code>), <code>--stepper-button-disabled-surface</code> (<code>var(--color-grey-95)</code>, dark <code>var(--color-background)</code>), <code>--stepper-button-disabled-accent</code> (<code>var(--color-grey-80)</code>, dark <code>var(--color-grey-70)</code>), <code>--stepper-input-width</code> (80px), <code>--stepper-input-wide-width</code> (142px), <code>--stepper-input-one-line-width</code> (<code>var(--pixel-px-48)</code>), <code>--stepper-one-line-max-width</code> (360px), <code>--stepper-disabled-opacity</code> (0.5).</li>
       </ul>
 
+      <h3 style="margin-top:1rem">Tokens — Figma re-export with the input variables</h3>
+      <ul>
+        <li>Figma re-export (exporter 1.3.2, 2026-12-16): <code>tokens.json</code> / <code>tokens.rgb.json</code> now carry the plan 036 input variables — 3 Layout (<code>--input-height</code>, <code>--input-font-size</code>, <code>--textarea-min-height</code>) and 35 Components (<code>--input-*</code>, <code>--radio-*</code>, <code>--textarea-*</code>, <code>--stepper-*</code>), all resolving to the values in <code>tokens.css</code>. Nothing removed, renamed or re-valued.</li>
+        <li>The <code>--textarea-*</code> tokens reach <code>tokens.css</code> with the textarea branch (PR #49); until then <code>tokens:check --css</code> warns about <code>--textarea-min-height</code>.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.8: docs cards link their todo plan</h3>
       <ul>
         <li><code>/minis:figma-docs</code>: next to the Storybook pill, a <code>TODO #NNN</code> pill links the todo plan that covers the component on GitHub.</li>
