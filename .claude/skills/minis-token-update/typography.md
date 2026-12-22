@@ -19,11 +19,11 @@ doc first.
 | A **breakpoint** a text style follows | Layout mode values | the `@media (min-width)` block | Yes | `layout` re-valued |
 
 Letter-spacing names are the percentage: leading `-` → `n`, `.` or `,` → `_` (`-0,3%` →
-`--typography-spacing-n0_3` = `-0.003em`). The set is exactly `{n2, n1, n0_3, 0, 3}`; a change to it
+`--typography-spacing-n0_3` = `-0.003em`). The set is exactly `{n2, n1, n0_3, 0, 1}`; a change to it
 is announced in step 0 and passed to `pnpm tokens:check --spacing-set …`.
 
 Heading/xl and Heading/2xl have no line-height token on purpose (`normal` / `auto` agree).
-Brand lg/xl keep a typed percentage and are "not generated" by the Line heights command, by design.
+Brand md/lg/xl keep a typed percentage and are "not generated" by the Line heights command, by design.
 
 ## Step 2 — hard rules while editing in Figma
 
@@ -56,12 +56,12 @@ Check by eye in the diff (typography is printed first):
 
 `packages/tokens/src/tokens.css`, the typography composite block (base = Figma `default` / `2xs`;
 `@media (min-width: 408px)` is Figma `xs`; **768** is `md`, **1008** `lg`, **1256** `xl`, **1480**
-`2xl`, **1920** `3xl`, **2560** `4xl`; Figma `sm` (600 px) has no block of its own in `tokens.css`
-and only matters if a typography value differs there, which `tokens:check --css` would catch).
+`2xl`, **1920** `3xl`, **2560** `4xl`; Figma `sm` (600 px) has its own block in `tokens.css`
+and carries the first step of the brand sizes).
 
 - Sizes: `--typography-heading-<role>-size: var(--typography-size-…)` with the px as a comment.
 - Ratios: `--typography-<role>-line-height: var(--typography-line-height-N)`.
-- Brand composites scale at 1480 px (`--typography-brand-{lg,xl}-size`); they are hand-maintained
+- Brand composites step at 600 and 768 px (`--typography-brand-{lg,xl}-size`; `md` is fixed); they are hand-maintained
   alongside the export, don't remove them.
 - Spacing: the five em tokens in the primitives block.
 - Never a `-px` value, never a raw paste.
@@ -85,8 +85,8 @@ Production consumes the resolved JSON groups `typography` and `layout` through S
 (`build/style-dictionary/`), generating `_variables.styl`; its `typo-*` classes and `$typo-*` mixins
 pick a change up on the next build. Things to say in the note: the changed names, that
 `layout.default.typography` is deleted by production's config, and that `-px` values must never
-appear. Known differences production keeps for now (not ours to settle here): brand heading xl uses
-`clamp(32px, 7vw, 56px)` at weight 700, Mini*S says 32 → 56 px at 1480 px and weight 400.
+appear. Known differences production keeps for now (not ours to settle here): brand headings use
+`clamp()` (xl 32–56 px, lg 24–40 px) at weight 700; Mini*S steps between the same limits at 600 and 768 px, at weight 400.
 
 ## Pitfalls specific to updates
 

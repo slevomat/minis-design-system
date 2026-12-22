@@ -1692,9 +1692,21 @@
     "heritage": ""
   },
   "--typography-brand-lg-size": {
-    "hex": "32px",
+    "hex": "40px",
     "rgb": null,
-    "oklch": "var(--typography-size-3xl)",
+    "oklch": "var(--typography-size-4xl)",
+    "heritage": ""
+  },
+  "--typography-brand-md-line-height": {
+    "hex": "110%",
+    "rgb": null,
+    "oklch": "var(--typography-line-height-110)",
+    "heritage": ""
+  },
+  "--typography-brand-md-size": {
+    "hex": "24px",
+    "rgb": null,
+    "oklch": "var(--typography-size-2xl)",
     "heritage": ""
   },
   "--typography-brand-xl-line-height": {
@@ -2447,6 +2459,18 @@
     "oklch": "var(--color-border-valid)",
     "heritage": ""
   },
+  "--input-counter-gap": {
+    "hex": "8px",
+    "rgb": null,
+    "oklch": "var(--linear-sp-linear-2)",
+    "heritage": ""
+  },
+  "--input-counter-text": {
+    "hex": "#6b6b70",
+    "rgb": "rgb(107, 107, 112)",
+    "oklch": "var(--color-text-secondary)",
+    "heritage": ""
+  },
   "--input-description-text": {
     "hex": "#6b6b70",
     "rgb": "rgb(107, 107, 112)",
@@ -2715,18 +2739,6 @@
     "hex": "0px",
     "rgb": null,
     "oklch": "var(--spacing-layout-none)",
-    "heritage": ""
-  },
-  "--textarea-counter-gap": {
-    "hex": "8px",
-    "rgb": null,
-    "oklch": "var(--linear-sp-linear-2)",
-    "heritage": ""
-  },
-  "--textarea-counter-text": {
-    "hex": "#6b6b70",
-    "rgb": "rgb(107, 107, 112)",
-    "oklch": "var(--color-text-secondary)",
     "heritage": ""
   },
   "--textarea-padding-y": {
@@ -3411,31 +3423,31 @@
     "hex": "0",
     "rgb": null,
     "oklch": "0",
-    "heritage": "Letter spacing 0% of the font size → CSS 0. The meaning is in the name; the exporter (≥ 1.1.0) derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Captions, labels. See minis-design-system todo-plans/015."
+    "heritage": "No letter spacing. Captions, labels."
   },
-  "--typography-spacing-3": {
-    "hex": "0.03em",
-    "rgb": "rgb(0, 3, 14)",
-    "oklch": "0.03em",
-    "heritage": "Letter spacing 3% of the font size → CSS 0.03em. The meaning is in the name; the exporter (≥ 1.1.0) derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Brand lg/xl. See minis-design-system todo-plans/015."
+  "--typography-spacing-1": {
+    "hex": "0.01em",
+    "rgb": "rgb(0, 1, 14)",
+    "oklch": "0.01em",
+    "heritage": "1 % of font size. Brand headings."
   },
   "--typography-spacing-n0_3": {
     "hex": "-0.003em",
     "rgb": "rgba(0, NaN, 3, 0.05)",
     "oklch": "-0.003em",
-    "heritage": "Letter spacing -0.3% of the font size → CSS -0.003em. Written with a comma because Figma does not allow \".\" in variable names. The meaning is in the name; the exporter derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Body md/sm. See minis-design-system todo-plans/015."
+    "heritage": "−0.3 % of font size. Body md, sm."
   },
   "--typography-spacing-n1": {
     "hex": "-0.01em",
     "rgb": null,
     "oklch": "-0.01em",
-    "heritage": "Letter spacing -1% of the font size → CSS -0.01em. The meaning is in the name; the exporter (≥ 1.1.0) derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Heading lg. See minis-design-system todo-plans/015."
+    "heritage": "−1 % of font size. Heading lg."
   },
   "--typography-spacing-n2": {
     "hex": "-0.02em",
     "rgb": null,
     "oklch": "-0.02em",
-    "heritage": "Letter spacing -2% of the font size → CSS -0.02em. The meaning is in the name; the exporter (≥ 1.1.0) derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Heading 2xl/xl/md/sm. See minis-design-system todo-plans/015."
+    "heritage": "−2 % of font size. Headings 2xl, xl, md, sm."
   },
   "--typography-weight-black": {
     "hex": "Black",
@@ -3523,7 +3535,7 @@
       "fontWeight": 700,
       "fontSize": "24px",
       "lineHeight": "110%",
-      "letterSpacing": "0.03em",
+      "letterSpacing": "0.01em",
       "textDecoration": "none",
       "textTransform": "uppercase"
     },
@@ -3533,7 +3545,29 @@
       "fontWeight": 700,
       "fontSize": "24px",
       "lineHeight": "var(--typography-brand-lg-line-height)",
-      "letterSpacing": "0.03em",
+      "letterSpacing": "0.01em",
+      "textDecoration": "none",
+      "textTransform": "uppercase"
+    },
+    "heritage": "For banner and card headlines"
+  },
+  "--typography-brand-heading-md": {
+    "hex": {
+      "fontFamily": "Kensington",
+      "fontWeight": 700,
+      "fontSize": "24px",
+      "lineHeight": "110%",
+      "letterSpacing": "0.01em",
+      "textDecoration": "none",
+      "textTransform": "uppercase"
+    },
+    "rgb": null,
+    "oklch": {
+      "fontFamily": "Kensington",
+      "fontWeight": 700,
+      "fontSize": "24px",
+      "lineHeight": "var(--typography-brand-md-line-height)",
+      "letterSpacing": "0.01em",
       "textDecoration": "none",
       "textTransform": "uppercase"
     },
@@ -3545,7 +3579,7 @@
       "fontWeight": 700,
       "fontSize": "32px",
       "lineHeight": "110%",
-      "letterSpacing": "0.03em",
+      "letterSpacing": "0.01em",
       "textDecoration": "none",
       "textTransform": "uppercase"
     },
@@ -3555,7 +3589,7 @@
       "fontWeight": 700,
       "fontSize": "32px",
       "lineHeight": "var(--typography-brand-xl-line-height)",
-      "letterSpacing": "0.03em",
+      "letterSpacing": "0.01em",
       "textDecoration": "none",
       "textTransform": "uppercase"
     },

@@ -699,7 +699,7 @@ export const Typography: Story = {
             ['--typography-spacing-n1', '-0.01em', 'Heading lg'],
             ['--typography-spacing-n0_3', '-0.003em', 'Body md / sm'],
             ['--typography-spacing-0', '0', 'Captions'],
-            ['--typography-spacing-3', '0.03em', 'Brand heading lg / xl'],
+            ['--typography-spacing-1', '0.01em', 'Brand heading xl / lg / md'],
           ].map(([token, val, use]) => `<tr>
             <td style="${td}"><code>${token}</code></td>
             <td style="${td}">${val}</td>
@@ -807,13 +807,14 @@ export const TextStyles: Story = {
       ${hr}
 
       <h2 style="font-size:22px;font-weight:700;margin:0 0 4px">Brand Headings</h2>
-      <p style="font-size:14px;color:var(--color-text-secondary,#666);margin:0 0 16px">Banner headlines using the brand font — Kensington where it is installed, otherwise Bebas Neue. Responsive — scales up significantly at 1480px+. Line-height is always 110% (tight, compressed feel matching the typeface); letter spacing 3% (<code>--typography-spacing-3</code>). Weight is always <code>--typography-brand-weight</code> (400): both faces are single-weight, so asking for bold only produces synthetic bolding.</p>
+      <p style="font-size:14px;color:var(--color-text-secondary,#666);margin:0 0 16px">Banner headlines using the brand font — Kensington where it is installed, otherwise Bebas Neue. Responsive — XL and LG step up at 600px and again at 768px; MD stays 24px. Line-height is always 110% (tight, compressed feel matching the typeface); letter spacing 1% (<code>--typography-spacing-1</code>). Weight is always <code>--typography-brand-weight</code> (400): both faces are single-weight, so asking for bold only produces synthetic bolding.</p>
       <table style="${ts}">
         <thead><tr><th style="${th}">Style</th><th style="${th}">Token</th><th style="${th}">Spec</th><th style="${th}">Preview</th></tr></thead>
         <tbody>
           ${[
-            { label: 'Brand / LG', composite: '--typography-brand-lg', ls: '--typography-spacing-3', sizeToken: '--typography-brand-lg-size', sizeFallback: '24px', lhToken: '--typography-brand-lg-line-height', lhValue: '110%', weight: '400', preview: 'Skvělé nabídky' },
-            { label: 'Brand / XL', composite: '--typography-brand-xl', ls: '--typography-spacing-3', sizeToken: '--typography-brand-xl-size', sizeFallback: '32px', lhToken: '--typography-brand-xl-line-height', lhValue: '110%', weight: '400', preview: 'Skvělé nabídky každý den' },
+            { label: 'Brand / MD', composite: '--typography-brand-md', ls: '--typography-spacing-1', sizeToken: '--typography-brand-md-size', sizeFallback: '24px', lhToken: '--typography-brand-md-line-height', lhValue: '110%', weight: '400', preview: 'Skvělé nabídky' },
+            { label: 'Brand / LG', composite: '--typography-brand-lg', ls: '--typography-spacing-1', sizeToken: '--typography-brand-lg-size', sizeFallback: '24px', lhToken: '--typography-brand-lg-line-height', lhValue: '110%', weight: '400', preview: 'Skvělé nabídky' },
+            { label: 'Brand / XL', composite: '--typography-brand-xl', ls: '--typography-spacing-1', sizeToken: '--typography-brand-xl-size', sizeFallback: '32px', lhToken: '--typography-brand-xl-line-height', lhValue: '110%', weight: '400', preview: 'Skvělé nabídky každý den' },
           ].map(d => `<tr>
             <td style="${td}"><strong>${d.label}</strong></td>
             <td style="${td}">
@@ -888,10 +889,10 @@ p { font-size: var(--typography-size-md); font-weight: var(--typography-weight-r
 .label { font-size: var(--typography-size-xs); font-weight: var(--typography-weight-regular); line-height: 1.33; }
 
 /* Brand Heading / LG — Kensington (Bebas Neue fallback), responsive */
-.banner-title { font-family: var(--typography-font-family-brand); font-size: var(--typography-brand-lg-size); font-weight: var(--typography-brand-weight); line-height: var(--typography-brand-lg-line-height); }
+.banner-title { font-family: var(--typography-font-family-brand); font-size: var(--typography-brand-lg-size); font-weight: var(--typography-brand-weight); line-height: var(--typography-brand-lg-line-height); letter-spacing: var(--typography-spacing-1); }
 
 /* Brand Heading / XL */
-.banner-claim { font-family: var(--typography-font-family-brand); font-size: var(--typography-brand-xl-size); font-weight: var(--typography-brand-weight); line-height: var(--typography-brand-xl-line-height); }</code></pre>
+.banner-claim { font-family: var(--typography-font-family-brand); font-size: var(--typography-brand-xl-size); font-weight: var(--typography-brand-weight); line-height: var(--typography-brand-xl-line-height); letter-spacing: var(--typography-spacing-1); }</code></pre>
     </div>
   `),
 };

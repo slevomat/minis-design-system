@@ -28,8 +28,9 @@ letter spacing is a share of the font size and needs no breakpoint.
 | Caption/sm | 14 | 150 % | 0 | 400 |
 | Caption/xs | 12 | 133 % | 0 | 400 |
 | Caption/xxs | 10 | 140 % | 0 | 400 |
-| Brand/Heading/lg | 24 → **32 at 1480px** | 110 % | 3 % | 400, uppercase |
-| Brand/Heading/xl | 32 → **56 at 1480px** | 110 % | 3 % | 400, uppercase |
+| Brand/Heading/md | 24 at every breakpoint | 110 % | 1 % | 400, uppercase |
+| Brand/Heading/lg | 24 → 32 at `sm` (600px) → **40 from `md` (768px)** | 110 % | 1 % | 400, uppercase |
+| Brand/Heading/xl | 32 → 40 at `sm` (600px) → **56 from `md` (768px)** | 110 % | 1 % | 400, uppercase |
 
 - Family: **Inter** for everything except Brand, which is **Kensington** (proprietary, not
   distributed; fallback **Bebas Neue**). Both brand faces are all-caps and single-weight, so brand
@@ -49,7 +50,7 @@ All live in `@minis/tokens` → `tokens.css`. Never hard-code a size, line heigh
 
 /* Responsive role sizes — change with the viewport */
 --typography-heading-{2xl|xl|lg|md|sm}-size
---typography-brand-{lg|xl}-size
+--typography-brand-{md|lg|xl}-size
 
 /* Line-height scale — percentages of the font size */
 --typography-line-height-{90|100|110|125|130|133|138|140|143|150|157}
@@ -57,14 +58,14 @@ All live in `@minis/tokens` → `tokens.css`. Never hard-code a size, line heigh
 /* Responsive role line heights — change with the viewport */
 --typography-heading-{lg|md|sm}-line-height
 --typography-body-{md|sm}-line-height
---typography-brand-{lg|xl}-line-height
+--typography-brand-{md|lg|xl}-line-height
 
 /* Letter spacing — em, the name is the percentage (n = minus, _ = decimal point) */
 --typography-spacing-n2     /* -0.02em  · headings */
 --typography-spacing-n1     /* -0.01em  · Heading/lg */
 --typography-spacing-n0_3   /* -0.003em · body */
 --typography-spacing-0      /* 0        · captions */
---typography-spacing-3      /*  0.03em  · brand */
+--typography-spacing-1      /*  0.01em  · brand */
 
 /* Weights and families */
 --typography-weight-{light|regular|medium|semibold|bold|black}
@@ -108,7 +109,7 @@ height or letter spacing is always applied as **pixels** (`1.3` becomes 1.3 px).
 | Font size | bound to the Layout size variable (`typography/heading/lg/size`, …) |
 | Line height, roles that change per breakpoint (Heading lg/md/sm, Body md/sm) | bound to a **Figma-only** pixel variable `typography/<role>/line-height-px`. In each Layout mode its value is the size × ratio, rounded to whole pixels (Heading/lg: 26 → 30). |
 | Line height, everything else | a typed percentage (Brand 110 %, captions) or `auto` (Heading xl/2xl) |
-| Letter spacing | a typed **percentage** (−2 %, −1 %, −0.3 %, 0, 3 %). A percentage already scales with the size. |
+| Letter spacing | a typed **percentage** (−2 %, −1 %, −0.3 %, 0, 1 %). A percentage already scales with the size. |
 
 - **`-px` variables are generated, not designed.** Don't edit them by hand. After any change to a
   size or ratio, recalculate them (`round(size × ratio)` for each Layout mode) and check them in
@@ -160,9 +161,9 @@ blocks. Don't paste a raw export over it.
 - Production uses Stylus variables, not CSS custom properties. When Figma Dev Mode shows
   `var(--typography-heading-lg-line-height)`, the production equivalent is the `typo-heading-lg`
   class or `$typo-heading-lg` mixin.
-- Known differences, to be settled by the porting rules (plan 014): production's brand heading xl
-  uses a fluid `clamp(32px, 7vw, 56px)` and weight 700. Mini*S says 32 → 56 px at 1480 px and
-  weight 400.
+- Known differences, to be settled by the porting rules (plan 014): production's brand headings
+  are fluid, `clamp(32px, 7vw, 56px)` (xl) and `clamp(24px, 5vw, 40px)` (lg), with weight 700.
+  Mini*S has the same minimum and maximum, reached in steps at 600 and 768 px, and weight 400.
 
 ## 6. Changing typography
 
