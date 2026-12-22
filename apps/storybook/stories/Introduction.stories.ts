@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-22 (tag toggle icon in Figma) -->
+      <!-- 2026-12-22 (breadcrumbs dark text, tag toggle and topbar icons in Figma) -->
       <div class="cl-heading">
         <h2 id="2026-12-22" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-22</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-22">
@@ -586,6 +586,13 @@ const changelogHTML = `
           <span class="copy-label">Copy link</span>
         </button>
       </div>
+
+      <h3 style="margin-top:1rem">Breadcrumbs — dark text follows production's <code>$color-text-primary</code></h3>
+      <ul>
+        <li>Production replaced its hardcoded grey-90 dark text with <code>$color-text-primary</code> (<a href="https://github.com/slevomat/minis-design-system/issues/46">issue 46</a>, live since 2026-12-21), so the breadcrumbs text no longer needs its own dark value. Light mode is unchanged. The chevron keeps its grey-70 dark override.</li>
+        <li>Docs: <code>breadcrumbs.md</code> describes the new values; <code>input.md</code> no longer lists the dark value text as a difference, because production's input text now matches Mini*S.</li>
+        <li><strong>Tokens:</strong> <code>--breadcrumbs-text</code> in dark: <code>var(--color-grey-90)</code> (#e3e4e6) → <code>var(--color-text-primary)</code> (#f1f3f5). The dark override is removed.</li>
+      </ul>
 
       <h3 style="margin-top:1rem">Tag — Figma toggle icon follows its tokens</h3>
       <ul>

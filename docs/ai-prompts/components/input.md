@@ -151,7 +151,6 @@ the redesign changes tokens, not the component.
 | Hover border | #6b6b70 / #e3e4e6 (grey-50 / 90) | `--color-border-strong` grey-40 #616266 / grey-80 #cbccce | Nearest semantic token. |
 | Rest border, dark | #51585d (grey-35) | `--color-border` grey-60 #8f8f8f | Light identical (grey-80). |
 | Surface, dark | #51585d | `--color-surface-primary` grey-25 #363b3e | Light identical (white). |
-| Value text, dark | #e3e4e6 | `--color-text-primary` grey-95 #f1f3f5 | Light identical (black). |
 | Placeholder, dark | #e3e4e6 | `--color-text-secondary` grey-60 #8f8f8f | Light identical (grey-50). |
 | Error message, light | bg #ffefec, text #260600 | bg red-95 #ffefec, text black | Text: nearest token. |
 | Error message, dark | bg #260600, text #ffefec | bg red-10 #4f0a0a, text grey-95 | No token for #260600. |

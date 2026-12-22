@@ -72,7 +72,7 @@ padding), per the "two responsive mechanisms" rule.
 
 | Token | Value | Production |
 | --- | --- | --- |
-| `--breadcrumbs-text` | `var(--color-text-primary)`, dark `var(--color-grey-90)` | `.u-text-black`: `light-dark(#000, $color-grey-90)` |
+| `--breadcrumbs-text` | `var(--color-text-primary)` | `.u-text-black`: `$color-text-primary` |
 | `--breadcrumbs-separator` | `var(--color-text-secondary)`, dark `var(--color-grey-70)` | `.u-text-grey`: `light-dark($color-grey-50, $color-grey-70)` |
 | `--breadcrumbs-fade` | `var(--color-background)` | `#fff` / `$color-dark-background` |
 | `--breadcrumbs-gap` | `var(--linear-sp-linear-2)` (8px) | chevron `margin 0 8px` |
@@ -84,11 +84,12 @@ padding), per the "two responsive mechanisms" rule.
 Text is `--typography-size-sm` (14px) regular. Links underline on hover and focus (production
 `.u-link-reverse-decoration`), focus also shows a `--color-border-focus` ring.
 
-**Dark mode differs from the semantic tokens on purpose.** Production's breadcrumbs use utility
-classes whose dark values (grey-90 / grey-70) are not `text-primary` / `text-secondary`
-(grey-95 / grey-60), so the component tokens carry their own dark override. Figma binds
-`Color/Text/primary` / `secondary` (its component variables have one mode), so dark Figma is a
-shade off; the docs card roadmap tracks it.
+**The chevron differs from the semantic token in dark mode on purpose.** Production draws it with
+`.u-text-grey`, whose dark value (grey-70) is not `text-secondary` (grey-60), so
+`--breadcrumbs-separator` carries its own dark override. Figma binds `Color/Text/secondary` (its
+component variables have one mode), so the dark chevron in Figma is a shade off; the docs card
+roadmap tracks it. The text needs no override: production uses `$color-text-primary` since
+2026-12-21 ([issue 46](https://github.com/slevomat/minis-design-system/issues/46)).
 
 ## Differences from production
 
