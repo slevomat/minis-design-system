@@ -3,7 +3,7 @@ id: 009
 title: Token-update skill (typography first)
 status: in-progress
 created: 2026-10-29
-updated: 2026-11-30
+updated: 2026-12-22
 owner: Lexislav
 ---
 
@@ -110,8 +110,7 @@ What the last two weeks showed (2026-11-05 to 2026-11-20; each point checked aga
   commit, with CSS names and old → new values.
 - **Open design decisions stay open.** The skill reports them and never settles them: brand heading
   weight 400 vs 700 and the Brand XL `clamp(32px, 7vw, 56px)` divergence (plan 014 question 5, gap
-  G14 in plan 003), Brand xl letter spacing `0.01em` (production) vs `0.03em` (Figma and
-  Mini*S), layout spacing (G12) and the other Figma ≠ `tokens.css` values (G13).
+  G14 in plan 003), layout spacing (G12) and the other Figma ≠ `tokens.css` values (G13).
 
 ## Approach
 

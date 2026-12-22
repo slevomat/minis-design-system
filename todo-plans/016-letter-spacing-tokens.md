@@ -3,7 +3,7 @@ id: 016
 title: Letter-spacing tokens — one meaning in Figma, the exporter and CSS
 status: done
 created: 2026-11-05
-updated: 2026-11-26
+updated: 2026-12-22
 owner: Lexislav
 ---
 
@@ -207,7 +207,9 @@ What this means:
 1. **Unit: em** in CSS. Figma text styles keep a typed-in percentage.
 2. **Names carry the percentage**, the same way line height works. See the table in Approach.
 3. **Brand: 3 %** for both Brand lg and Brand xl, following production's brand lg value. Docs
-   and tokens are synced to that.
+   and tokens are synced to that. **Changed 2026-12-22: 1 %** (owner, after production's developers
+   asked for it: more readable and saves width). `Typography/spacing/3%` → `1%`,
+   `--typography-spacing-3` → `--typography-spacing-1`.
 4. **The old `tokens.css` spacing block** gets a comment saying it's outdated and will be replaced
    by this plan. Done 2026-11-06; it isn't a token change, so it has no changelog entry.
 

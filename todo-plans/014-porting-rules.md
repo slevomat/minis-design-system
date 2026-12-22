@@ -3,7 +3,7 @@ id: 014
 title: Porting rules — carrying tokens and recipes into each environment
 status: draft
 created: 2026-10-29
-updated: 2026-11-20
+updated: 2026-12-22
 owner: Lexislav
 ---
 
@@ -89,8 +89,10 @@ skipped), CSS tokens, and production (`typo-*` classes, `$typo-*` mixins generat
 resolved JSON). Its structure (rules per environment plus "which side wins") is the template for
 `common.md`, `latte.md` and `figma.md`, and its production section is a starting point for
 `latte.md`. **Divergences to settle here:** production's Brand heading xl is hand-written as
-`font-size: clamp(32px, 7vw, 56px)` and `font-weight: 700`, while Mini*S says 32 → 56px at 1480px
-and weight 400 (plan 015 → "Production audit", item 3).
+`font-size: clamp(32px, 7vw, 56px)` and `font-weight: 700`, while Mini*S said 32 → 56px at 1480px
+and weight 400 (plan 015 → "Production audit", item 3). **Sizes settled 2026-12-22:** Mini*S steps at
+600 and 768px between the same limits as production's `clamp()` (xl 32 → 40 → 56, lg 24 → 32 → 40),
+plus a fixed 24px `md`. The weight is still open.
 **Brand weight, found 2026-11-20:** the exporter's resolved export of MiniS DS shows the Figma styles
 `Brand/Heading/lg` and `/xl` with `fontWeight` **700** and `uppercase`. So Figma and production agree on
 700, and only Mini*S (`--typography-brand-weight: 400`, `CLAUDE.md`, `docs/ai-prompts/typography.md`)
