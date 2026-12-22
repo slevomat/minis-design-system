@@ -57,7 +57,7 @@ There is **no `width` attribute**: Figma `Width` is the 400px container query.
 | `--promo-card-title-text` | `var(--color-text-primary)` |
 | `--promo-card-description-text` | `var(--color-text-secondary)` |
 
-The badge geometry (66% wide, −10% / −40% offset) and the headline size `clamp(20px, 7.4cqi, 48px)` are production's values; the headline uses `--typography-font-family-brand`, `--typography-brand-weight`, `--typography-line-height-110`, `--typography-spacing-3`.
+The badge geometry (66% wide, −10% / −40% offset) and the headline size `clamp(20px, 7.4cqi, 48px)` are production's values; the headline uses `--typography-font-family-brand`, `--typography-brand-weight`, `--typography-line-height-110`, `--typography-spacing-1`.
 
 ## Example
 
@@ -87,4 +87,4 @@ Tracked in `todo-plans/002-deal-card-and-promo-card.md`.
 
 - **Themes in Figma:** Figma has the pink badge only; the other five themes come from production's campaign colour schemes.
 - **Dark text on light themes** is the primitive `--color-blue-25` (no semantic token yet), as in `<minis-page-header>`.
-- **Headline text style:** the Figma headline has no brand text style (Kensington can't be scripted); its letter spacing is 0.32%, the code uses `--typography-spacing-3` (3%) like Page Header.
+- **Headline text style:** the Figma headline has no brand text style (Kensington can't be scripted); its letter spacing is 0.32%, the code uses `--typography-spacing-1` (1%) like Page Header.

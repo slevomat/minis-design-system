@@ -36,7 +36,7 @@ function makeExport({ kind = 'resolved', version = '1.3.1' } = {}) {
         n1: leaf('--typography-spacing-n1', '-0.01em'),
         n0_3: leaf('--typography-spacing-n0_3', '-0.003em'),
         0: leaf('--typography-spacing-0', '0'),
-        3: leaf('--typography-spacing-3', '0.03em'),
+        1: leaf('--typography-spacing-1', '0.01em'),
       },
     },
     layout: {
@@ -107,7 +107,7 @@ test('sentinel names: a missing one and a forbidden -default both fail', () => {
 
 test('the letter-spacing set must be exactly the announced one', () => {
   const j = makeExport();
-  delete j.typography.spacing[3];
+  delete j.typography.spacing[1];
   assert.deepEqual(failed(run(j)), ['letter-spacing']);
   // a change that announces the smaller set passes
   assert.deepEqual(failed(run(j, 'resolved', { spacingSet: ['n2', 'n1', 'n0_3', '0'] })), []);
@@ -183,7 +183,7 @@ test('group file: the checks that apply still apply (old version, px line height
   px.layout.md.typography.heading.lg['line-height'].value = '30px';
   assert.ok(failed(checkGroupFile(px, { label: 'l.json', repoResolved: full })).includes('typography-composites'));
   const sp = groupFile(full, 'typography');
-  delete sp.typography.spacing[3];
+  delete sp.typography.spacing[1];
   assert.ok(failed(checkGroupFile(sp, { label: 't.json', repoResolved: full })).includes('letter-spacing'));
 });
 
@@ -212,6 +212,8 @@ ${filler}
   --typography-brand-weight: 400;
   --typography-brand-lg-size: 24px;
   --typography-brand-lg-line-height: 110%;
+  --typography-brand-md-size: 24px;
+  --typography-brand-md-line-height: 110%;
   --typography-brand-xl-size: 32px;
   --typography-brand-xl-line-height: 110%;
   --container-bleeding-edge-padding: 0px;
@@ -219,7 +221,7 @@ ${filler}
   --typography-spacing-n1: -0.01em;
   --typography-spacing-n0_3: -0.003em;
   --typography-spacing-0: 0;
-  --typography-spacing-3: 0.03em;
+  --typography-spacing-1: 0.01em;
   --typography-line-height-130: 130%;
   --typography-line-height-125: 125%;
   --typography-size-xl: 20px;
@@ -310,7 +312,7 @@ test('helpers: versions, spacing names, number comparison', () => {
   assert.equal(compareVersions('1.10.0', '1.9.9'), 1);
   assert.equal(compareVersions('1.3.1', '1.3.1'), 0);
   assert.equal(spacingNameToEm('--typography-spacing-n0_3'), -0.003);
-  assert.equal(spacingNameToEm('--typography-spacing-3'), 0.03);
+  assert.equal(spacingNameToEm('--typography-spacing-1'), 0.01);
   assert.equal(spacingNameToEm('--typography-spacing-0'), 0);
   assert.equal(spacingNameToEm('--typography-size-xl'), null);
   assert.ok(sameValue('0', '0px'));

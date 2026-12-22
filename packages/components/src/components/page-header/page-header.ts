@@ -130,9 +130,9 @@ export class MinisPageHeader extends LitElement {
   @state() private _hasMore = false;
   @state() private _hasControls = false;
   /**
-   * Badge seal size, paired with the heading size as in Figma: the 32px heading
-   * gets `sm` (32px seal, 4px gap), the 56px heading gets `md` (43px seal, 8px
-   * gap). The heading steps up on the viewport (brand-xl token, 1480px+), so
+   * Badge seal size, paired with the heading size as in Figma: the 32px and
+   * 40px headings get `sm` (32px seal, 4px gap), the 56px heading gets `md` (43px
+   * seal, 8px gap). The heading steps up on the viewport (brand-xl token), so
    * this follows the heading's computed font-size rather than a breakpoint.
    */
   @state() private _badgeSize: 'sm' | 'md' = 'sm';

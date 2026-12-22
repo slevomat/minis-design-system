@@ -587,6 +587,24 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Tokens — brand headings step at tablet, 1% letter spacing, new <code>md</code></h3>
+      <p>Follows feedback from Slevomat's production developers on the token import.</p>
+      <ul>
+        <li><strong>Sizes</strong> now reach their maximum from 768px, as production's <code>clamp()</code> does (about 800px), instead of 1480px: <code>--typography-brand-xl-size</code> 32px → 40px from 600px → 56px from 768px (was 32px, 56px from 1480px); <code>--typography-brand-lg-size</code> 24px → 32px from 600px → 40px from 768px (was 24px, 32px from 1480px).</li>
+        <li><strong>Added</strong> for special cases that keep one size: <code>--typography-brand-md-size: var(--typography-size-2xl)</code> (24px at every breakpoint) and <code>--typography-brand-md-line-height: var(--typography-line-height-110)</code>.</li>
+        <li><strong>Breaking — letter spacing:</strong> <code>--typography-spacing-3</code> (<code>0.03em</code>) is removed and replaced by <code>--typography-spacing-1: 0.01em</code>. Brand headings are the only text that used it.</li>
+        <li>Figma: <code>Typography/spacing/3%</code> is renamed to <code>1%</code>, <code>typography/brand/md/{size,line-height}</code> are added, and the letter-spacing variables have short descriptions (they end up as comments in production's <code>_variables.styl</code>).</li>
+        <li>Figma text styles: <code>Brand/Heading/xl</code> and <code>lg</code> use 1% letter spacing, <code>Brand/Heading/md</code> is new.</li>
+        <li><code>pnpm tokens:check</code> expects the new letter-spacing set and the <code>md</code> tokens.</li>
+        <li><code>tokens.json</code> and <code>tokens.rgb.json</code> re-exported (exporter 1.3.2). They also carry a rename already made in Figma for the textarea work: <code>--textarea-counter-gap</code> / <code>-text</code> → <code>--input-counter-gap</code> / <code>-text</code>. The code for it lands with that work; <code>tokens.css</code> is unchanged here.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Page Header, Promo Card — brand heading changes</h3>
+      <ul>
+        <li><strong>Page Header heading</strong>: 40px from a 600px viewport and 56px from 768px (was 32px up to 1480px); letter spacing 3% → 1%. The badge seal is <code>sm</code> next to the 32px and 40px heading, <code>md</code> next to 56px.</li>
+        <li><strong>Promo Card headline</strong>: letter spacing 3% → 1%. Its size is unchanged.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Breadcrumbs — dark text follows production's <code>$color-text-primary</code></h3>
       <ul>
         <li>Production replaced its hardcoded grey-90 dark text with <code>$color-text-primary</code> (<a href="https://github.com/slevomat/minis-design-system/issues/46">issue 46</a>, live since 2026-12-21), so the breadcrumbs text no longer needs its own dark value. Light mode is unchanged. The chevron keeps its grey-70 dark override.</li>

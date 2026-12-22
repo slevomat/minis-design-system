@@ -35,7 +35,7 @@ import {
 } from './lib/export-utils.mjs';
 
 /** The letter-spacing set (plan 016). Override with --spacing-set when a change announces a new one. */
-export const DEFAULT_SPACING_SET = ['n2', 'n1', 'n0_3', '0', '3'];
+export const DEFAULT_SPACING_SET = ['n2', 'n1', 'n0_3', '0', '1'];
 
 /** Names a re-export must keep. A missing one means the exporter settings were wrong. */
 export const SENTINELS_PRESENT = ['--color-border', '--color-separator', '--color-interaction-primary-surface'];
@@ -48,6 +48,8 @@ export const HAND_MAINTAINED_NAMES = [
   '--typography-brand-weight',
   '--typography-brand-lg-size',
   '--typography-brand-lg-line-height',
+  '--typography-brand-md-size',
+  '--typography-brand-md-line-height',
   '--typography-brand-xl-size',
   '--typography-brand-xl-line-height',
   '--container-bleeding-edge-padding',
