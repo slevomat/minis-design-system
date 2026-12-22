@@ -13,6 +13,15 @@ All notable changes to this project will be documented in this file.
 
 - `--breadcrumbs-text` in dark: `var(--color-grey-90)` (#e3e4e6) → `var(--color-text-primary)` (#f1f3f5). The dark override is removed.
 
+### Tag — Figma toggle icon follows its tokens
+
+- Figma `tag/toggle` (`3805:1161`), all 16 variants: the icon fill was a raw `#000000`, so the heart stayed black in dark mode and `In Color=true` never showed the red one. It is now bound to `Color/Interaction/secondary/default/accent` (`In Color=false`, same as the label) or `Color/Interaction/danger/default/accent` (`In Color=true`), as `<minis-tag variant="toggle">` already does. The hidden `Icon/close` layers are bound too. No code or token change. Tag docs card has a 22 Dec 2026 changelog row.
+- Figma `tag/toggle`, icon only + disabled + in colour (`4661:1284`): the icon is now the outline `Icon/heart` (was `Icon/heart-fill`). Only `State=Toggled` uses the filled heart; every other state uses the outline.
+
+### Topbar — Figma sun and moon icons follow the theme
+
+- Figma `TopBar`, `vibe-apps` (`5156:9285`): the icons in the light/dark toggle (`6761:1373`, `6761:1379`) had a raw `#000000` fill and stayed black in dark mode. Both are now bound to `Color/Interaction/secondary/default/accent`. No code or token change. Topbar docs card has a 22 Dec 2026 changelog row.
+
 ## 2026-12-16
 
 ### Navigation — Figma idle underline is transparent, as production

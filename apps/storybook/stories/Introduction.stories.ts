@@ -578,7 +578,7 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-22 (breadcrumbs dark text) -->
+      <!-- 2026-12-22 (breadcrumbs dark text, tag toggle and topbar icons in Figma) -->
       <div class="cl-heading">
         <h2 id="2026-12-22" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-22</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-22">
@@ -592,6 +592,17 @@ const changelogHTML = `
         <li>Production replaced its hardcoded grey-90 dark text with <code>$color-text-primary</code> (<a href="https://github.com/slevomat/minis-design-system/issues/46">issue 46</a>, live since 2026-12-21), so the breadcrumbs text no longer needs its own dark value. Light mode is unchanged. The chevron keeps its grey-70 dark override.</li>
         <li>Docs: <code>breadcrumbs.md</code> describes the new values; <code>input.md</code> no longer lists the dark value text as a difference, because production's input text now matches Mini*S.</li>
         <li><strong>Tokens:</strong> <code>--breadcrumbs-text</code> in dark: <code>var(--color-grey-90)</code> (#e3e4e6) → <code>var(--color-text-primary)</code> (#f1f3f5). The dark override is removed.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Tag — Figma toggle icon follows its tokens</h3>
+      <ul>
+        <li>Figma <code>tag/toggle</code>, all 16 variants: the icon fill was a raw black, so the heart stayed black in dark mode and <code>In Color=true</code> never showed the red one. It is now bound to <code>Color/Interaction/secondary/default/accent</code> (<code>In Color=false</code>, same as the label) or <code>Color/Interaction/danger/default/accent</code> (<code>In Color=true</code>), as <code>&lt;minis-tag variant="toggle"&gt;</code> already does. The hidden <code>Icon/close</code> layers are bound too. No code or token change.</li>
+        <li>Figma <code>tag/toggle</code>, icon only + disabled + in colour: the icon is now the outline <code>Icon/heart</code> (was <code>Icon/heart-fill</code>). Only <code>State=Toggled</code> uses the filled heart; every other state uses the outline.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Topbar — Figma sun and moon icons follow the theme</h3>
+      <ul>
+        <li>Figma <code>TopBar</code>, <code>vibe-apps</code>: the icons in the light/dark toggle had a raw black fill and stayed black in dark mode. Both are now bound to <code>Color/Interaction/secondary/default/accent</code>. No code or token change.</li>
       </ul>
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
