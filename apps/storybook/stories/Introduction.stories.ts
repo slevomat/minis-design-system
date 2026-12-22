@@ -578,6 +578,28 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
+      <!-- 2026-12-22 (tag toggle icon in Figma) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-22" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-22</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-22">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Tag — Figma toggle icon follows its tokens</h3>
+      <ul>
+        <li>Figma <code>tag/toggle</code>, all 16 variants: the icon fill was a raw black, so the heart stayed black in dark mode and <code>In Color=true</code> never showed the red one. It is now bound to <code>Color/Interaction/secondary/default/accent</code> (<code>In Color=false</code>, same as the label) or <code>Color/Interaction/danger/default/accent</code> (<code>In Color=true</code>), as <code>&lt;minis-tag variant="toggle"&gt;</code> already does. The hidden <code>Icon/close</code> layers are bound too. No code or token change.</li>
+        <li>Figma <code>tag/toggle</code>, icon only + disabled + in colour: the icon is now the outline <code>Icon/heart</code> (was <code>Icon/heart-fill</code>). Only <code>State=Toggled</code> uses the filled heart; every other state uses the outline.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Topbar — Figma sun and moon icons follow the theme</h3>
+      <ul>
+        <li>Figma <code>TopBar</code>, <code>vibe-apps</code>: the icons in the light/dark toggle had a raw black fill and stayed black in dark mode. Both are now bound to <code>Color/Interaction/secondary/default/accent</code>. No code or token change.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
       <!-- 2026-12-16 (input, file upload, radio, select) -->
       <div class="cl-heading">
         <h2 id="2026-12-16" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-16</h2>
