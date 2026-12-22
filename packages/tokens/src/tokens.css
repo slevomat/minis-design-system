@@ -1054,6 +1054,19 @@
   --stepper-input-one-line-width: var(--pixel-px-48);                 /* production --one-line */
   --stepper-one-line-max-width: 360px;
   --stepper-disabled-opacity: 0.5;                                    /* production .s-disabled */
+
+  /* Search — <minis-search>, one field for production's three (header, error page, filters).
+     The field reuses --input-*; these cover the magnifier and the clear / submit buttons.
+     Differences in docs/ai-prompts/components/search.md. */
+  --search-width: 100%;                                               /* fills its column (production header / filters) */
+  --search-icon: var(--color-text-accent-link);                       /* magnifier, production $color-text-accent-link */
+  --search-icon-inset: var(--linear-sp-linear-3);                     /* 12px; 10px from 1008px (override below) */
+  --search-padding-start: var(--pixel-px-32);                         /* text after the magnifier, production padding-left 32px */
+  --search-padding-start-plain: var(--linear-sp-linear-3);            /* 12px, with submit (no leading magnifier) */
+  --search-clear-icon: var(--color-text-secondary);                   /* production .u-text-grey */
+  --search-clear-icon-hover: var(--color-text-primary);
+  --search-submit-active-surface: var(--color-interaction-primary-surface); /* blue-45 / dark blue-65, production --active */
+  --search-submit-active-icon: var(--color-interaction-primary-accent);     /* white */
 }
 
 /* ========================================
@@ -1096,5 +1109,6 @@
     /* Input size md shrinks on desktop like production; size lg (.input--big) stays 40 / 16. */
     --input-height: var(--pixel-px-32);
     --input-font-size: var(--typography-size-sm);
+    --search-icon-inset: var(--pixel-px-10);  /* production .autocomplete--filters desktop left 10px */
   }
 }

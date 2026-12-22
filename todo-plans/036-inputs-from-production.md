@@ -72,7 +72,8 @@ error message) and tokens. Wave 1 sessions that don't depend on it run beside it
 | 7 | **Number stepper** | `<minis-stepper>` (dynamic-counter: − input +, min/max, disabled) | 2 | 1 |
 | 8 | **Phone** | `<minis-phone-input>` (country-prefix select + tel) | 2 | 1, 5 |
 | 9 | **Date picker + range** | `<minis-datepicker>` / range; decide: wrap TheDatepicker or own calendar | 3 | 1 |
-| 10 | **Autocomplete + search** | `<minis-autocomplete>`, one `<minis-search>` replacing the three search fields | 3 | 1 |
+| 10a | **Search field** | one `<minis-search>` replacing the three search fields | 3 | 1 |
+| 10b | **Autocomplete** | `<minis-autocomplete>` wrapping `<minis-search>` / `<minis-input>` (results panel, keyboard, multiselect) | 3 | 1, 10a |
 | — | Range slider | `<minis-slider>` (one use: municipality radius) | later | 1 |
 
 Rules for every session:
@@ -96,7 +97,8 @@ Rules for every session:
 - [x] 7 Number stepper — `<minis-stepper>` (2026-12-16), `--stepper-*` tokens, Figma `stepper` set `6929:1666` + docs card `6929:1686`; adds `unit` / `formatValue` count text and keyboard steps
 - [ ] 8 Phone
 - [ ] 9 Date picker + range
-- [ ] 10 Autocomplete + search
+- [x] 10a Search field — `<minis-search>` (2026-12-16): base input skin, leading magnifier, clear (Escape), optional submit (`submit-label`) firing `search`; `--search-*` tokens; `results` slot reserved for 10b; Figma `search` set `6933:534` + docs card `6933:1030`
+- [ ] 10b Autocomplete
 - [ ] Range slider (later)
 
 ## Open questions
@@ -127,6 +129,18 @@ Rules for every session:
    literally as production (every select except `.time-wrapper`, 2 uses). A consistent chevron is left for the
    redesign. The Figma `select` set draws a generic arrow as an approximation. `<minis-select>` has no default
    width (production has no width rule); the phone input (session 8) uses it label-less with `aria-label`.
+
+6. **Search: which of the three fields? (session 10a, 2026-12-16)** Split from the autocomplete first: the field
+   only needs `<minis-input>`'s skin and the `MinisFormField` base, while the autocomplete (results panel, keyboard
+   navigation, `--fixed` full-screen mobile mode, multiselect chips, ~200 template uses) is the hard part and gets its
+   own session (10b), which wraps `<minis-search>` through its reserved `results` slot.
+   Compared: header `.header-search__form` (34 px, grey border / transparent in dark, blue hover, magnifier submit
+   35 × 32 on the right), error page `.search__form` (40 px, 280 / 360 px wide, submit blue with a white icon while
+   focused — `--active`), filters `.autocomplete--filters` (no border, magnifier `\e013` left 12 px, text from 32 px,
+   clear button). **Answer (owner, 2026-12-16):** the **base input skin** (`md` / `lg` like every other field, not the
+   34 px header), a leading magnifier as in the filters, and with `submit-label` the magnifier **moves right into the
+   submit button** and turns blue on focus (header + error page). The label is visually hidden but required.
+   Differences in `docs/ai-prompts/components/search.md`.
 
 ## Sources
 
