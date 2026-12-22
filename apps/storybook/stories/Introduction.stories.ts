@@ -578,6 +578,24 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
+      <!-- 2026-12-22 (breadcrumbs dark text) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-22" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-22</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-22">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Breadcrumbs — dark text follows production's <code>$color-text-primary</code></h3>
+      <ul>
+        <li>Production replaced its hardcoded grey-90 dark text with <code>$color-text-primary</code> (<a href="https://github.com/slevomat/minis-design-system/issues/46">issue 46</a>, live since 2026-12-21), so the breadcrumbs text no longer needs its own dark value. Light mode is unchanged. The chevron keeps its grey-70 dark override.</li>
+        <li>Docs: <code>breadcrumbs.md</code> describes the new values; <code>input.md</code> no longer lists the dark value text as a difference, because production's input text now matches Mini*S.</li>
+        <li><strong>Tokens:</strong> <code>--breadcrumbs-text</code> in dark: <code>var(--color-grey-90)</code> (#e3e4e6) → <code>var(--color-text-primary)</code> (#f1f3f5). The dark override is removed.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
       <!-- 2026-12-16 (input, file upload, radio, select) -->
       <div class="cl-heading">
         <h2 id="2026-12-16" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-16</h2>

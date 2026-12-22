@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-22
+
+### Breadcrumbs — dark text follows production's `$color-text-primary`
+
+- Production replaced its hardcoded `light-dark(#000, $color-grey-90)` with `$color-text-primary` ([issue 46](https://github.com/slevomat/minis-design-system/issues/46), live since 2026-12-21), so the breadcrumbs text no longer needs its own dark value. Light mode is unchanged. The chevron keeps its grey-70 dark override.
+- Docs: `breadcrumbs.md` describes the new values; `input.md` drops "Value text, dark" from the differences, because production's input text now matches Mini*S.
+
+#### Tokens
+
+- `--breadcrumbs-text` in dark: `var(--color-grey-90)` (#e3e4e6) → `var(--color-text-primary)` (#f1f3f5). The dark override is removed.
+
 ## 2026-12-16
 
 ### Navigation — Figma idle underline is transparent, as production

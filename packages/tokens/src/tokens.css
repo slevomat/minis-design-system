@@ -820,7 +820,7 @@
   --navigation-border-color: var(--color-border-subtle);         /* production .horizontal-nav-wrapper / .navigation: $color-border-subtle */
 
   /* Breadcrumbs — values measured from production _breadcrumb.latte / components/_breadcrumb.styl */
-  --breadcrumbs-text: var(--color-text-primary);             /* production .u-text-black — #000 light */
+  --breadcrumbs-text: var(--color-text-primary);             /* production .u-text-black — $color-text-primary */
   --breadcrumbs-separator: var(--color-text-secondary);      /* production .u-text-grey — grey-50 light */
   --breadcrumbs-fade: var(--color-background);               /* scroll-edge fade, from the page background */
   --breadcrumbs-gap: var(--linear-sp-linear-2);              /*  8px — each side of the chevron */
@@ -1067,10 +1067,9 @@
    ======================================== */
 
 /* Dark mode component overrides — after the component :root block, same reason as above.
-   Breadcrumbs follow production's utilities, which differ from text-primary / text-secondary in dark:
-   .u-text-black → grey-90 (#e3e4e6), .u-text-grey → grey-70 (#a8a9a8). */
+   The breadcrumbs chevron follows production's .u-text-grey → grey-70 (#a8a9a8), which differs from
+   text-secondary (grey-60) in dark. */
 [data-mode="dark"] {
-  --breadcrumbs-text: var(--color-grey-90);
   --breadcrumbs-separator: var(--color-grey-70);
   --input-shadow: none; /* production drops the inset shadow in dark */
   --input-color-scheme: dark;

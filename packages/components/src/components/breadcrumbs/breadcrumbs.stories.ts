@@ -24,7 +24,7 @@ current page, plain text with <code>aria-current="page"</code>.</p>
   <li><strong>Desktop</strong> — the trail wraps.</li>
   <li>The <code>action</code> slot holds a trailing control, such as the save toggle on a deal detail.</li>
 </ul>
-<p>Colours follow production in both modes: items <code>#000</code> / grey-90 in dark, chevrons grey-50 / grey-70.</p>`,
+<p>Colours follow production in both modes: items <code>--color-text-primary</code>, chevrons grey-50 / grey-70.</p>`,
       },
     },
   },
