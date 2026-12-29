@@ -587,6 +587,18 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Datepicker and Date Range — new components</h3>
+      <ul>
+        <li><code>&lt;minis-datepicker&gt;</code>: a date typed as <code>1. 2. 2027</code> or picked from a calendar. Popover from 768px, full-screen view below.</li>
+        <li><code>&lt;minis-date-range&gt;</code>: from–to with one calendar; picking the start moves on to the end, and the range is previewed. Submits two dates under <code>start-name</code> and <code>end-name</code>.</li>
+        <li><code>&lt;minis-calendar&gt;</code>: the calendar both share, also usable alone. Written in Lit, no dependency.</li>
+        <li>Limits: <code>min</code> / <code>max</code> (also <code>today</code>), <code>disabled-dates</code>, <code>only-dates</code>, <code>isDateDisabled</code>. <code>birthday</code> and <code>year-select</code> add month and year selects. Czech by default, Slovak with <code>locale="sk"</code>.</li>
+        <li>The form value is ISO (<code>2027-02-01</code>). Production's backend has to accept it before adopting the component.</li>
+        <li>Keyboard: arrows, Home / End, Page Up / Page Down, Escape; focus returns to the field.</li>
+        <li>Not included yet: holiday and birthday marks.</li>
+        <li>Figma: <code>date field</code>, <code>date range</code>, <code>date picker</code>, <code>calendar</code> and <code>calendar day</code> with a docs card on 📁 Inputs. No new tokens.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Phone Input — new component</h3>
       <ul>
         <li><code>&lt;minis-phone-input&gt;</code>: country prefix (<code>&lt;minis-select&gt;</code>) and a number field under one label, as in the production checkout.</li>
