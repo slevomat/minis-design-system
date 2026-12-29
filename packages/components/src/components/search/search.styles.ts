@@ -4,19 +4,22 @@ import { fieldStyles } from '../field/field.styles.js';
 /**
  * `<minis-search>` = shared field skin (as `<minis-input>`) + the search
  * chrome production spreads over three fields:
- * - leading magnifier, link colour, 12 px in (filters `.autocomplete--filters::before`)
+ * - leading magnifier, link colour (filters `.autocomplete--filters::before`)
  * - clear button, secondary grey (`.autocomplete__clear`, icon `\e209`)
  * - optional submit on the right with the magnifier, blue with a white icon
  *   while the field has focus (error page `.search__form--active`)
  * - no native search decorations (`input[type=search]` reset)
  *
  * Buttons are as wide as the field is high (production 40 × 40 / 35 × 32).
+ *
+ * No tokens of its own: geometry comes from --input-*, colours from the
+ * semantic --color-* tokens — the same ones the Figma `search` set binds.
  */
 export const searchStyles = [
   fieldStyles,
   css`
     :host {
-      width: var(--search-width);
+      width: 100%;
       --_h: var(--input-height);
     }
 
@@ -42,7 +45,8 @@ export const searchStyles = [
     .control {
       appearance: none;
       -webkit-appearance: none;
-      padding-left: var(--search-padding-start);
+      /* inset + 16px magnifier + 8px gap = 32px, production padding-left */
+      padding-left: calc(var(--input-padding-x) + 16px + var(--linear-sp-linear-2));
     }
 
     .control::-webkit-search-decoration,
@@ -54,9 +58,9 @@ export const searchStyles = [
       display: none;
     }
 
-    /* With submit the magnifier sits in the button; text starts 12 px in. */
+    /* With submit the magnifier sits in the button; text starts like any field. */
     :host([has-submit]) .control {
-      padding-left: var(--search-padding-start-plain);
+      padding-left: var(--input-padding-x);
     }
 
     /* Room for the clear and / or submit button on the right. */
@@ -74,7 +78,7 @@ export const searchStyles = [
     }
 
     :host([loading][has-submit]) .loader {
-      right: var(--_h);
+      right: calc(var(--_h) + var(--input-padding-x));
     }
 
     /* ---- Leading magnifier ---------------------------------------------- */
@@ -82,9 +86,9 @@ export const searchStyles = [
     .icon {
       position: absolute;
       top: 50%;
-      left: var(--search-icon-inset);
+      left: calc(var(--input-padding-x) + 1px); /* + the field border */
       transform: translateY(-50%);
-      color: var(--search-icon);
+      color: var(--color-text-accent-link);
       pointer-events: none;
     }
 
@@ -103,7 +107,7 @@ export const searchStyles = [
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: calc(var(--_h) - 2px);
+      width: var(--_h);
       margin: 0;
       padding: 0;
       border: 0;
@@ -115,32 +119,32 @@ export const searchStyles = [
 
     .clear {
       right: 1px;
-      color: var(--search-clear-icon);
+      color: var(--color-text-secondary);
       border-radius: var(--input-border-radius);
     }
 
     :host([has-submit]) .clear {
-      right: var(--_h);
+      right: calc(var(--_h) + 1px);
     }
 
     @media (hover: hover) {
       .clear:hover {
-        color: var(--search-clear-icon-hover);
+        color: var(--color-text-primary);
       }
     }
 
     .submit {
       right: 1px;
       border-radius: 0 calc(var(--input-border-radius) - 1px) calc(var(--input-border-radius) - 1px) 0;
-      color: var(--search-icon);
+      color: var(--color-text-accent-link);
       transition: background-color 0.1s ease, color 0.1s ease;
     }
 
     /* Production .search__form--active: focus in the field → blue submit, white icon. */
     .control:focus ~ .submit,
     .submit:active {
-      background-color: var(--search-submit-active-surface);
-      color: var(--search-submit-active-icon);
+      background-color: var(--color-interaction-primary-surface);
+      color: var(--color-interaction-primary-accent);
     }
 
     .submit:disabled {

@@ -97,7 +97,7 @@ Rules for every session:
 - [x] 7 Number stepper — `<minis-stepper>` (2026-12-16), `--stepper-*` tokens, Figma `stepper` set `6929:1666` + docs card `6929:1686`; adds `unit` / `formatValue` count text and keyboard steps
 - [ ] 8 Phone
 - [ ] 9 Date picker + range
-- [x] 10a Search field — `<minis-search>` (2026-12-16): base input skin, leading magnifier, clear (Escape), optional submit (`submit-label`) firing `search`; `--search-*` tokens; `results` slot reserved for 10b; Figma `search` set `6933:534` + docs card `6933:1030`
+- [x] 10a Search field — `<minis-search>` (2026-12-16): base input skin, leading magnifier, clear (Escape), optional submit (`submit-label`) firing `search`; no tokens of its own (owner, 2026-12-29: `--input-*` + general tokens, 1:1 with Figma); `results` slot reserved for 10b; Figma `search` set `6933:534` + docs card `6933:1030`
 - [ ] 10b Autocomplete
 - [ ] Range slider (later)
 

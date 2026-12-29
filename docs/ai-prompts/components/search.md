@@ -85,28 +85,28 @@ Parts: `label`, `control`, `control-wrap`, `icon`, `clear`, `submit`, `results`,
 
 - Put a site or page search in a `<form role="search">` (or the `<search>` element) — the landmark
   belongs to the form, not to the field.
-- Width: fills its column (`--search-width: 100%`). Production's error page uses 280 / 360 px; set
+- Width: fills its column (`width: 100%`). Production's error page uses 280 / 360 px; set
   `width` on the element where a fixed width is wanted.
 - Suggestions are not part of this component — use `<minis-autocomplete>` once 10b ships.
 
 ## Tokens
 
-Reuses every `--input-*` token. New (2026-12-16):
+**None of its own** (owner, 2026-12-29: as few tokens as possible, 1:1 between code and Figma). The
+component uses the `--input-*` tokens and, for the icons and the submit button, the general colour
+tokens. The Figma `search` set binds the same ones:
 
-| Token | Value | Production |
+| Part | Code | Figma variable |
 |---|---|---|
-| `--search-width` | `100%` | header / filters full width |
-| `--search-icon` | `var(--color-text-accent-link)` | `$color-text-accent-link` |
-| `--search-icon-inset` | `var(--linear-sp-linear-3)` 12 px, `var(--pixel-px-10)` from 1008 px | filters `left 12px`, desktop `10px` |
-| `--search-padding-start` | `var(--pixel-px-32)` | filters `padding-left 32px` |
-| `--search-padding-start-plain` | `var(--linear-sp-linear-3)` 12 px | header / error page `padding 0 4px 0 12px` |
-| `--search-clear-icon` | `var(--color-text-secondary)` | `.u-text-grey` |
-| `--search-clear-icon-hover` | `var(--color-text-primary)` | — (link hover) |
-| `--search-submit-active-surface` | `var(--color-interaction-primary-surface)` (blue-45 / dark blue-65) | `light-dark($color-blue-45, $color-blue-65)` |
-| `--search-submit-active-icon` | `var(--color-interaction-primary-accent)` (white) | `#fff` |
+| Side padding, magnifier inset | `--input-padding-x` (8 px) | `Input/padding/x` |
+| Gap after the magnifier | `--linear-sp-linear-2` (8 px) | `linear/sp-linear-2` |
+| Height, clear and submit width | `--input-height`, `lg` `--input-lg-height` | Layout `input/height`, `Input/lg/height` |
+| Submit corners | from `--input-border-radius` | `Input/border/radius` |
+| Magnifier | `--color-text-accent-link` | `Color/Text/accent/link` |
+| Clear icon, hover | `--color-text-secondary`, `--color-text-primary` | `Color/Text/secondary` (no hover variant) |
+| Submit with focus | `--color-interaction-primary-surface` / `-accent` | `Color/Interaction/primary/default/surface` / `accent` |
 
-Figma: the `search` set binds the `Input/*` variables in `.Components`, Layout `input/height` and
-`input/font-size`, and `Color/Text/accent-link` / `Interaction/primary/*` for the icon and submit.
+Not bindable as they are, shared with every Mini*S field: the focus / error glow (`--input-focus-shadow`,
+`--input-invalid-shadow`) and `--input-disabled-opacity` are typed values in Figma (see input.md).
 
 ## Differences from production
 
@@ -123,6 +123,7 @@ Everything from [input.md → Differences](./input.md#differences-from-productio
 | Submit button | header 35 × 32, error page 40 × 40, both outside the input | square, as high as the field, inside its border, inner corners square | |
 | Magnifier | icon-font glyph `\e013` 16 px | `<minis-icon name="search">` 16 px, vertically centred | |
 | Clear button | `<a href="#">` with glyph `\e209`, right 16 px (13 px desktop) | `<button>` with `close` 16 px in a field-high square at the right edge | Real button; Escape clears too (production: only the native Chrome behaviour). |
+| Text padding left | filters 32 px with the magnifier at 12 px (10 px from 1008 px); header / error page 12 px | 32 px with the magnifier at 8 px; 8 px with submit | `--input-padding-x`, so search lines up with the other fields. |
 | Text padding right | 4 px | room for the clear / submit button (one field height each) | |
 | Label | header and error page: none (placeholder only); filters: none | visually hidden label, required for screen readers | Accessibility fix. |
 
