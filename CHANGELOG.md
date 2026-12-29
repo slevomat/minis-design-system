@@ -9,7 +9,7 @@ All notable changes to this project will be documented in this file.
 Plan 036 cleanup, before the date picker and autocomplete reuse the shared field style. Covers input, textarea, select, search, password, phone, stepper, radio, checkbox and file upload.
 
 - **No inset shadow** on text fields in light mode, as on production's customer site since 2026-11-11. Dark mode never had one.
-- **Field label is 16 px, 14 px from 1008 px** (was 14 px everywhere), as production's plain `label`. A labelled field is 3 px taller on mobile. The radio group label stays 14 px.
+- **Field and radio group labels are 16 px, 14 px from 1008 px** (were 14 px everywhere), as production's plain `label`. A labelled field or group is 3 px taller on mobile. All use `--input-font-size`.
 - Search keeps its 8 px side padding.
 - Nothing else changes visually: computed styles of every story were compared before and after, light and dark, at 375 and 1280 px, with hover and focus.
 - Figma 📁 Inputs: every size, gap, padding, radius, font and glow colour is bound to the variable the code uses. The error glow is now right in dark mode. `search` gained Hover, Readonly and Loading. Black outlines removed from the file-upload icons. The stepper label has the code's 150 % line height. Docs cards updated.
