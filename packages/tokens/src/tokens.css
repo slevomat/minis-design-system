@@ -295,7 +295,7 @@
      The name carries the percentage: n = minus, _ = decimal point (Figma: "-0,3%").
      Figma text styles type the percentage; these variables are not bindable there. */
   --typography-spacing-0: 0;
-  --typography-spacing-3: 0.03em;       /* Brand heading lg/xl */
+  --typography-spacing-1: 0.01em;       /* Brand heading xl/lg/md */
   --typography-spacing-n0_3: -0.003em;  /* Body md/sm */
   --typography-spacing-n1: -0.01em;     /* Heading lg */
   --typography-spacing-n2: -0.02em;     /* Heading 2xl/xl/md/sm */
@@ -597,6 +597,8 @@
   --typography-brand-weight: 400;
   --typography-brand-lg-line-height: var(--typography-line-height-110);
   --typography-brand-lg-size: var(--typography-size-2xl); /* 24px */
+  --typography-brand-md-line-height: var(--typography-line-height-110);
+  --typography-brand-md-size: var(--typography-size-2xl); /* 24px at every breakpoint */
   --typography-brand-xl-line-height: var(--typography-line-height-110);
   --typography-brand-xl-size: var(--typography-size-3xl); /* 32px */
 }
@@ -616,7 +618,7 @@
     --container-padding:        var(--linear-sp-linear-4); /* 16px — as production grid-wrap */
     --container-narrow-padding: var(--linear-sp-linear-4); /* 16px */
     --page-width: var(--breakpoint-xs);
-    /* Typography stays small through the sm mode */
+    /* Typography stays small through the sm mode (brand headings excepted) */
   }
 }
 
@@ -628,6 +630,9 @@
     --spacing-layout-lg:  var(--linear-sp-linear-5); /* 20px */
     --spacing-layout-xl:  var(--linear-sp-linear-8); /* 32px */
     --page-width: var(--breakpoint-sm);
+    /* Brand headings start growing here, ahead of the other headings */
+    --typography-brand-lg-size: var(--typography-size-3xl); /* 32px */
+    --typography-brand-xl-size: var(--typography-size-4xl); /* 40px */
   }
 }
 
@@ -639,6 +644,8 @@
     --container-narrow-width: 752px; /* narrow container caps here */
     --page-width: var(--breakpoint-md);
     /* Typography jumps up */
+    --typography-brand-lg-size: var(--typography-size-4xl); /* 40px */
+    --typography-brand-xl-size: var(--typography-size-5xl); /* 56px */
     --typography-heading-2xl-size: var(--typography-size-3xl); /* 32px */
     --typography-heading-xl-size:  var(--typography-size-3xl); /* 32px */
     --typography-heading-lg-size:  var(--typography-size-2xl); /* 24px */
@@ -681,9 +688,6 @@
 @media (min-width: 1480px) {
   :root {
     --page-width: var(--breakpoint-2xl);
-    /* Brand headings scale up at 1480px+ */
-    --typography-brand-lg-size: var(--typography-size-3xl); /* 32px */
-    --typography-brand-xl-size: var(--typography-size-5xl); /* 56px */
   }
 }
 
@@ -820,7 +824,7 @@
   --navigation-border-color: var(--color-border-subtle);         /* production .horizontal-nav-wrapper / .navigation: $color-border-subtle */
 
   /* Breadcrumbs — values measured from production _breadcrumb.latte / components/_breadcrumb.styl */
-  --breadcrumbs-text: var(--color-text-primary);             /* production .u-text-black — #000 light */
+  --breadcrumbs-text: var(--color-text-primary);             /* production .u-text-black — $color-text-primary */
   --breadcrumbs-separator: var(--color-text-secondary);      /* production .u-text-grey — grey-50 light */
   --breadcrumbs-fade: var(--color-background);               /* scroll-edge fade, from the page background */
   --breadcrumbs-gap: var(--linear-sp-linear-2);              /*  8px — each side of the chevron */
@@ -1078,10 +1082,9 @@
    ======================================== */
 
 /* Dark mode component overrides — after the component :root block, same reason as above.
-   Breadcrumbs follow production's utilities, which differ from text-primary / text-secondary in dark:
-   .u-text-black → grey-90 (#e3e4e6), .u-text-grey → grey-70 (#a8a9a8). */
+   The breadcrumbs chevron follows production's .u-text-grey → grey-70 (#a8a9a8), which differs from
+   text-secondary (grey-60) in dark. */
 [data-mode="dark"] {
-  --breadcrumbs-text: var(--color-grey-90);
   --breadcrumbs-separator: var(--color-grey-70);
   --input-shadow: none; /* production drops the inset shadow in dark */
   --input-color-scheme: dark;

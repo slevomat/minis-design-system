@@ -1,6 +1,6 @@
 {
   "$metadata": {
-    "exportDate": "2026-12-15T17:03:29.464Z",
+    "exportDate": "2026-12-22T15:41:55.157Z",
     "exportMode": "resolved",
     "figmaFile": "MiniS DS",
     "exporterVersion": "1.3.2",
@@ -2490,6 +2490,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "16px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -2553,6 +2569,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -2584,6 +2608,20 @@
               "value": "24px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -2782,6 +2820,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "16px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -2845,6 +2899,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -2876,6 +2938,20 @@
               "value": "24px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -3074,6 +3150,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "16px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -3137,6 +3229,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -3168,6 +3268,20 @@
               "value": "24px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -3366,6 +3480,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "16px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -3429,6 +3559,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -3457,9 +3595,23 @@
               "origin": null
             },
             "size": {
-              "value": "24px",
+              "value": "32px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -3471,7 +3623,7 @@
               "origin": null
             },
             "size": {
-              "value": "32px",
+              "value": "40px",
               "type": "float",
               "cssName": "--typography-brand-xl-size",
               "origin": null
@@ -3658,6 +3810,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "16px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -3721,6 +3889,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -3749,9 +3925,23 @@
               "origin": null
             },
             "size": {
-              "value": "24px",
+              "value": "40px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -3763,7 +3953,7 @@
               "origin": null
             },
             "size": {
-              "value": "32px",
+              "value": "56px",
               "type": "float",
               "cssName": "--typography-brand-xl-size",
               "origin": null
@@ -3950,6 +4140,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "14px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -4013,6 +4219,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -4041,9 +4255,23 @@
               "origin": null
             },
             "size": {
-              "value": "24px",
+              "value": "40px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -4055,7 +4283,7 @@
               "origin": null
             },
             "size": {
-              "value": "32px",
+              "value": "56px",
               "type": "float",
               "cssName": "--typography-brand-xl-size",
               "origin": null
@@ -4242,6 +4470,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "14px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -4305,6 +4549,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -4333,9 +4585,23 @@
               "origin": null
             },
             "size": {
-              "value": "24px",
+              "value": "40px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -4347,7 +4613,7 @@
               "origin": null
             },
             "size": {
-              "value": "32px",
+              "value": "56px",
               "type": "float",
               "cssName": "--typography-brand-xl-size",
               "origin": null
@@ -4534,6 +4800,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "14px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -4597,6 +4879,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -4625,9 +4915,23 @@
               "origin": null
             },
             "size": {
-              "value": "32px",
+              "value": "40px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -4826,6 +5130,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "14px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -4889,6 +5209,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -4917,9 +5245,23 @@
               "origin": null
             },
             "size": {
-              "value": "32px",
+              "value": "40px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -5118,6 +5460,22 @@
           "origin": null
         }
       },
+      "input": {
+        "font-size": {
+          "value": "14px",
+          "type": "float",
+          "cssName": "--input-font-size",
+          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "origin": null
+        },
+        "height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--input-height",
+          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "origin": null
+        }
+      },
       "sidebar": {
         "width": {
           "value": "320px",
@@ -5181,6 +5539,14 @@
           }
         }
       },
+      "textarea": {
+        "min-height": {
+          "value": "32px",
+          "type": "float",
+          "cssName": "--textarea-min-height",
+          "origin": null
+        }
+      },
       "typography": {
         "body": {
           "md": {
@@ -5209,9 +5575,23 @@
               "origin": null
             },
             "size": {
-              "value": "32px",
+              "value": "40px",
               "type": "float",
               "cssName": "--typography-brand-lg-size",
+              "origin": null
+            }
+          },
+          "md": {
+            "line-height": {
+              "value": "110%",
+              "type": "float",
+              "cssName": "--typography-brand-md-line-height",
+              "origin": null
+            },
+            "size": {
+              "value": "24px",
+              "type": "float",
+              "cssName": "--typography-brand-md-size",
               "origin": null
             }
           },
@@ -6083,6 +6463,13 @@
           "cssName": "--input-border",
           "origin": "--color-grey-80"
         },
+        "focus": {
+          "value": "#00b2e5",
+          "type": "color",
+          "cssName": "--input-border-focus",
+          "comment": "Focus border + glow colour (glow = 60 % alpha, 4px blur).",
+          "origin": "--color-blue-65"
+        },
         "hover": {
           "value": "#00b2e5",
           "type": "color",
@@ -6095,6 +6482,12 @@
           "cssName": "--input-border-invalid",
           "origin": "--color-red-55"
         },
+        "radius": {
+          "value": "8px",
+          "type": "float",
+          "cssName": "--input-border-radius",
+          "origin": null
+        },
         "valid": {
           "value": "#1aad17",
           "type": "color",
@@ -6102,11 +6495,98 @@
           "origin": "--color-green-55"
         }
       },
+      "counter": {
+        "gap": {
+          "value": "8px",
+          "type": "float",
+          "cssName": "--input-counter-gap",
+          "origin": null
+        },
+        "text": {
+          "value": "#6b6b70",
+          "type": "color",
+          "cssName": "--input-counter-text",
+          "origin": "--color-grey-50"
+        }
+      },
+      "description": {
+        "text": {
+          "value": "#6b6b70",
+          "type": "color",
+          "cssName": "--input-description-text",
+          "origin": "--color-grey-50"
+        }
+      },
+      "error-message": {
+        "padding-x": {
+          "value": "8px",
+          "type": "float",
+          "cssName": "--input-error-message-padding-x",
+          "origin": null
+        },
+        "padding-y": {
+          "value": "4px",
+          "type": "float",
+          "cssName": "--input-error-message-padding-y",
+          "origin": null
+        },
+        "surface": {
+          "value": "#ffefec",
+          "type": "color",
+          "cssName": "--input-error-message-surface",
+          "comment": "Inline error box. tokens.css overrides it to red-10 in dark (feedback-error-light is grey there).",
+          "origin": "--color-red-95"
+        },
+        "text": {
+          "value": "#000000",
+          "type": "color",
+          "cssName": "--input-error-message-text",
+          "origin": "--color-core-black"
+        }
+      },
+      "field": {
+        "border-hover": {
+          "value": "#616266",
+          "type": "color",
+          "cssName": "--input-field-border-hover",
+          "comment": "Text-field hover border (production grey-50). Input/border/hover stays the blue selection-control hover.",
+          "origin": "--color-grey-40"
+        }
+      },
+      "gap": {
+        "value": "4px",
+        "type": "float",
+        "cssName": "--input-gap",
+        "origin": null
+      },
       "label": {
         "value": "#000000",
         "type": "color",
         "cssName": "--input-label",
-        "origin": "--color-core-black"
+        "origin": "--color-core-black",
+        "gap": {
+          "value": "6px",
+          "type": "float",
+          "cssName": "--input-label-gap",
+          "origin": null
+        }
+      },
+      "lg": {
+        "height": {
+          "value": "40px",
+          "type": "float",
+          "cssName": "--input-lg-height",
+          "comment": "Size lg (production .input--big): always 40px.",
+          "origin": null
+        }
+      },
+      "padding": {
+        "x": {
+          "value": "8px",
+          "type": "float",
+          "cssName": "--input-padding-x",
+          "origin": null
+        }
       },
       "placeholder": {
         "value": "#6b6b70",
@@ -6151,6 +6631,68 @@
         "origin": null
       }
     },
+    "radio": {
+      "accent": {
+        "default": {
+          "value": "#006eb9",
+          "type": "color",
+          "cssName": "--radio-accent",
+          "origin": "--color-blue-45"
+        },
+        "hover": {
+          "value": "#005685",
+          "type": "color",
+          "cssName": "--radio-accent-hover",
+          "origin": "--color-blue-35"
+        }
+      },
+      "border": {
+        "default": {
+          "value": "#6b6b70",
+          "type": "color",
+          "cssName": "--radio-border",
+          "origin": "--color-grey-50"
+        },
+        "hover": {
+          "value": "#616266",
+          "type": "color",
+          "cssName": "--radio-border-hover",
+          "origin": "--color-grey-40"
+        }
+      },
+      "label": {
+        "value": "#000000",
+        "type": "color",
+        "cssName": "--radio-label",
+        "origin": "--color-core-black"
+      },
+      "list": {
+        "border": {
+          "value": "#e3e4e6",
+          "type": "color",
+          "cssName": "--radio-list-border",
+          "origin": "--color-grey-90"
+        },
+        "separator": {
+          "value": "rgba(0, 0, 0, 0.05)",
+          "type": "color",
+          "cssName": "--radio-list-separator",
+          "origin": "--color-black-a-black-a5"
+        },
+        "surface": {
+          "value": "#ffffff",
+          "type": "color",
+          "cssName": "--radio-list-surface",
+          "origin": "--color-core-white"
+        }
+      },
+      "surface": {
+        "value": "#ffffff",
+        "type": "color",
+        "cssName": "--radio-surface",
+        "origin": "--color-core-white"
+      }
+    },
     "separator": {
       "default": {
         "color": {
@@ -6165,6 +6707,86 @@
         "type": "float",
         "cssName": "--separator-height",
         "origin": null
+      }
+    },
+    "stepper": {
+      "button": {
+        "accent": {
+          "value": "#006eb9",
+          "type": "color",
+          "cssName": "--stepper-button-accent",
+          "origin": "--color-blue-45"
+        },
+        "border": {
+          "value": "#cbccce",
+          "type": "color",
+          "cssName": "--stepper-button-border",
+          "origin": "--color-grey-80"
+        },
+        "disabled-accent": {
+          "value": "#cbccce",
+          "type": "color",
+          "cssName": "--stepper-button-disabled-accent",
+          "origin": "--color-grey-80"
+        },
+        "disabled-surface": {
+          "value": "#f1f3f5",
+          "type": "color",
+          "cssName": "--stepper-button-disabled-surface",
+          "origin": "--color-grey-95"
+        },
+        "hover-surface": {
+          "value": "#e6f7fc",
+          "type": "color",
+          "cssName": "--stepper-button-hover-surface",
+          "origin": "--color-blue-95"
+        },
+        "surface": {
+          "value": "#ffffff",
+          "type": "color",
+          "cssName": "--stepper-button-surface",
+          "origin": "--color-core-white"
+        },
+        "width": {
+          "value": "44px",
+          "type": "float",
+          "cssName": "--stepper-button-width",
+          "origin": null
+        }
+      },
+      "height": {
+        "value": "40px",
+        "type": "float",
+        "cssName": "--stepper-height",
+        "origin": null
+      },
+      "input": {
+        "one-line-width": {
+          "value": "48px",
+          "type": "float",
+          "cssName": "--stepper-input-one-line-width",
+          "origin": null
+        },
+        "wide-width": {
+          "value": "142px",
+          "type": "float",
+          "cssName": "--stepper-input-wide-width",
+          "origin": null
+        },
+        "width": {
+          "value": "80px",
+          "type": "float",
+          "cssName": "--stepper-input-width",
+          "origin": null
+        }
+      },
+      "one-line": {
+        "max-width": {
+          "value": "360px",
+          "type": "float",
+          "cssName": "--stepper-one-line-max-width",
+          "origin": null
+        }
       }
     },
     "tag": {
@@ -6205,6 +6827,16 @@
           "value": "0px",
           "type": "float",
           "cssName": "--tag-padding-y",
+          "origin": null
+        }
+      }
+    },
+    "textarea": {
+      "padding": {
+        "y": {
+          "value": "8px",
+          "type": "float",
+          "cssName": "--textarea-padding-y",
           "origin": null
         }
       }
@@ -6916,35 +7548,35 @@
         "value": "0",
         "type": "float",
         "cssName": "--typography-spacing-0",
-        "comment": "Letter spacing 0% of the font size → CSS 0. The meaning is in the name; the exporter (≥ 1.1.0) derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Captions, labels. See minis-design-system todo-plans/015.",
+        "comment": "No letter spacing. Captions, labels.",
         "origin": null
       },
-      "3": {
-        "value": "0.03em",
+      "1": {
+        "value": "0.01em",
         "type": "float",
-        "cssName": "--typography-spacing-3",
-        "comment": "Letter spacing 3% of the font size → CSS 0.03em. The meaning is in the name; the exporter (≥ 1.1.0) derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Brand lg/xl. See minis-design-system todo-plans/015.",
+        "cssName": "--typography-spacing-1",
+        "comment": "1 % of font size. Brand headings.",
         "origin": null
       },
       "n0_3": {
         "value": "-0.003em",
         "type": "float",
         "cssName": "--typography-spacing-n0_3",
-        "comment": "Letter spacing -0.3% of the font size → CSS -0.003em. Written with a comma because Figma does not allow \".\" in variable names. The meaning is in the name; the exporter derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Body md/sm. See minis-design-system todo-plans/015.",
+        "comment": "−0.3 % of font size. Body md, sm.",
         "origin": null
       },
       "n1": {
         "value": "-0.01em",
         "type": "float",
         "cssName": "--typography-spacing-n1",
-        "comment": "Letter spacing -1% of the font size → CSS -0.01em. The meaning is in the name; the exporter (≥ 1.1.0) derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Heading lg. See minis-design-system todo-plans/015.",
+        "comment": "−1 % of font size. Heading lg.",
         "origin": null
       },
       "n2": {
         "value": "-0.02em",
         "type": "float",
         "cssName": "--typography-spacing-n2",
-        "comment": "Letter spacing -2% of the font size → CSS -0.02em. The meaning is in the name; the exporter (≥ 1.1.0) derives the value from it and ignores the stored number. Not bindable: Figma would apply it as pixels. Text styles type the percentage instead. Used by: Heading 2xl/xl/md/sm. See minis-design-system todo-plans/015.",
+        "comment": "−2 % of font size. Headings 2xl, xl, md, sm.",
         "origin": null
       }
     },
@@ -7024,12 +7656,26 @@
             "fontWeight": 700,
             "fontSize": "24px",
             "lineHeight": "110%",
-            "letterSpacing": "0.03em",
+            "letterSpacing": "0.01em",
             "textDecoration": "none",
             "textTransform": "uppercase"
           },
           "type": "typography",
           "cssName": "--typography-brand-heading-lg",
+          "comment": "For banner and card headlines"
+        },
+        "md": {
+          "value": {
+            "fontFamily": "Kensington",
+            "fontWeight": 700,
+            "fontSize": "24px",
+            "lineHeight": "110%",
+            "letterSpacing": "0.01em",
+            "textDecoration": "none",
+            "textTransform": "uppercase"
+          },
+          "type": "typography",
+          "cssName": "--typography-brand-heading-md",
           "comment": "For banner and card headlines"
         },
         "xl": {
@@ -7038,7 +7684,7 @@
             "fontWeight": 700,
             "fontSize": "32px",
             "lineHeight": "110%",
-            "letterSpacing": "0.03em",
+            "letterSpacing": "0.01em",
             "textDecoration": "none",
             "textTransform": "uppercase"
           },

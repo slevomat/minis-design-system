@@ -3,7 +3,7 @@ id: 003
 title: Mini*S redefinition — overview of the rollout and every plan in it
 status: draft
 created: 2026-11-13
-updated: 2026-12-06
+updated: 2026-12-22
 owner: Lexislav
 ---
 
@@ -285,6 +285,7 @@ fully done.
 |---|---|---|
 | 5 | **011** Stylelint "tokens only" | Rule 2 by machine; extends production's existing config |
 | 6 | **022** Accessibility checks | Rule 3 by machine: token-pair contrast, axe over Storybook |
+| — | **037** Figma binding audit | Rule 2 on the Figma side: variants that lost their variable bindings. Its pilot (the button) waits on nothing |
 
 **Step 3 — Registry, review and the AI layer (January).**
 
@@ -428,6 +429,7 @@ Status as of 2026-11-20. "Open" counts unticked phase checkboxes.
 | 034 | Illustrations and animation — `/minis:illustration`, `/minis:animate`, static `<minis-illustration>` | draft | 1 / 7 | the illustration designer as reviewer of every proposal; motion export format for code (phase 6) |
 | 035 | Design coach — advice after edits and Figma writes, `/minis:coach`; absorbs 026 | draft | 4 / 3 | owner decisions 2026-12-06 (in the plugin, edit hook + toast + skill, panel later); phases 1–4 done 2026-12-06 (minis 0.3.0, live-tested); `tokens` set waits on 011 / 013 like 026 did |
 | 036 | Inputs from production — production form controls as Mini*S components (code + Figma + docs), one session each | in-progress | 0 / 11 | nothing; text input + field anatomy (session 1) gates waves 2–3 |
+| 037 | Figma binding audit — read-only check of every variant in MiniS DS for unbound values, detached copies and docs-kit leaks; run through `/minis:coach` | draft | 0 / 6 | nothing for the pilot; phase 5 needs 011/012's naming table, phase 6 a REST check (question 4) |
 
 **The three blockers that hold most of the rest:**
 
@@ -459,7 +461,7 @@ yet.**
 | ~~**G11**~~ | **Now plan 029** (2026-11-13). Mobile app: take over MiniS token names and structure (decision 6, accepted) | 5 | Only a late phase of 012 today. Values are already taken over, and Style Dictionary already writes `Tokens.kt`. Open whether the app also takes the web components. |
 | **G12** | **Decided 2026-11-26, carried out under plan 030** (phase 3). Layout spacing: Figma's Layout collection and `tokens.css` disagreed on `--spacing-layout-*`, and the Figma modes didn't line up with the CSS tiers | 1 | ~~Found in the 2026-11-20 re-export (commit `8941c96`).~~ Settled: production's `_variables.styl` carries the same Figma Layout collection mode for mode (`$layout-{mode}-spacing-*`, `+mobile-small()` = `2xs` … `+desktop()` = `lg`), so **Figma is right and `tokens.css` follows it**; CSS tiers map 1:1 to the modes, named like the breakpoints (`default` < 360, `2xs` 360, `xs` 408, `sm` 600, `md` 768, `lg` 1008, `xl` 1256, `2xl`+); container padding 16px from 408px (Figma `xs` fixed), Figma `default` container padding 32 → 8; `--container-width` 1240px from `lg`. Decisions and the per-value table in plan 030 → "Decided". |
 | **G13** | **No plan yet** (2026-11-20). Figma ≠ `tokens.css` outside layout: decide per token which side is right, then merge into `tokens.css` or fix Figma | 1 | From the same re-export. Dark mode: `--color-interaction-primary-{surface,border}` Figma blue-65 / CSS blue-45, `-hover-{surface,border}` blue-75 / blue-35; `--color-interaction-secondary-border` grey-70 / grey-80; `--color-interaction-danger-surface` `var(--color-surface-primary)` / transparent; `--color-interaction-transparent-hover-border` white / blue-95. Light and dark: `--tag-padding-x` Figma `var(--spacing-layout-sm)` / CSS `var(--spacing-layout-xs)`; `--color-blue-10` hue 238 / 239. Fixed already: the Gift `Theme/background` and `Theme/Surface/*` aliases in Figma (2026-11-20), visible in `tokens.json` after the next export. Not started. |
-| **G14** | **No plan yet** (2026-11-20). Brand text (Kensington) weight and letter spacing: Mini*S vs production | 1 | Production (`../slevomat`): `$typography-brand-heading-{lg,xl}-font-weight = 700`, every Kensington and fallback `@font-face` (Impact, local Arial Narrow Bold) declared at 700, so nothing is synthesised; brand xl letter spacing `0.01em`. Figma text styles: weight 700, letter spacing `0.03em` (lg and xl). Mini*S `tokens.css`: `--typography-brand-weight: 400`, only because the public Bebas Neue fallback ships 400 and 700 would fake-bold it. Options: Mini*S at 700 with its own weight-700 `@font-face` for the fallback (production's approach); decide 0.01em vs 0.03em for xl. Touches CLAUDE.md's brand rule and plan 016. Not started. |
+| **G14** | **No plan yet** (2026-11-20). Brand text (Kensington) weight and letter spacing: Mini*S vs production | 1 | Production (`../slevomat`): `$typography-brand-heading-{lg,xl}-font-weight = 700`, every Kensington and fallback `@font-face` (Impact, local Arial Narrow Bold) declared at 700, so nothing is synthesised; brand xl letter spacing `0.01em`. Figma text styles: weight 700, letter spacing `0.03em` (lg and xl). Mini*S `tokens.css`: `--typography-brand-weight: 400`, only because the public Bebas Neue fallback ships 400 and 700 would fake-bold it. **Letter spacing settled 2026-12-22: 1 % (`0.01em`) for every brand heading** (plan 016). Weight still open: Mini*S at 700 with its own weight-700 `@font-face` for the fallback is production's approach. Touches CLAUDE.md's brand rule. Not started. |
 
 Dropped from an earlier gap list because things moved: *redirect `colors.styl` aliases* (Nette did
 it on 2026-11-02) and *typography adoption* (plans 015, 016 and 014 cover it; what is left is

@@ -118,7 +118,7 @@ export const promoCardStyles = css`
     /* Production: clamp(20px, 7.4cqi, 48px) — 31px on a 414px card, 22px on 304px. */
     font-size: clamp(var(--pixel-px-20), 7.4cqi, var(--linear-sp-linear-12));
     line-height: var(--typography-line-height-110);
-    letter-spacing: var(--typography-spacing-3);
+    letter-spacing: var(--typography-spacing-1);
     text-transform: uppercase;
     text-wrap: balance;
     color: var(--promo-card-headline-text);

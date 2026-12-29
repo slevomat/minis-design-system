@@ -275,12 +275,12 @@ Three rules hold at every breakpoint and for any number of heading lines:
 
    | Heading | Seal | Gap after the last character |
    |---|---|---|
-   | 32px (below a 1480px viewport) | `size="sm"` — 32px | 4px (`--linear-sp-linear-1`) |
-   | 56px (1480px viewport and up) | `size="md"` — 43px | 8px (`--linear-sp-linear-2`) |
+   | 32px, or 40px from a 600px viewport | `size="sm"` — 32px | 4px (`--linear-sp-linear-1`) |
+   | 56px (768px viewport and up) | `size="md"` — 43px | 8px (`--linear-sp-linear-2`) |
 
    The heading steps up on a **viewport** media query (`--typography-brand-xl-size`), not
    on the component's width, so the component reads the heading's computed font-size
-   (`_updateBadgeSize()`: `md` from 44px, midway between the two) and sets the badge's
+   (`_updateBadgeSize()`: `md` from 44px, between 40px and 56px) and sets the badge's
    `size` attribute. It re-runs whenever the heading resizes (a `ResizeObserver` on
    `.heading`), so it follows viewport changes even inside a fixed-width column. The gap
    comes from the `.badge-anchor--md` class. No in-between sizes, no `em` scaling.
@@ -363,9 +363,9 @@ variants. They are a by-product of the Figma setup, not seven code concepts.
 |---|---|---|
 | Font family | `--typography-font-family-brand` | `'Kensington', 'Bebas Neue', 'Arial Narrow', sans-serif` |
 | Font weight | `--typography-brand-weight` | 400 |
-| Font size | `--typography-brand-xl-size` | 32px (mobile) → 56px (desktop ≥xl) |
+| Font size | `--typography-brand-xl-size` | 32px → 40px from 600px → 56px from 768px |
 | Line height | `--typography-brand-xl-line-height` | 1.1 |
-| Letter spacing | `--typography-spacing-3` | 0.03em (3 % of the font size) |
+| Letter spacing | `--typography-spacing-1` | 0.01em (1 % of the font size) |
 | Transform | — | `uppercase` |
 
 > **The brand face is not distributed.** Kensington Compressed Bold is

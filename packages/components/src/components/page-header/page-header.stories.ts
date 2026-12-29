@@ -40,7 +40,7 @@ const meta: Meta = {
   <li><strong><code>message</code> slot</strong>: the draft "Message on product" banner above the tag.</li>
   <li><strong><code>controls</code> slot</strong>: controls row below the content — stacked full-width on mobile, a row up to 600px wide on desktop where buttons hug and everything else grows.</li>
 </ul>
-<p>The badge seal uses the <strong>badge's own sizes, paired with the heading</strong> as in Figma: <code>sm</code> (32px) with a 4px gap next to the 32px heading, <code>md</code> (43px) with an 8px gap next to the 56px heading (1480px viewport and up). It sits exactly centred on the <strong>last line's line-height</strong>, right after the last character — for any number of heading lines, in every layout. The seal size and gap are fixed by the design system and cannot be overridden. Keep the heading slot inline-level; a block-level child pushes the badge onto its own line.</p>
+<p>The badge seal uses the <strong>badge's own sizes, paired with the heading</strong> as in Figma: <code>sm</code> (32px) with a 4px gap next to the 32px and 40px heading, <code>md</code> (43px) with an 8px gap next to the 56px heading (768px viewport and up). It sits exactly centred on the <strong>last line's line-height</strong>, right after the last character — for any number of heading lines, in every layout. The seal size and gap are fixed by the design system and cannot be overridden. Keep the heading slot inline-level; a block-level child pushes the badge onto its own line.</p>
 <blockquote style="border-left:4px solid var(--color-interaction-danger-accent,#e8112d);padding:.5rem 1rem;margin:1rem 0;background:var(--color-surface-faded,#f1f3f5)">
   <p style="margin:0 0 .5rem"><strong>⚠️ The heading needs the licensed Kensington font for a 1:1 match with Figma.</strong></p>
   <p style="margin:0 0 .5rem">Kensington Compressed Bold is Slevomat-proprietary and is <strong>not shipped with this design system</strong>. If it is not available on the machine rendering the page, the heading falls back to <a href="https://fonts.google.com/specimen/Bebas+Neue" target="_blank" rel="noopener noreferrer">Bebas Neue</a> (Google Fonts) — a close condensed all-caps substitute, but <strong>taller and narrower</strong>. Headlines re-flow slightly and <strong>will not match the Figma design pixel-for-pixel</strong>. Judge final brand typography only on a machine that has the real font.</p>
@@ -663,7 +663,7 @@ export const BadgeAnchoring: Story = {
 The badge always lands on the <strong>last line</strong> of the heading, centred on that
 line's line-height, right after the last character — one line or five, at any breakpoint.
 It uses the badge's own sizes, paired with the heading: <code>sm</code> (32px, 4px gap) next to the
-32px heading, <code>md</code> (43px, 8px gap) next to the 56px heading from a 1480px viewport.
+32px and 40px heading, <code>md</code> (43px, 8px gap) next to the 56px heading from a 768px viewport.
 <br><br>
 Every banner uses the same seal — its size and gap are fixed by the design system, with no
 per-instance override.

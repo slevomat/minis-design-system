@@ -3,7 +3,7 @@ id: 011
 title: Enforce "tokens only" with Stylelint
 status: draft
 created: 2026-10-29
-updated: 2026-11-13
+updated: 2026-12-16
 owner: Lexislav
 ---
 
@@ -83,6 +83,10 @@ whose list of valid names is read from the built tokens — so new tokens need n
 
 1. **Fallback policy (blocking).** Are literal fallbacks `var(--x, #hex)` allowed, or only token
    fallbacks `var(--x, var(--y))`? Decides whether 287 fallbacks are violations.
+   *Evidence (2026-12-16, plan 037 review): literal fallbacks go stale.* `menu.styles.ts` and
+   `checkbox.styles.ts` fall back to `#4a90d9` for `--color-border-focus`, which resolves to
+   `--color-blue-65: oklch(0.71 0.14 227)`, a different blue. The fallback renders only when the
+   token is missing, but AI tools copy the pattern. Point for "token fallbacks only".
 2. **Canonical token names (blocking).** `tokens.css` or `tokens.json`? They drift (CLAUDE.md →
    "Figma-export naming drift"), and the unknown-property check needs exactly one list.
 3. **Who owns exceptions** — who approves a new allow-list entry or a `stylelint-disable`?

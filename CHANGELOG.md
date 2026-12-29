@@ -2,12 +2,83 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-29
+
+### Search — no tokens of its own, 1:1 with Figma
+
+- `<minis-search>` uses only `--input-*` and general tokens, the same ones the Figma `search` set binds. The mapping is in `docs/ai-prompts/components/search.md`.
+- Side padding follows the other fields: the magnifier sits 8 px in (was 12 px, 10 px from 1008 px) and text with a submit button starts 8 px in (was 12 px). Text after the magnifier stays at 32 px.
+- Clear and submit buttons are exactly as wide as the field is high (were 2 px narrower than in Figma). The loading dots no longer touch the submit button.
+- Figma `search` (`6933:534`): side padding, magnifier gap, submit corners and inset-shadow colour bound to variables; typed 1 px paddings removed.
+
+#### Tokens
+
+- **Removed** (added 2026-12-16, each only renamed another token): `--search-width` (now `100%`), `--search-icon` → `--color-text-accent-link`, `--search-icon-inset` and `--search-padding-start-plain` → `--input-padding-x`, `--search-padding-start` → `--input-padding-x` + 16 px + `--linear-sp-linear-2`, `--search-clear-icon` → `--color-text-secondary`, `--search-clear-icon-hover` → `--color-text-primary`, `--search-submit-active-surface` → `--color-interaction-primary-surface`, `--search-submit-active-icon` → `--color-interaction-primary-accent`.
+
+## 2026-12-22
+
+### Tokens — brand headings step at tablet, 1% letter spacing, new `md`
+
+Follows feedback from Slevomat's production developers on the token import.
+
+- **Sizes** now reach their maximum from 768px, as production's `clamp()` does (about 800px), instead of 1480px:
+  - `--typography-brand-xl-size`: 32px → **40px from 600px → 56px from 768px** (was 32px, 56px from 1480px)
+  - `--typography-brand-lg-size`: 24px → **32px from 600px → 40px from 768px** (was 24px, 32px from 1480px)
+- **Added** for special cases that keep one size: `--typography-brand-md-size: var(--typography-size-2xl)` (24px at every breakpoint) and `--typography-brand-md-line-height: var(--typography-line-height-110)`.
+- **Breaking — letter spacing:** `--typography-spacing-3` (`0.03em`) is removed and replaced by `--typography-spacing-1: 0.01em`. Brand headings are the only text that used it.
+- Figma: `Typography/spacing/3%` is renamed to `1%`, `typography/brand/md/{size,line-height}` are added, and the letter-spacing variables have short descriptions (they end up as comments in production's `_variables.styl`).
+- Figma text styles: `Brand/Heading/xl` and `lg` use 1% letter spacing, `Brand/Heading/md` is new.
+- `pnpm tokens:check` expects the new letter-spacing set and the `md` tokens.
+- `tokens.json` and `tokens.rgb.json` re-exported (exporter 1.3.2). They also carry a rename already made in Figma for the textarea work: `--textarea-counter-{gap,text}` → `--input-counter-{gap,text}`. The code for it lands with that work; `tokens.css` is unchanged here.
+
+### Page Header, Promo Card — brand heading changes
+
+- **Page Header heading**: 40px from a 600px viewport and 56px from 768px (was 32px up to 1480px); letter spacing 3% → 1%. The badge seal is `sm` next to the 32px and 40px heading, `md` next to 56px.
+- **Promo Card headline**: letter spacing 3% → 1%. Its size is unchanged.
+
+### Breadcrumbs — dark text follows production's `$color-text-primary`
+
+- Production replaced its hardcoded `light-dark(#000, $color-grey-90)` with `$color-text-primary` ([issue 46](https://github.com/slevomat/minis-design-system/issues/46), live since 2026-12-21), so the breadcrumbs text no longer needs its own dark value. Light mode is unchanged. The chevron keeps its grey-70 dark override.
+- Docs: `breadcrumbs.md` describes the new values; `input.md` drops "Value text, dark" from the differences, because production's input text now matches Mini*S.
+
+#### Tokens
+
+- `--breadcrumbs-text` in dark: `var(--color-grey-90)` (#e3e4e6) → `var(--color-text-primary)` (#f1f3f5). The dark override is removed.
+
+### Tag — Figma toggle icon follows its tokens
+
+- Figma `tag/toggle` (`3805:1161`), all 16 variants: the icon fill was a raw `#000000`, so the heart stayed black in dark mode and `In Color=true` never showed the red one. It is now bound to `Color/Interaction/secondary/default/accent` (`In Color=false`, same as the label) or `Color/Interaction/danger/default/accent` (`In Color=true`), as `<minis-tag variant="toggle">` already does. The hidden `Icon/close` layers are bound too. No code or token change. Tag docs card has a 22 Dec 2026 changelog row.
+- Figma `tag/toggle`, icon only + disabled + in colour (`4661:1284`): the icon is now the outline `Icon/heart` (was `Icon/heart-fill`). Only `State=Toggled` uses the filled heart; every other state uses the outline.
+
+### Topbar — Figma sun and moon icons follow the theme
+
+- Figma `TopBar`, `vibe-apps` (`5156:9285`): the icons in the light/dark toggle (`6761:1373`, `6761:1379`) had a raw `#000000` fill and stayed black in dark mode. Both are now bound to `Color/Interaction/secondary/default/accent`. No code or token change. Topbar docs card has a 22 Dec 2026 changelog row.
+
 ## 2026-12-16
 
 ### Navigation — Figma idle underline is transparent, as production
 
 - Figma `Navigation-item` (`3470:607`), `State=default` (both variants): the underline stroke is now `Color/core/transparent` (was `Color/white-a/white-a5`, a faint line in dark mode). Production's `.horizontal-nav__link` and `.navigation__link` have `border-bottom 3px solid transparent`; `<minis-navigation-item>` was already transparent, so code is unchanged. Navigation docs card has a 16 Dec 2026 changelog row.
 - Idle text stays `Color/Text/primary` / `--color-text-primary` (#f1f3f5 in dark), which is production's own semantic `$color-dark-text-primary`. Production's nav links and body text hardcode `light-dark(#000, $color-grey-90)` (#e3e4e6) instead; that is noted for production, not copied.
+
+### Search — new `<minis-search>` (plan 036, session 10a)
+
+One search field for production's three (header `.header-search__form`, error page `.search__form`, filters `.autocomplete--filters`). Owner's choices (2026-12-16): the base input skin, and with submit the magnifier moves right into the button.
+
+- Subclass of `MinisFormField` on the `<minis-input>` skin: `size` = `md` | `lg`, hover, focus, error, disabled, readonly, `loading`; native `<input type="search">` without its own decorations.
+- Leading magnifier in link colour (filters); a clear button once there is a value, Escape clears too (`clear` + `input` events).
+- `submit-label` adds a submit button with the magnifier, blue with a white icon while the field has focus (error page `--active`). Enter and the button fire a cancelable `search` event (`detail.value`) and submit the surrounding form.
+- The label is visually hidden by default and still names the field for screen readers; `label-visible` shows it. Width 100 % of its column.
+- A `results` slot / part is reserved for `<minis-autocomplete>` (session 10b). Differences from production in `docs/ai-prompts/components/search.md`.
+- Stories *Components → Inputs → Search*; `search.figma.ts` passes `pnpm figma:parse`. Figma: `search` component set on 📁 Inputs with a docs card and a Storybook dev resource.
+
+#### Tokens
+
+- **New** `--search-width`: `100%`.
+- **New** `--search-icon`: `var(--color-text-accent-link)`; `--search-icon-inset`: `var(--linear-sp-linear-3)`, `var(--pixel-px-10)` from 1008 px.
+- **New** `--search-padding-start`: `var(--pixel-px-32)`; `--search-padding-start-plain`: `var(--linear-sp-linear-3)`.
+- **New** `--search-clear-icon`: `var(--color-text-secondary)`; `--search-clear-icon-hover`: `var(--color-text-primary)`.
+- **New** `--search-submit-active-surface`: `var(--color-interaction-primary-surface)`; `--search-submit-active-icon`: `var(--color-interaction-primary-accent)`.
 
 ### Input — new `<minis-input>` and the shared field anatomy (plan 036, session 1)
 
@@ -51,7 +122,7 @@ Production's `textarea` (`_base.styl:375-404`) on the shared field anatomy, prod
 - Production skin: min-height 40 px (32 px from 1008 px), padding 8 px, 22 px lines from 1008 px, `resize: vertical`; `rows` (default 2).
 - `autoresize`: grows with the text and shrinks back, from the `rows` height up to `--textarea-max-height`, then scrolls (production `.js-autoresize-textarea`).
 - Character counter: any `maxlength` shows `n/max` right-aligned on the description row (production `max-length-indicator.ts`), linked via `aria-describedby`; `no-counter` hides it; a longer value set from code turns it red.
-- The counter lives in the shared base `MinisFormField` (new `maxlength`, `counter`, `no-counter`; description row wrapped in a `meta` part), so **`<minis-input>` gets it too**, opt-in with `counter` (codes and phone numbers don't want one). Subclasses choose the default through `counterByDefault`.
+- The counter lives in the shared base `MinisFormField` (new `maxlength`, `counter`, `no-counter`; description row wrapped in a `meta` part), so **`<minis-input>` gets it too**, opt-in with `counter` (codes and phone numbers don't want one). `<minis-search>` inherits it the same way. Subclasses choose the default through `counterByDefault`.
 - Stories *Components → Inputs → Textarea*; `textarea.figma.ts` passes `pnpm figma:parse`. Differences from production (mobile line height, counter look, hard limit, autoresize also shrinks) are in `docs/ai-prompts/components/textarea.md`.
 - Figma: `textarea` component set (`6929:1053`, `Size` × `State` × `Counter`) on 📁 Inputs with a docs card and a Storybook dev resource; new `.Components` `Textarea/padding/y`, `Input/counter/gap`, `Input/counter/text`, Layout `textarea/min-height`, and the Figma-only `figma-only/textarea/line-height`, `figma-only/textarea/lg-line-height`.
 
@@ -95,6 +166,19 @@ Production's native select (`_base.styl:310-319, 390-410, 454-461`) on the share
 #### Tokens
 
 - **New** `--select-option-disabled-text`: `var(--color-grey-80)`, dark `var(--color-grey-60)` (production `option[disabled]`). CSS only — no Figma variable (the option list is native).
+
+### Tokens — Figma re-export with the input variables
+
+- Figma re-export (exporter 1.3.2, 2026-12-16): `tokens.json` / `tokens.rgb.json` now carry the plan 036 input variables — 3 Layout (`--input-height`, `--input-font-size`, `--textarea-min-height`) and 35 Components (`--input-*`, `--radio-*`, `--textarea-*`, `--stepper-*`), all resolving to the values in `tokens.css`. Nothing removed, renamed or re-valued; `tokens:check` passes; the Storybook Tier toolbar shows the 3 new Layout tokens after a restart.
+- The `--textarea-*` tokens reach `tokens.css` with the textarea branch (PR #49); until then `tokens:check --css` warns about `--textarea-min-height` only.
+- Figma binds two of them differently from `tokens.css`, same values: `--input-border-radius` → `--radius-radius-8` (CSS `--border-radius-md`), `--stepper-button-disabled-accent` → `--color-interaction-secondary-border` (CSS grey-80 / dark grey-70 primitives).
+
+### Plugin — `minis` 0.3.9: the docs card template carries the TODO pill
+
+- **`/minis:figma-docs`**: the `Docs card — template` header is now a `pills` row — Storybook, then `TODO #NNN` (both with `REPLACE-ME` URLs). Set the TODO pill when a todo plan covers the component, delete it otherwise; the clone recipe in `kit.md` picks both pills by position.
+- Figma (docs kit, Figma-only): TODO pills added to the cards of every open plan that covers one — #001 (Primitives, Heritage palette), #002 (Deal Card, Promo Card), #030 (Breakpoints, Containers, Production layouts report), #031 (Homepage findings), #034 (Illustrations), #036 (Input, Radio, File upload).
+- Plugin README version table: row for 0.3.9.
+- Version `0.3.8` → `0.3.9`.
 
 ### Plugin — `minis` 0.3.8: docs cards link their todo plan
 

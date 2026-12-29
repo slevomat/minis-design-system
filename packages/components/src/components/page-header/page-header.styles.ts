@@ -122,10 +122,10 @@ export const pageHeaderStyles = css`
   .heading {
     font-family: var(--typography-font-family-brand, 'Kensington', 'Bebas Neue', sans-serif);
     font-weight: var(--typography-brand-weight, 400);
-    /* responsive token: 32px at base → 56px at xl+ breakpoint */
+    /* responsive token: 32px → 40px from 600px → 56px from 768px */
     font-size: var(--typography-brand-xl-size, 32px);
     line-height: var(--typography-brand-xl-line-height, 1.1);
-    letter-spacing: var(--typography-spacing-3, 0.03em);
+    letter-spacing: var(--typography-spacing-1, 0.01em);
     text-transform: uppercase;
     color: var(--page-header-text);
     text-align: center;

@@ -124,10 +124,11 @@ the sections and cards you don't need. Never rebuild the shell by hand. Inside `
 are split by divider lines. The follow-up cards have no divider, because the card edge does that
 job. Order is fixed:
 
-1. **header**: `.link` pill, **always labelled `Storybook`** and hyperlinked to the closest
-   Storybook page (see "Storybook link" below). When a todo plan covers the component, a `pills`
-   row instead: Storybook pill, then a `Type=TODO` pill (see "TODO link"). Then the title in
-   `.docs/heading-1` and the description in `.docs/description`.
+1. **header**: a `pills` row — the `.link` pill, **always labelled `Storybook`** and hyperlinked to
+   the closest Storybook page (see "Storybook link" below), then the `Type=TODO` pill (see
+   "TODO link"). The template carries both with `REPLACE-ME` URLs: set the TODO pill when a todo
+   plan covers the component, delete it otherwise. Then the title in `.docs/heading-1` and the
+   description in `.docs/description`.
 2. **overview**: label FUNCTIONALITY OVERVIEW. 2–4 columns, each a `.docs/column-title` + a
    bulleted `.docs/small` list (Variants, Size, States, Breakpoint, Other). Use the Figma property
    names and values exactly (`sm | md | lg`, not "small"). If one component set has sub-parts,

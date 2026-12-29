@@ -578,7 +578,74 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
-      <!-- 2026-12-16 (input, file upload, textarea, radio, select, stepper) -->
+      <!-- 2026-12-29 (search without own tokens) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-29" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-29</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-29">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Search — no tokens of its own, 1:1 with Figma</h3>
+      <ul>
+        <li><code>&lt;minis-search&gt;</code> uses only <code>--input-*</code> and general tokens, the same ones the Figma <code>search</code> set binds.</li>
+        <li>Side padding follows the other fields: magnifier 8px in (was 12px, 10px from 1008px), text with a submit button 8px in (was 12px). Text after the magnifier stays at 32px.</li>
+        <li>Clear and submit buttons are exactly as wide as the field is high. The loading dots no longer touch the submit button.</li>
+        <li>Figma <code>search</code>: side padding, magnifier gap, submit corners and inset-shadow colour bound to variables.</li>
+        <li><strong>Tokens removed:</strong> <code>--search-width</code> (now <code>100%</code>), <code>--search-icon</code> → <code>--color-text-accent-link</code>, <code>--search-icon-inset</code> and <code>--search-padding-start-plain</code> → <code>--input-padding-x</code>, <code>--search-padding-start</code> → <code>--input-padding-x</code> + 16px + <code>--linear-sp-linear-2</code>, <code>--search-clear-icon</code> → <code>--color-text-secondary</code>, <code>--search-clear-icon-hover</code> → <code>--color-text-primary</code>, <code>--search-submit-active-surface</code> → <code>--color-interaction-primary-surface</code>, <code>--search-submit-active-icon</code> → <code>--color-interaction-primary-accent</code>.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
+      <!-- 2026-12-22 (breadcrumbs dark text, tag toggle and topbar icons in Figma) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-22" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-22</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-22">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Tokens — brand headings step at tablet, 1% letter spacing, new <code>md</code></h3>
+      <p>Follows feedback from Slevomat's production developers on the token import.</p>
+      <ul>
+        <li><strong>Sizes</strong> now reach their maximum from 768px, as production's <code>clamp()</code> does (about 800px), instead of 1480px: <code>--typography-brand-xl-size</code> 32px → 40px from 600px → 56px from 768px (was 32px, 56px from 1480px); <code>--typography-brand-lg-size</code> 24px → 32px from 600px → 40px from 768px (was 24px, 32px from 1480px).</li>
+        <li><strong>Added</strong> for special cases that keep one size: <code>--typography-brand-md-size: var(--typography-size-2xl)</code> (24px at every breakpoint) and <code>--typography-brand-md-line-height: var(--typography-line-height-110)</code>.</li>
+        <li><strong>Breaking — letter spacing:</strong> <code>--typography-spacing-3</code> (<code>0.03em</code>) is removed and replaced by <code>--typography-spacing-1: 0.01em</code>. Brand headings are the only text that used it.</li>
+        <li>Figma: <code>Typography/spacing/3%</code> is renamed to <code>1%</code>, <code>typography/brand/md/{size,line-height}</code> are added, and the letter-spacing variables have short descriptions (they end up as comments in production's <code>_variables.styl</code>).</li>
+        <li>Figma text styles: <code>Brand/Heading/xl</code> and <code>lg</code> use 1% letter spacing, <code>Brand/Heading/md</code> is new.</li>
+        <li><code>pnpm tokens:check</code> expects the new letter-spacing set and the <code>md</code> tokens.</li>
+        <li><code>tokens.json</code> and <code>tokens.rgb.json</code> re-exported (exporter 1.3.2). They also carry a rename already made in Figma for the textarea work: <code>--textarea-counter-gap</code> / <code>-text</code> → <code>--input-counter-gap</code> / <code>-text</code>. The code for it lands with that work; <code>tokens.css</code> is unchanged here.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Page Header, Promo Card — brand heading changes</h3>
+      <ul>
+        <li><strong>Page Header heading</strong>: 40px from a 600px viewport and 56px from 768px (was 32px up to 1480px); letter spacing 3% → 1%. The badge seal is <code>sm</code> next to the 32px and 40px heading, <code>md</code> next to 56px.</li>
+        <li><strong>Promo Card headline</strong>: letter spacing 3% → 1%. Its size is unchanged.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Breadcrumbs — dark text follows production's <code>$color-text-primary</code></h3>
+      <ul>
+        <li>Production replaced its hardcoded grey-90 dark text with <code>$color-text-primary</code> (<a href="https://github.com/slevomat/minis-design-system/issues/46">issue 46</a>, live since 2026-12-21), so the breadcrumbs text no longer needs its own dark value. Light mode is unchanged. The chevron keeps its grey-70 dark override.</li>
+        <li>Docs: <code>breadcrumbs.md</code> describes the new values; <code>input.md</code> no longer lists the dark value text as a difference, because production's input text now matches Mini*S.</li>
+        <li><strong>Tokens:</strong> <code>--breadcrumbs-text</code> in dark: <code>var(--color-grey-90)</code> (#e3e4e6) → <code>var(--color-text-primary)</code> (#f1f3f5). The dark override is removed.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Tag — Figma toggle icon follows its tokens</h3>
+      <ul>
+        <li>Figma <code>tag/toggle</code>, all 16 variants: the icon fill was a raw black, so the heart stayed black in dark mode and <code>In Color=true</code> never showed the red one. It is now bound to <code>Color/Interaction/secondary/default/accent</code> (<code>In Color=false</code>, same as the label) or <code>Color/Interaction/danger/default/accent</code> (<code>In Color=true</code>), as <code>&lt;minis-tag variant="toggle"&gt;</code> already does. The hidden <code>Icon/close</code> layers are bound too. No code or token change.</li>
+        <li>Figma <code>tag/toggle</code>, icon only + disabled + in colour: the icon is now the outline <code>Icon/heart</code> (was <code>Icon/heart-fill</code>). Only <code>State=Toggled</code> uses the filled heart; every other state uses the outline.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Topbar — Figma sun and moon icons follow the theme</h3>
+      <ul>
+        <li>Figma <code>TopBar</code>, <code>vibe-apps</code>: the icons in the light/dark toggle had a raw black fill and stayed black in dark mode. Both are now bound to <code>Color/Interaction/secondary/default/accent</code>. No code or token change.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
+      <!-- 2026-12-16 (input, file upload, textarea, radio, select, stepper, search) -->
       <div class="cl-heading">
         <h2 id="2026-12-16" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-16</h2>
         <button class="cl-copy-btn" data-anchor="2026-12-16">
@@ -591,6 +658,15 @@ const changelogHTML = `
       <ul>
         <li>Figma <code>Navigation-item</code>, <code>State=default</code>: the underline is now <code>Color/core/transparent</code> (was <code>white-a5</code>, a faint line in dark mode), as production's <code>border-bottom 3px solid transparent</code>. The web component was already transparent.</li>
         <li>Idle text stays <code>--color-text-primary</code> (#f1f3f5 in dark), production's own semantic token; production's nav links hardcode grey-90 (#e3e4e6) instead.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Search — new <code>&lt;minis-search&gt;</code></h3>
+      <ul>
+        <li>One search field for production's three (header, error page, filters), on the Input skin: sizes <code>md</code> / <code>lg</code>, hover, focus, error, disabled, <code>loading</code>.</li>
+        <li>Leading magnifier, clear button once there is a value (Escape clears too). <code>submit-label</code> adds a submit button: the magnifier moves into it and turns blue while the field has focus. Enter and the button fire a cancelable <code>search</code> event and submit the form.</li>
+        <li>Label visually hidden by default, still read by screen readers (<code>label-visible</code> shows it). A <code>results</code> slot is reserved for the autocomplete.</li>
+        <li>New story <em>Components → Inputs → Search</em>; Figma <code>search</code> on the Inputs page with a docs card.</li>
+        <li><strong>Tokens:</strong> new <code>--search-width</code> (100%), <code>--search-icon</code> (<code>var(--color-text-accent-link)</code>), <code>--search-icon-inset</code> (12px, 10px from 1008px), <code>--search-padding-start</code> (32px), <code>--search-padding-start-plain</code> (12px), <code>--search-clear-icon</code> (<code>var(--color-text-secondary)</code>), <code>--search-clear-icon-hover</code> (<code>var(--color-text-primary)</code>), <code>--search-submit-active-surface</code> (<code>var(--color-interaction-primary-surface)</code>), <code>--search-submit-active-icon</code> (<code>var(--color-interaction-primary-accent)</code>).</li>
       </ul>
 
       <h3 style="margin-top:1rem">Input — new <code>&lt;minis-input&gt;</code> and the shared field anatomy</h3>
@@ -616,7 +692,7 @@ const changelogHTML = `
         <li>Production's textarea on the shared field anatomy (<code>MinisFormField</code>): label, description, inline error, form association, sizes <code>md</code> / <code>lg</code>, <code>loading</code>.</li>
         <li>Production skin: min-height 40 px (32 px from 1008 px), padding 8 px, 22 px lines from 1008 px, <code>resize: vertical</code>; <code>rows</code> (default 2).</li>
         <li><code>autoresize</code>: grows with the text and shrinks back, up to <code>--textarea-max-height</code>, then scrolls.</li>
-        <li>Character counter: any <code>maxlength</code> shows <code>n/max</code> right-aligned on the description row; <code>no-counter</code> hides it. The counter lives in the shared <code>MinisFormField</code>, so <code>&lt;minis-input&gt;</code> has it too, opt-in with <code>counter</code>.</li>
+        <li>Character counter: any <code>maxlength</code> shows <code>n/max</code> right-aligned on the description row; <code>no-counter</code> hides it. The counter lives in the shared <code>MinisFormField</code>, so <code>&lt;minis-input&gt;</code> has it too, opt-in with <code>counter</code>. <code>&lt;minis-search&gt;</code> inherits it the same way.</li>
         <li>New story <em>Components → Inputs → Textarea</em>; Figma <code>textarea</code> component set (Size × State × Counter) with a docs card. Differences from production in <code>docs/ai-prompts/components/textarea.md</code>.</li>
         <li><strong>Tokens:</strong> new <code>--textarea-min-height</code> (<code>var(--pixel-px-40)</code>, <code>var(--pixel-px-32)</code> from 1008px), <code>--textarea-lg-min-height</code> (<code>var(--pixel-px-40)</code>), <code>--textarea-padding-y</code> (<code>var(--linear-sp-linear-2)</code>), <code>--textarea-line-height</code> (<code>var(--typography-line-height-125)</code>, <code>var(--pixel-px-22)</code> from 1008px), <code>--textarea-lg-line-height</code>, <code>--textarea-max-height</code> (<code>none</code>), and the shared <code>--input-counter-gap</code> (<code>var(--linear-sp-linear-2)</code>), <code>--input-counter-text</code> (<code>var(--color-text-secondary)</code>), <code>--input-counter-over-text</code> (<code>var(--color-text-accent-danger)</code>).</li>
       </ul>
@@ -646,6 +722,18 @@ const changelogHTML = `
         <li><code>unit</code> / <code>formatValue</code> show a count text ("2 ks") while not focused; <code>layout="one-line"</code> puts the label beside it (travel persons); <code>disabled</code> dims the whole counter to 50 %.</li>
         <li>Form-associated like Input. New story <em>Components → Inputs → Stepper</em>; Figma <code>stepper</code> on the Inputs page with a docs card.</li>
         <li><strong>Tokens:</strong> new <code>--stepper-height</code> (<code>var(--pixel-px-40)</code>), <code>--stepper-button-width</code> (<code>var(--pixel-px-44)</code>), <code>--stepper-button-border</code> (<code>var(--color-border)</code>, dark <code>var(--color-border-subtle)</code>), <code>--stepper-button-surface</code> / <code>--stepper-button-hover-surface</code> (<code>var(--color-interaction-secondary-surface)</code> / <code>-hover-surface</code>), <code>--stepper-button-accent</code> (<code>var(--color-text-accent-link)</code>), <code>--stepper-button-font-size</code> (<code>var(--typography-size-xl)</code>), <code>--stepper-button-font-weight</code> (<code>var(--typography-weight-bold)</code>), <code>--stepper-button-disabled-surface</code> (<code>var(--color-grey-95)</code>, dark <code>var(--color-background)</code>), <code>--stepper-button-disabled-accent</code> (<code>var(--color-grey-80)</code>, dark <code>var(--color-grey-70)</code>), <code>--stepper-input-width</code> (80px), <code>--stepper-input-wide-width</code> (142px), <code>--stepper-input-one-line-width</code> (<code>var(--pixel-px-48)</code>), <code>--stepper-one-line-max-width</code> (360px), <code>--stepper-disabled-opacity</code> (0.5).</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Tokens — Figma re-export with the input variables</h3>
+      <ul>
+        <li>Figma re-export (exporter 1.3.2, 2026-12-16): <code>tokens.json</code> / <code>tokens.rgb.json</code> now carry the plan 036 input variables — 3 Layout (<code>--input-height</code>, <code>--input-font-size</code>, <code>--textarea-min-height</code>) and 35 Components (<code>--input-*</code>, <code>--radio-*</code>, <code>--textarea-*</code>, <code>--stepper-*</code>), all resolving to the values in <code>tokens.css</code>. Nothing removed, renamed or re-valued.</li>
+        <li>The <code>--textarea-*</code> tokens reach <code>tokens.css</code> with the textarea branch (PR #49); until then <code>tokens:check --css</code> warns about <code>--textarea-min-height</code>.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.9: the docs card template carries the TODO pill</h3>
+      <ul>
+        <li><code>/minis:figma-docs</code>: the Figma docs card template has a TODO pill next to Storybook — set it when a todo plan covers the component, delete it otherwise.</li>
+        <li>Figma: TODO pills on the cards of every open plan that covers one (#001, #002, #030, #031, #034, #036).</li>
       </ul>
 
       <h3 style="margin-top:1rem">Plugin — <code>minis</code> 0.3.8: docs cards link their todo plan</h3>

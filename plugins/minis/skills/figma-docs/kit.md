@@ -71,7 +71,7 @@ Text node names inside the template, by section:
 
 | Section | Text nodes |
 |---|---|
-| `header` | `title`, `description` (+ `.link` instance) |
+| `header` | `title`, `description` (+ `pills` row: `.link` Storybook, `.link` TODO) |
 | `overview` | `label`, `columns` › `column` › `column-title` + `column-items`, `footnote` |
 | `usage`, `construction`, `examples` | `title`, `body` (not in examples), `specimens` › `specimen` › `annotation` + `instance goes here` |
 | `status` | `.badge` instance, `body` |
@@ -98,9 +98,16 @@ const text = (root, name) => root.findOne(n => n.type === 'TEXT' && n.name === n
 const setT = (t, chars, bullets) => { t.characters = chars; t.setRangeListOptions(0, chars.length, {type: bullets ? 'UNORDERED' : 'NONE'}); };
 setT(text(sec('header'), 'title'), 'ActionRow');
 setT(text(sec('header'), 'description'), 'One sentence.');
-// Storybook link — the clone still carries the template's REPLACE-ME URL:
-sec('header').findOne(n => n.type === 'INSTANCE' && n.name === '.link').findOne(n => n.type === 'TEXT')
+// Pills row: Storybook + TODO, both still carry the template's REPLACE-ME URL.
+const pills = sec('header').children.find(c => c.name === 'pills');
+const [sbPill, todoPill] = pills.children; // order is fixed: Storybook, then TODO
+sbPill.findOne(n => n.type === 'TEXT')
   .hyperlink = {type:'URL', value:'https://slevomat.github.io/minis-design-system/?path=/docs/<story-id>--docs'};
+// A todo plan covers the component → set label + URL; otherwise delete the TODO pill.
+const todoText = todoPill.findOne(n => n.type === 'TEXT');
+setT(todoText, 'TODO #036'); // characters reset the hyperlink, so set it after
+todoText.hyperlink = {type:'URL', value:'https://github.com/slevomat/minis-design-system/blob/master/todo-plans/036-inputs-from-production.md'};
+// or: todoPill.remove();
 // Remove unused sections: sec('status').remove(); a whole follow-up card: card.children.find(c => c.name === 'roadmap').remove()
 return { cardId: card.id };
 ```

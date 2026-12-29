@@ -27,8 +27,7 @@ change touches a size, a line-height ratio, letter spacing or a text role.
 - **Never touch**: Figma, the production repo (`../slevomat`, read-only), Storybook Tier values in
   `preview.ts`, or a `-px` value anywhere in code.
 - **Open design decisions stay open.** Report them, point to the plan, stop: brand heading weight
-  400 vs 700 and the Brand XL `clamp(32px, 7vw, 56px)` (plan 014 question 5, gap G14), Brand xl
-  letter spacing 0.01em vs 0.03em, layout spacing (G12), other Figma ≠ `tokens.css` values (G13).
+  400 vs 700 (plan 014 question 5, gap G14), layout spacing (G12), other Figma ≠ `tokens.css` values (G13).
 
 ## The procedure
 
@@ -91,7 +90,7 @@ pnpm tokens:diff --expect-removed <names from step 0>
 different versions or holding different tokens, any `line-height-px` token, a token that
 references itself, a missing sentinel name (`--color-border`, `--color-separator`,
 `--color-interaction-primary-surface`) or a forbidden `--color-border-default`, a letter-spacing
-set that is not exactly `--typography-spacing-{n2,n1,n0_3,0,3}` with the em values its names say
+set that is not exactly `--typography-spacing-{n2,n1,n0_3,0,1}` with the em values its names say
 (pass `--spacing-set` if the change announced a different set), a line-height ratio whose value
 isn't the percentage in its name, a Layout line height in pixels, a Layout mode with no
 breakpoint. `tokens:diff` compares both files with `HEAD` and exits 1 when a name vanished that
@@ -112,7 +111,7 @@ stop**. Rules:
 - `100000px` means `100%`.
 - Keep every hand-maintained token: the FONTS comment block (marker `HAND-MAINTAINED`),
   `--typography-font-family-brand`, `--typography-brand-weight`, the brand composites
-  `--typography-brand-{lg,xl}-{size,line-height}`, `--container-bleeding-edge-padding`.
+  `--typography-brand-{md,lg,xl}-{size,line-height}`, `--container-bleeding-edge-padding`.
 - Never copy a `-px` value. Never invent a token name: a token that is missing from Figma is a gap
   to report.
 - Heritage colour values don't change silently (plan 001); a ramp-wide change is not this skill.
