@@ -30,6 +30,7 @@ Individual UI elements with props and variants.
 - [Select](./components/select.md) - Native select with the shared field anatomy: options as `<option>` children, `placeholder` ("Vyberte"), production skin, native OS arrow, sizes md / lg
 - [Radio](./components/radio.md) - Single choice from a short list: `<minis-radio-group>` + `<minis-radio>`, production look, optional settings-list variant
 - [Stepper](./components/stepper.md) - Production's dynamic counter (− number +): min / max with grey at-limit buttons and a max hint, count text ("2 ks"), stacked or one-line
+- [Search](./components/search.md) - One search field for production's three: magnifier, clear button (Escape), optional submit (`submit-label`) firing `search`, hidden-but-read label, `results` slot for the autocomplete
 - [Action Row](./components/action-row.md) - Interactive list row for vertical menus and filters (label · icon · checkbox + optional counter)
 - [Tile](./components/tile.md) - Vertical icon-based navigation tile for primary shortcuts, typically arranged in a grid
 - [Badge](./components/badge.md) - Decorative scalloped seal badge with a white checkmark; six `color` values (brand, yellow, summer, pink, green, blue)
