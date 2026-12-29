@@ -225,6 +225,8 @@ export const Colors: Story = {
           ${colorRow('--color-border-focus', 'Focus ring')}
           ${colorRow('--color-border-invalid', 'Invalid / error state border')}
           ${colorRow('--color-border-valid', 'Valid / success state border')}
+          ${colorRow('--color-border-focus-glow', 'Glow around a focused field (focus at 60 %)')}
+          ${colorRow('--color-border-invalid-glow', 'Glow around an invalid field (invalid at 60 %)')}
         </tbody>
       </table>
 

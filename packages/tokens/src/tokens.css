@@ -378,7 +378,9 @@
 :root {
   --color-border: var(--color-grey-80);
   --color-border-focus: var(--color-blue-65);
+  --color-border-focus-glow: color-mix(in srgb, var(--color-border-focus) 60%, transparent);      /* 4px glow around a focused field */
   --color-border-invalid: var(--color-red-55);
+  --color-border-invalid-glow: color-mix(in srgb, var(--color-border-invalid) 60%, transparent);  /* 4px glow around an invalid field */
   --color-border-strong: var(--color-grey-40);
   --color-border-subtle: var(--color-grey-90);
   --color-border-valid: var(--color-green-55);
@@ -481,7 +483,9 @@
 
   --color-border: var(--color-grey-60);
   --color-border-focus: var(--color-blue-65);
+  --color-border-focus-glow: color-mix(in srgb, var(--color-border-focus) 60%, transparent);      /* 4px glow around a focused field */
   --color-border-invalid: var(--color-red-75);
+  --color-border-invalid-glow: color-mix(in srgb, var(--color-border-invalid) 60%, transparent);  /* 4px glow around an invalid field */
   --color-border-strong: var(--color-grey-80);
   --color-border-subtle: var(--color-grey-35);
   --color-border-valid: var(--color-green-75);
@@ -1007,49 +1011,31 @@
      text fields darken on hover instead, with --input-field-border-hover. */
   --input-field-border-hover: var(--color-border-strong);    /* production grey-50 / grey-90 */
   --input-border-focus: var(--color-border-focus);           /* blue-65 #00b2e5, both modes */
-  --input-shadow: inset 1px 2px 4px 0px var(--color-black-a-black-a10); /* production shadow-inset(); none in dark */
-  --input-focus-shadow: 0px 0px 4px 0px color-mix(in srgb, var(--input-border-focus) 60%, transparent);   /* production shadow-glow() */
-  --input-invalid-shadow: 0px 0px 4px 0px color-mix(in srgb, var(--input-border-invalid) 60%, transparent);
   --input-border-radius: var(--border-radius-md);            /* 8px */
   --input-padding-x: var(--linear-sp-linear-2);              /* 8px */
   --input-width: 220px;                                      /* production default field width */
   --input-height: var(--pixel-px-40);                        /* size md: 40px, 32px from 1008px (override below) */
-  --input-font-size: var(--typography-size-md);              /* size md: 16px, 14px from 1008px */
+  --input-font-size: var(--typography-size-md);              /* label (both sizes) + size md value: 16px, 14px from 1008px */
   --input-lg-height: var(--pixel-px-40);                     /* size lg (production .input--big): always 40px */
-  --input-lg-font-size: var(--typography-size-md);           /* always 16px */
-  --input-disabled-opacity: 0.6;                             /* disabled + readonly */
-  --input-loader-color: var(--color-border-focus);           /* production three-dot loader #00b2e5 */
+  --input-disabled-opacity: 0.6;                             /* disabled + readonly; code only — the exporter can't turn Figma's 60 into 0.6 */
   --input-gap: var(--linear-sp-linear-1);                    /* control → description / error message: 4px (production margin 4px 0) */
   --input-label-gap: var(--pixel-px-6);                      /* label → control: 6px (production styleguide "distance 6") */
   --input-color-scheme: light;                               /* native date/time/search widgets follow data-mode */
 
   /* Field anatomy — label, description, inline error message */
-  --input-label-font-size: var(--typography-size-sm);        /* production typo-caption-sm typo-bold: 14 / 150% / 700 */
-  --input-label-line-height: var(--typography-line-height-150);
-  --input-label-font-weight: var(--typography-weight-bold);
   --input-description-text: var(--color-text-secondary);
-  --input-description-font-size: var(--typography-size-xs);  /* 12px — production <small> */
   --input-error-message-surface: var(--color-feedback-error-light); /* production .inline-error-message: red-95 #ffefec */
   --input-error-message-text: var(--color-text-primary);
-  --input-error-message-font-size: var(--typography-size-sm);
-  --input-error-message-line-height: var(--typography-line-height-130); /* production 18px at 14px */
   --input-error-message-padding-y: var(--linear-sp-linear-1); /* 4px */
   --input-error-message-padding-x: var(--linear-sp-linear-2); /* 8px */
-  --input-error-message-border-radius: var(--border-radius-md);
   --input-counter-gap: var(--linear-sp-linear-2);            /* description ↔ character counter: 8px */
   --input-counter-text: var(--color-text-secondary);         /* production .max-length-indicator: yellow-95 chip, see textarea AI doc */
-  --input-counter-over-text: var(--color-text-accent-danger); /* production .v-alert red-40 */
 
   /* Textarea — reuses every --input-* token; only what production's textarea adds (_base.styl:375-404) */
   --textarea-min-height: var(--pixel-px-40);                 /* size md: 40px, 32px from 1008px (override below) */
-  --textarea-lg-min-height: var(--pixel-px-40);              /* size lg: always 40px */
   --textarea-padding-y: var(--linear-sp-linear-2);           /* 8px — production padding 8px */
   --textarea-line-height: var(--typography-line-height-125); /* size md: 20px at 16px (production UA "normal"), 22px from 1008px */
-  --textarea-lg-line-height: var(--typography-line-height-125);
   --textarea-max-height: none;                               /* autoresize ceiling; set e.g. 240px to scroll after that */
-
-  /* Select — <minis-select> reuses the --input-* skin; only the disabled option differs */
-  --select-option-disabled-text: var(--color-grey-80);       /* production option[disabled] grey-80 / dark grey-60 */
 
   /* Stepper — <minis-stepper>, production dynamic counter (_dynamic-counter.styl).
      The number field in the middle reuses --input-*; these cover the ± buttons and widths.
@@ -1060,15 +1046,12 @@
   --stepper-button-surface: var(--color-interaction-secondary-surface);
   --stepper-button-hover-surface: var(--color-interaction-secondary-hover-surface);
   --stepper-button-accent: var(--color-text-accent-link);             /* production $color-text-accent-link */
-  --stepper-button-font-size: var(--typography-size-xl);              /* 20px */
-  --stepper-button-font-weight: var(--typography-weight-bold);
   --stepper-button-disabled-surface: var(--color-grey-95);            /* at a limit; dark --color-background */
   --stepper-button-disabled-accent: var(--color-grey-80);             /* dark grey-70 */
   --stepper-input-width: 80px;                                        /* production .dynamic-counter__input */
   --stepper-input-wide-width: 142px;                                  /* production --wide */
   --stepper-input-one-line-width: var(--pixel-px-48);                 /* production --one-line */
   --stepper-one-line-max-width: 360px;
-  --stepper-disabled-opacity: 0.5;                                    /* production .s-disabled */
 }
 
 /* ========================================
@@ -1086,10 +1069,8 @@
    text-secondary (grey-60) in dark. */
 [data-mode="dark"] {
   --breadcrumbs-separator: var(--color-grey-70);
-  --input-shadow: none; /* production drops the inset shadow in dark */
   --input-color-scheme: dark;
   --input-error-message-surface: var(--color-red-10); /* #4f0a0a — nearest to production #260600; feedback-error-light is grey in dark */
-  --select-option-disabled-text: var(--color-grey-60);
   --stepper-button-border: var(--color-border-subtle);   /* grey-35 */
   --stepper-button-disabled-surface: var(--color-background);
   --stepper-button-disabled-accent: var(--color-grey-70);

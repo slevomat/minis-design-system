@@ -4,6 +4,32 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-29
 
+### Form fields — one set of tokens in code and Figma
+
+Plan 036 cleanup, before the date picker and autocomplete reuse the shared field style. Covers input, textarea, select, search, password, phone, stepper, radio, checkbox and file upload.
+
+- **No inset shadow** on text fields in light mode, as on production's customer site since 2026-11-11. Dark mode never had one.
+- **Field label is 16 px, 14 px from 1008 px** (was 14 px everywhere), as production's plain `label`. A labelled field is 3 px taller on mobile. The radio group label stays 14 px.
+- Search keeps its 8 px side padding.
+- Nothing else changes visually: computed styles of every story were compared before and after, light and dark, at 375 and 1280 px, with hover and focus.
+- Figma 📁 Inputs: every size, gap, padding, radius, font and glow colour is bound to the variable the code uses. The error glow is now right in dark mode. `search` gained Hover, Readonly and Loading. Black outlines removed from the file-upload icons. The stepper label has the code's 150 % line height. Docs cards updated.
+- Still typed in Figma on purpose: opacities (the exporter would write `60` instead of `0.6`), the italic placeholder and the file-upload remove button's shadow.
+
+#### Tokens
+
+- **Added:** `--color-border-focus-glow` and `--color-border-invalid-glow`, the border colour at 60 % (`color-mix(in srgb, var(--color-border-focus) 60%, transparent)`, same for `-invalid`), light and dark. Figma: `Color/Border/focus-glow`, `Color/Border/invalid-glow`.
+- **In Figma now too:** `Input/width` (220 px) for the existing `--input-width`.
+- **Breaking, removed.** Each only renamed a general token; use the general one:
+  - `--input-shadow` (no replacement)
+  - `--input-focus-shadow` → `0 0 4px var(--color-border-focus-glow)`, `--input-invalid-shadow` → `0 0 4px var(--color-border-invalid-glow)`
+  - `--input-label-font-size` → `--input-font-size` (now responsive), `--input-label-line-height` → `--typography-line-height-150`, `--input-label-font-weight` → `--typography-weight-bold`
+  - `--input-lg-font-size` → `--typography-size-md`, `--input-description-font-size` → `--typography-size-xs`
+  - `--input-error-message-font-size` → `--typography-size-sm`, `--input-error-message-line-height` → `--typography-line-height-130`, `--input-error-message-border-radius` → `--input-border-radius`
+  - `--input-loader-color` → `--input-border-focus`, `--input-counter-over-text` → `--color-text-accent-danger`
+  - `--textarea-lg-min-height` → `--input-lg-height`, `--textarea-lg-line-height` → `--typography-line-height-125`
+  - `--select-option-disabled-text` → `--color-border`
+  - `--stepper-button-font-size` → `--typography-size-xl`, `--stepper-button-font-weight` → `--typography-weight-bold`, `--stepper-disabled-opacity` → `0.5`
+
 ### Phone Input — new component
 
 - **`<minis-phone-input>`**: country prefix (`<minis-select>`) and a number field under one label, as in the production checkout. Plan 036, session 8.

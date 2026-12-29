@@ -32,7 +32,7 @@ export const radioStyles = css`
   :host([disabled]),
   :host([group-disabled]) {
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: var(--input-disabled-opacity);
   }
 
   .circle {

@@ -82,13 +82,10 @@ For a phone number use [`<minis-phone-input>`](./phone-input.md), which nests a 
 
 ## Tokens
 
-Reuses the whole `--input-*` set (see [input.md](./input.md) → Tokens). One new token:
+Reuses the whole `--input-*` set (see [input.md](./input.md) → Tokens). **None of its own.**
 
-| Token | Value | Production |
-|---|---|---|
-| `--select-option-disabled-text` | `var(--color-grey-80)`; dark `var(--color-grey-60)` | `option[disabled]` grey-80 / grey-60 |
-
-CSS only, no Figma variable: the option list is the native OS menu, never drawn in Figma.
+Disabled options use `--color-border`, the general token with production's values (`option[disabled]`
+grey-80, dark grey-60). The option list is the native OS menu, never drawn in Figma.
 Browsers that draw the list natively (macOS) may ignore option colours.
 
 ## Differences from production

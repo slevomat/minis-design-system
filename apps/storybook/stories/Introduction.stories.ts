@@ -587,6 +587,35 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Form fields — one set of tokens in code and Figma</h3>
+      <p>Plan 036 cleanup, before the date picker and autocomplete reuse the shared field style. Covers input, textarea, select, search, password, phone, stepper, radio, checkbox and file upload.</p>
+      <ul>
+        <li><strong>No inset shadow</strong> on text fields in light mode, as on production's customer site since 2026-11-11. Dark mode never had one.</li>
+        <li><strong>Field label is 16px, 14px from 1008px</strong> (was 14px everywhere), as production's plain <code>label</code>. A labelled field is 3px taller on mobile. The radio group label stays 14px.</li>
+        <li>Search keeps its 8px side padding.</li>
+        <li>Nothing else changes visually: computed styles of every story were compared before and after, light and dark, at 375 and 1280px, with hover and focus.</li>
+        <li>Figma 📁 Inputs: every size, gap, padding, radius, font and glow colour is bound to the variable the code uses. The error glow is now right in dark mode. <code>search</code> gained Hover, Readonly and Loading. Black outlines removed from the file-upload icons. The stepper label has the code's 150 % line height. Docs cards updated.</li>
+        <li>Still typed in Figma on purpose: opacities (the exporter would write <code>60</code> instead of <code>0.6</code>), the italic placeholder and the file-upload remove button's shadow.</li>
+      </ul>
+      <p><strong>Tokens</strong></p>
+      <ul>
+        <li><strong>Added:</strong> <code>--color-border-focus-glow</code> and <code>--color-border-invalid-glow</code>, the border colour at 60 % (<code>color-mix(in srgb, var(--color-border-focus) 60%, transparent)</code>, same for <code>-invalid</code>), light and dark. Figma: <code>Color/Border/focus-glow</code>, <code>Color/Border/invalid-glow</code>.</li>
+        <li><strong>In Figma now too:</strong> <code>Input/width</code> (220px) for the existing <code>--input-width</code>.</li>
+        <li><strong>Breaking, removed.</strong> Each only renamed a general token; use the general one:
+          <ul>
+            <li><code>--input-shadow</code> (no replacement)</li>
+            <li><code>--input-focus-shadow</code> → <code>0 0 4px var(--color-border-focus-glow)</code>, <code>--input-invalid-shadow</code> → <code>0 0 4px var(--color-border-invalid-glow)</code></li>
+            <li><code>--input-label-font-size</code> → <code>--input-font-size</code> (now responsive), <code>--input-label-line-height</code> → <code>--typography-line-height-150</code>, <code>--input-label-font-weight</code> → <code>--typography-weight-bold</code></li>
+            <li><code>--input-lg-font-size</code> → <code>--typography-size-md</code>, <code>--input-description-font-size</code> → <code>--typography-size-xs</code></li>
+            <li><code>--input-error-message-font-size</code> → <code>--typography-size-sm</code>, <code>--input-error-message-line-height</code> → <code>--typography-line-height-130</code>, <code>--input-error-message-border-radius</code> → <code>--input-border-radius</code></li>
+            <li><code>--input-loader-color</code> → <code>--input-border-focus</code>, <code>--input-counter-over-text</code> → <code>--color-text-accent-danger</code></li>
+            <li><code>--textarea-lg-min-height</code> → <code>--input-lg-height</code>, <code>--textarea-lg-line-height</code> → <code>--typography-line-height-125</code></li>
+            <li><code>--select-option-disabled-text</code> → <code>--color-border</code></li>
+            <li><code>--stepper-button-font-size</code> → <code>--typography-size-xl</code>, <code>--stepper-button-font-weight</code> → <code>--typography-weight-bold</code>, <code>--stepper-disabled-opacity</code> → <code>0.5</code></li>
+          </ul>
+        </li>
+      </ul>
+
       <h3 style="margin-top:1rem">Phone Input — new component</h3>
       <ul>
         <li><code>&lt;minis-phone-input&gt;</code>: country prefix (<code>&lt;minis-select&gt;</code>) and a number field under one label, as in the production checkout.</li>
