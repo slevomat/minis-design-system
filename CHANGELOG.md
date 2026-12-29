@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-29
 
+### Datepicker and Date Range — new components
+
+- **`<minis-datepicker>`**: a date typed as `1. 2. 2027` or picked from a calendar. Popover from 768 px, full-screen view below. Plan 036, session 9.
+- **`<minis-date-range>`**: from–to with one calendar; picking the start moves on to the end, and the range is previewed. Submits two dates under `start-name` and `end-name`.
+- **`<minis-calendar>`**: the calendar both share, also usable alone. Written in Lit, no dependency.
+- Limits: `min` / `max` (also `today`), `disabled-dates`, `only-dates`, `isDateDisabled`. `birthday` and `year-select` add month and year selects. Czech by default, Slovak with `locale="sk"`.
+- The form value is ISO (`2027-02-01`). Production's backend has to accept it before adopting the component.
+- Keyboard: arrows, Home / End, Page Up / Page Down, Escape; focus returns to the field.
+- Not included yet: holiday and birthday marks.
+- First unit tests in `packages/components` (`date.test.ts`: time zones, daylight saving, year ends).
+- Figma: `date field` (`7061:1724`), `date range` (`7061:2291`), `date picker` (`7061:2828`), `calendar` (`7060:1898`) and `calendar day` (`7060:1157`) with a docs card (`7061:2829`) on 📁 Inputs. No new tokens.
+
 ### Form fields — one set of tokens in code and Figma
 
 Plan 036 cleanup, before the date picker and autocomplete reuse the shared field style. Covers input, textarea, select, search, password, phone, stepper, radio, checkbox and file upload.
