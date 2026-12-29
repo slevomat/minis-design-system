@@ -32,6 +32,12 @@ let fieldCounter = 0;
  *   value, or after a submit attempt — never on first render — and always
  *   while `error` is set.
  *
+ * Character counter (production `max-length-indicator.ts`): with `maxlength`
+ * set, an `n/max` counter sits right-aligned on the description row. Each
+ * subclass decides whether it shows by default (`counterByDefault`);
+ * `counter` turns it on, `no-counter` off. A subclass must pass `maxlength`
+ * to its native control itself.
+ *
  * @slot label - Rich label content (instead of the `label` attribute)
  * @slot description - Rich help text (instead of the `description` attribute)
  * @slot error - Rich error message (instead of the `error` attribute)
@@ -75,6 +81,18 @@ export abstract class MinisFormField extends LitElement {
   @property({ type: Boolean, reflect: true })
   readonly = false;
 
+  /** Hard character limit; also drives the `n/max` counter */
+  @property({ type: Number })
+  maxlength?: number;
+
+  /** Shows the counter for `maxlength` where the control hides it by default (`<minis-input>`) */
+  @property({ type: Boolean, reflect: true })
+  counter = false;
+
+  /** Hides the counter where the control shows it by default (`<minis-textarea>`) */
+  @property({ type: Boolean, attribute: 'no-counter', reflect: true })
+  noCounter = false;
+
   /** Shows the production three-dot loader inside the field (`.s-loading`) */
   @property({ type: Boolean, reflect: true })
   loading = false;
@@ -106,6 +124,17 @@ export abstract class MinisFormField extends LitElement {
 
   /** The native control rendered by the subclass (`class="control"`) */
   protected abstract get control(): NativeControl | null;
+
+  /** Whether `maxlength` shows the counter without the `counter` attribute */
+  protected get counterByDefault(): boolean {
+    return false;
+  }
+
+  /** True when the `n/max` counter is rendered */
+  protected get showCounter(): boolean {
+    return this.maxlength !== undefined && this.maxlength >= 0 && !this.noCounter
+      && (this.counter || this.counterByDefault);
+  }
 
   connectedCallback() {
     super.connectedCallback();
@@ -206,6 +235,7 @@ export abstract class MinisFormField extends LitElement {
   protected get describedBy(): string {
     const ids: string[] = [];
     if (this.description || this._slotted.description) ids.push(`${this.fieldId}-description`);
+    if (this.showCounter) ids.push(`${this.fieldId}-counter`);
     if (this.error || this._slotted.error) ids.push(`${this.fieldId}-inline-error-message`);
     return ids.join(' ');
   }
@@ -213,6 +243,17 @@ export abstract class MinisFormField extends LitElement {
   /** ID the native control must carry so the label points at it */
   protected get controlId(): string {
     return `${this.fieldId}-control`;
+  }
+
+  /** The `n/max` counter, linked to the control through `aria-describedby` (not a live region) */
+  protected renderCounter(): TemplateResult | typeof nothing {
+    if (!this.showCounter) return nothing;
+    const length = this.value.length;
+    return html`
+      <span class="counter" part="counter" id="${this.fieldId}-counter" ?data-over=${length > (this.maxlength ?? 0)}>
+        ${length}/${this.maxlength}
+      </span>
+    `;
   }
 
   /**
@@ -233,8 +274,11 @@ export abstract class MinisFormField extends LitElement {
         ${control}
         <span class="loader" aria-hidden="true"><span></span><span></span><span></span></span>
       </span>
-      <span class="description" part="description" id="${this.fieldId}-description" ?hidden=${!hasDescription}>
-        <slot name="description" @slotchange=${this._onSlotChange}>${this.description}</slot>
+      <span class="meta" part="meta" ?hidden=${!hasDescription && !this.showCounter}>
+        <span class="description" part="description" id="${this.fieldId}-description" ?hidden=${!hasDescription}>
+          <slot name="description" @slotchange=${this._onSlotChange}>${this.description}</slot>
+        </span>
+        ${this.renderCounter()}
       </span>
       <span
         class="error-message"

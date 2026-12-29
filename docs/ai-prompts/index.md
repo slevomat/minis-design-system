@@ -26,6 +26,7 @@ Individual UI elements with props and variants.
 - [Topbar](./components/topbar.md) - The bar at the top of any Slevomat web page or vibe-coded app; `web` (logo, search, actions) + `vibe-apps` (logo + app name only) variants
 - [Checkbox](./components/checkbox.md) - Binary selection input with checked / unchecked states and hover
 - [Input](./components/input.md) - Text field (text, email, tel, url, number, search, date, time) with the shared field anatomy: label, description, inline error; production skin, sizes md / lg
+- [Textarea](./components/textarea.md) - Multi-line text field on the shared field anatomy: production skin, `autoresize`, character counter from `maxlength`
 - [File Upload](./components/file-upload.md) - Production's multiupload dropzone: click / drag-drop, thumbnail grid with per-file progress set by the app, form-associated; never uploads itself
 - [Select](./components/select.md) - Native select with the shared field anatomy: options as `<option>` children, `placeholder` ("Vyberte"), production skin, native OS arrow, sizes md / lg
 - [Radio](./components/radio.md) - Single choice from a short list: `<minis-radio-group>` + `<minis-radio>`, production look, optional settings-list variant

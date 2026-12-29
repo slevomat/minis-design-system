@@ -35,6 +35,7 @@ and with a submit button the **magnifier moves right into it** (no leading magni
 | `description`, `error` | string | — | Field anatomy from `MinisFormField`. |
 | `required`, `disabled`, `readonly`, `loading` | boolean | `false` | As `<minis-input>`. `loading` hides the clear button. |
 | `autocomplete`, `minlength`, `maxlength` | — | — | Passed to the native input. |
+| `counter` | boolean | `false` | From the shared base: shows the `n/max` counter (needs `maxlength`). See [input.md](./input.md). |
 
 Methods: `clear()`, `submit()` (fires `search`, then `form.requestSubmit()`), `select()`, `focus()`,
 plus the form API of `MinisFormField` (`checkValidity()`, `reportValidity()`, `form`, `validity`…).

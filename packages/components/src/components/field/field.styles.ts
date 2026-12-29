@@ -159,14 +159,36 @@ export const fieldStyles = css`
     }
   }
 
-  /* ---- Description (help text) ------------------------------------------ */
+  /* ---- Description row: help text + character counter ------------------- */
 
-  .description {
-    display: block;
+  .meta {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--input-counter-gap);
     margin: var(--input-gap, 4px) 0 0;
     font-size: var(--input-description-font-size);
     line-height: var(--typography-line-height-150);
+  }
+
+  .description {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
     color: var(--input-description-text);
+  }
+
+  /* Production .max-length-indicator, as plain text in the anatomy's counter area */
+  .counter {
+    flex: none;
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    color: var(--input-counter-text);
+    white-space: nowrap;
+  }
+
+  .counter[data-over] {
+    color: var(--input-counter-over-text);
+    font-weight: var(--typography-weight-medium);
   }
 
   /* ---- Inline error message (production .inline-error-message) ---------- */

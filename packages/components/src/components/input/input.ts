@@ -13,6 +13,8 @@ export type InputType = 'text' | 'email' | 'tel' | 'url' | 'number' | 'search' |
  * Single-line text field with the production skin (slevomat `_base.styl`) on
  * Mini*S tokens: default / hover / focus / invalid / disabled / readonly /
  * loading, sizes `md` (responsive) and `lg` (production `.input--big`).
+ * With `maxlength`, the `counter` attribute shows an `n/max` counter on the
+ * description row (off by default: codes and phone numbers don't need one).
  *
  * Carries the shared field anatomy (label, description, inline error message)
  * from `MinisFormField`, and is form-associated: submits `value` under `name`,
@@ -24,6 +26,7 @@ export type InputType = 'text' | 'email' | 'tel' | 'url' | 'number' | 'search' |
  * @csspart label - The `<label>`
  * @csspart control - The native `<input>`
  * @csspart description - The help text
+ * @csspart counter - The `n/max` character counter (`counter` + `maxlength`)
  * @csspart error-message - The inline error box
  * @fires input - Native, on every keystroke (composed)
  * @fires change - On commit (blur after editing, Enter, picker choice)
@@ -49,7 +52,6 @@ export class MinisInput extends MinisFormField {
   @property({ type: String }) max?: string;
   @property({ type: String }) step?: string;
   @property({ type: Number }) minlength?: number;
-  @property({ type: Number }) maxlength?: number;
 
   @query('input')
   private _input!: HTMLInputElement | null;

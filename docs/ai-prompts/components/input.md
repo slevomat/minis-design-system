@@ -26,7 +26,9 @@ message — that every later form control (textarea, select, password, stepper, 
 | `placeholder` | string | — | Italic, 0.92 em, as production. Never use it as the label. |
 | `required`, `disabled`, `readonly` | boolean | `false` | Native behaviour. Disabled and readonly render at 60 % opacity. |
 | `loading` | boolean | `false` | Three-dot loader inside the field (production `.s-loading`, the e-mail checker). Sets `aria-busy`. |
-| `pattern`, `min`, `max`, `step`, `minlength`, `maxlength`, `autocomplete`, `inputmode` | — | — | Passed to the native `<input>`. |
+| `maxlength` | number | — | Native hard limit. With `counter`, also shows the `n/max` counter. |
+| `counter` | boolean | `false` | Shows the `n/max` character counter right-aligned on the description row (needs `maxlength`). Off by default on inputs: codes, phone numbers and e-mails don't need one. |
+| `pattern`, `min`, `max`, `step`, `minlength`, `autocomplete`, `inputmode` | — | — | Passed to the native `<input>`. |
 | `aria-label` | string | — | Forwarded to the native input — only for fields without a visible label. |
 
 Methods: `checkValidity()`, `reportValidity()`, `select()`, `focus()` (delegated). Getters: `form`,
@@ -42,7 +44,7 @@ Methods: `checkValidity()`, `reportValidity()`, `select()`, `focus()` (delegated
 
 ### CSS parts
 
-`label`, `control` (the native `<input>`), `control-wrap`, `description`, `error-message`.
+`label`, `control` (the native `<input>`), `control-wrap`, `meta` (the description row), `description`, `counter`, `error-message`.
 
 ### Events
 
@@ -81,8 +83,18 @@ later control the anatomy, form association, validity mirroring, `size`, `loadin
 `class="control"` through `this.renderField(html\`…\`)` and returns it from `get control()`.
 
 Layout: label (14 / 150 % / 700, production `typo-caption-sm typo-bold`) → 6 px → field → 4 px →
-description (12 px, secondary) and/or error box (padding 4 8, radius 8, line-height 130 %). No
+description (12 px, secondary) with the optional counter on its right, and/or error box (padding 4 8, radius 8, line-height 130 %). No
 required marker (production has none on the frontend).
+
+### Character counter (shared)
+
+`MinisFormField` renders an `n/max` counter right-aligned on the **description row** (`.meta`:
+description on the left, counter on the right, 8 px apart) whenever `maxlength` is set and the
+counter is on. Each control picks the default: `<minis-input>` off (turn on with `counter`),
+`<minis-textarea>` on (turn off with `no-counter`). It is linked to the control through
+`aria-describedby`, not a live region. A value longer than `maxlength` set from code turns it red.
+A subclass passes `maxlength` to its native control; production's look and the differences are in
+[textarea.md](textarea.md) → "Character counter".
 
 ## Usage
 
@@ -134,6 +146,9 @@ New (2026-12-16):
 | `--input-error-message-text` | `var(--color-text-primary)` | `#260600` / `$color-red-95` |
 | `--input-error-message-font-size` / `-line-height` | `--typography-size-sm` / `--typography-line-height-130` | inherited 14 px / 18 px |
 | `--input-error-message-padding-y` / `-padding-x` / `-border-radius` | 4 px / 8 px / `--border-radius-md` | `padding 4px 8px`, radius 8 |
+| `--input-counter-gap` | `var(--linear-sp-linear-2)` 8 px | — (description ↔ counter) |
+| `--input-counter-text` | `var(--color-text-secondary)` | `.max-length-indicator` yellow-95 chip (see textarea.md) |
+| `--input-counter-over-text` | `var(--color-text-accent-danger)` | `.v-alert` red-40 |
 
 Figma: the matching variables are `Input/*` in `.Components` and the responsive `input/height` and
 `input/font-size` in **Layout** (40 / 16 below `lg`, 32 / 14 from `lg`). The colour, CSS-only ones

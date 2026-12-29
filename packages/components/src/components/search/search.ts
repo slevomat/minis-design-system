@@ -73,7 +73,6 @@ export class MinisSearch extends MinisFormField {
 
   @property({ type: String }) autocomplete?: string;
   @property({ type: Number }) minlength?: number;
-  @property({ type: Number }) maxlength?: number;
 
   @query('input')
   private _input!: HTMLInputElement | null;
