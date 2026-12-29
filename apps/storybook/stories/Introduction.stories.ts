@@ -595,6 +595,7 @@ const changelogHTML = `
         <li>Search keeps its 8px side padding.</li>
         <li>Nothing else changes visually: computed styles of every story were compared before and after, light and dark, at 375 and 1280px, with hover and focus.</li>
         <li>Figma 📁 Inputs: every size, gap, padding, radius, font and glow colour is bound to the variable the code uses. The error glow is now right in dark mode. <code>search</code> gained Hover, Readonly and Loading. Black outlines removed from the file-upload icons. The stepper label has the code's 150 % line height. Docs cards updated.</li>
+        <li>Figma: the label sits 6px above the field in input, select, textarea, search, password and phone, as in code (was 10px). Field and messages moved into a <code>body</code> stack.</li>
         <li>Still typed in Figma on purpose: opacities (the exporter would write <code>60</code> instead of <code>0.6</code>), the italic placeholder and the file-upload remove button's shadow.</li>
       </ul>
       <p><strong>Tokens</strong></p>

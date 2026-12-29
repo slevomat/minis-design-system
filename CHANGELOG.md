@@ -13,6 +13,7 @@ Plan 036 cleanup, before the date picker and autocomplete reuse the shared field
 - Search keeps its 8 px side padding.
 - Nothing else changes visually: computed styles of every story were compared before and after, light and dark, at 375 and 1280 px, with hover and focus.
 - Figma 📁 Inputs: every size, gap, padding, radius, font and glow colour is bound to the variable the code uses. The error glow is now right in dark mode. `search` gained Hover, Readonly and Loading. Black outlines removed from the file-upload icons. The stepper label has the code's 150 % line height. Docs cards updated.
+- Figma: the label sits 6 px above the field in input, select, textarea, search, password and phone, as in code (was 10 px). Field and messages moved into a `body` stack.
 - Still typed in Figma on purpose: opacities (the exporter would write `60` instead of `0.6`), the italic placeholder and the file-upload remove button's shadow.
 
 #### Tokens
