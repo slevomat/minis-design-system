@@ -27,7 +27,7 @@ value and the form field; each `<minis-radio>` is one option.
 |---|---|---|---|
 | `name` | string | — | Form field name. Reflected. |
 | `value` | string | `''` | Value of the selected radio. `''` = nothing selected. Setting it selects the matching radio. |
-| `label` | string | — | Visible group label (14px bold, production's `typo-caption-sm typo-bold`), also the accessible name. |
+| `label` | string | — | Visible group label (bold, 16px, 14px from 1008px: `--input-font-size`, like every field label), also the accessible name. |
 | `required` | boolean | `false` | Form won't submit until an option is selected (`valueMissing`). |
 | `disabled` | boolean | `false` | Disables every option. A disabled ancestor `<fieldset>` does the same. |
 | `orientation` | `vertical \| horizontal` | `vertical` | Stack (8px gap) or a wrapping row (12px between options, production's label margin). |

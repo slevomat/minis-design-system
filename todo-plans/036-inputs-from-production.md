@@ -150,8 +150,8 @@ nested instances and had none of its own.
 - [x] **Label gap in Figma** is 6 px, as in code and production (was 10: the label's 6 px padding added to the stack's
       4 px gap). Owner's decision, 2026-12-29. Field and messages now sit in a `body` stack, so `Input/label/gap` alone
       sets the distance. Input, select, textarea, search, password and phone; the stepper keeps production's 4 px.
-- [ ] **Radio group label** stays 14 px on mobile, while field labels are now 16 px there. The owner's answer covered
-      field labels only.
+- [x] **Radio group label** is 16 px, 14 px from 1008 px, on the same `input/font-size` as the field labels (owner,
+      2026-12-29; was always 14).
 - [ ] **Search, clear icon hover**: `--color-text-primary` in code, not drawn in Figma (icon hovers aren't drawn on
       other controls either).
 

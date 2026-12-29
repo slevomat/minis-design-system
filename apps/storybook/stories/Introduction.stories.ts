@@ -603,7 +603,7 @@ const changelogHTML = `
       <p>Plan 036 cleanup, before the date picker and autocomplete reuse the shared field style. Covers input, textarea, select, search, password, phone, stepper, radio, checkbox and file upload.</p>
       <ul>
         <li><strong>No inset shadow</strong> on text fields in light mode, as on production's customer site since 2026-11-11. Dark mode never had one.</li>
-        <li><strong>Field label is 16px, 14px from 1008px</strong> (was 14px everywhere), as production's plain <code>label</code>. A labelled field is 3px taller on mobile. The radio group label stays 14px.</li>
+        <li><strong>Field and radio group labels are 16px, 14px from 1008px</strong> (were 14px everywhere), as production's plain <code>label</code>. A labelled field or group is 3px taller on mobile. All use <code>--input-font-size</code>.</li>
         <li>Search keeps its 8px side padding.</li>
         <li>Nothing else changes visually: computed styles of every story were compared before and after, light and dark, at 375 and 1280px, with hover and focus.</li>
         <li>Figma 📁 Inputs: every size, gap, padding, radius, font and glow colour is bound to the variable the code uses. The error glow is now right in dark mode. <code>search</code> gained Hover, Readonly and Loading. Black outlines removed from the file-upload icons. The stepper label has the code's 150 % line height. Docs cards updated.</li>
