@@ -3,7 +3,7 @@ id: 036
 title: Inputs — bring production form controls into Mini*S as they are
 status: in-progress
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-29
 owner: Lexislav
 ---
 
@@ -100,6 +100,66 @@ Rules for every session:
 - [x] 10a Search field — `<minis-search>` (2026-12-16): base input skin, leading magnifier, clear (Escape), optional submit (`submit-label`) firing `search`; `--search-*` tokens; `results` slot reserved for 10b; Figma `search` set `6933:534` + docs card `6933:1030`
 - [ ] 10b Autocomplete
 - [ ] Range slider (later)
+
+## To come back to (new year 2027)
+
+> Noted 2026-12-29 at the owner's request. Goal (owner): Figma and code use **the same tokens, as few as
+> possible**; a component gets its own token only when no `--input-*` or general token fits.
+
+### Not 1:1 yet
+
+From a read-only check of all nine component sets on 📁 Inputs, and a comparison of `tokens.css` with the
+export of 2026-12-22. "Typed" means the value sits in Figma without a variable.
+
+**Shared by input, select, textarea and search**
+
+- [ ] **Disabled opacity** (60 %) is typed; code has `--input-disabled-opacity: 0.6`. Figma stores opacity as
+      0–100 and CSS as 0–1, so check what the exporter does with such a variable before adding one.
+- [ ] **Focus and error glow** are typed: the border colour at 60 % opacity. Code mixes it in
+      `--input-focus-shadow` / `--input-invalid-shadow`; Figma has no variable for that colour.
+- [ ] **Inset shadow colour** is typed on input, select and textarea. Quick fix: bind `Color/black-a/black-a10`,
+      as `search` already does.
+- [ ] **Field gap** (8 px) and **loader dots** (3 px gap, 60 % / 30 % opacity) are typed on input, select and textarea.
+- [ ] **Code-only tokens that only rename a general one**: `--input-{label,description,error-message,lg}-font-size`,
+      `--input-{label,error-message}-line-height`, `--input-label-font-weight`, `--input-error-message-border-radius`,
+      `--input-loader-color`. Either drop them as `--search-*` were dropped, or add them to Figma. Dropping fits the goal.
+- [ ] **Code-only, no Figma counterpart**: `--input-width` (220 px), `--input-shadow`, `--input-color-scheme` (CSS only).
+
+**One component**
+
+- [ ] **Stepper**: disabled opacity (50 %) and the stacked layout's 4 px gap are typed; `--stepper-button-font-size`,
+      `--stepper-button-font-weight` and `--stepper-disabled-opacity` are code only.
+- [ ] **Radio, radio group**: all gaps and the list variant's 12 px padding are typed, also the group label's font
+      size and the disabled opacity.
+- [ ] **Checkbox**: disabled opacity is typed.
+- [ ] **File upload**: the most typed values: dropzone padding (24 / 40), all gaps, overlay and error-message padding,
+      progress radius (8), the icon and remove-button stroke colours, the remove button's shadow.
+- [ ] **Select**: `--select-option-disabled-text` is code only (Figma does not draw the option list).
+- [ ] **Search**: no Hover, Readonly or Loading variant in Figma, and no hover colour for the clear icon.
+- [ ] **Textarea, counter**: `--textarea-*` and `--input-counter-*` are in the export but reach `tokens.css` only with
+      [slevomat/minis-design-system#49](https://github.com/slevomat/minis-design-system/pull/49), which conflicts with master.
+
+Plan 037 (Figma binding audit) would keep finding this kind of gap; it is still a draft.
+
+### What changed visually in search (2026-12-29)
+
+In [slevomat/minis-design-system#54](https://github.com/slevomat/minis-design-system/pull/54). Figma already has it;
+code and Storybook get it when that PR is merged.
+
+| What | Before | Now | Production |
+|---|---|---|---|
+| Magnifier from the edge | 12 px, 10 px from 1008 px | 8 px, like every other field | filters 12 px, 10 px on desktop |
+| Text after the magnifier | 32 px | 32 px | 32 px |
+| Text with a submit button | 12 px | 8 px | 12 px (header, error page) |
+| Clear and submit button width | field height − 2 px | field height | 35 px header, 40 px error page |
+| Loading dots with a submit button | touched the button | 8 px away from it | — |
+
+- [ ] Look at the 8 px padding again next to production and decide whether it stays.
+
+### Where Mini*S looks different from production
+
+Each control has its own list, "Differences from production", in `docs/ai-prompts/components/`: `input.md`,
+`select.md`, `radio.md`, `stepper.md`, `file-upload.md`, `search.md`.
 
 ## Open questions
 
