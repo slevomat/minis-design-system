@@ -16,15 +16,11 @@ export const stepperStyles = [
   css`
     :host {
       width: auto;
-      /* Production: no inset shadow and no focus / error glow on the counter field. */
-      --input-shadow: none;
-      --input-focus-shadow: none;
-      --input-invalid-shadow: none;
     }
 
     /* Production .dynamic-counter.s-disabled: the whole counter at 50 %. */
     :host([disabled]) {
-      opacity: var(--stepper-disabled-opacity);
+      opacity: 0.5;
     }
 
     /* Label → counter: 4px (production .dynamic-counter__label). */
@@ -44,6 +40,7 @@ export const stepperStyles = [
       width: var(--stepper-input-width);
       height: var(--stepper-height);
       border-radius: 0;
+      box-shadow: none !important; /* production: no focus / error glow on the counter field */
       text-align: center;
       appearance: textfield;
       -moz-appearance: textfield;
@@ -95,7 +92,7 @@ export const stepperStyles = [
     }
 
     :host([size='lg']) .display {
-      font-size: var(--input-lg-font-size);
+      font-size: var(--typography-size-md);
     }
 
     @media (hover: hover) {
@@ -124,8 +121,8 @@ export const stepperStyles = [
       background-color: var(--stepper-button-surface);
       color: var(--stepper-button-accent);
       font: inherit;
-      font-size: var(--stepper-button-font-size);
-      font-weight: var(--stepper-button-font-weight);
+      font-size: var(--typography-size-xl);
+      font-weight: var(--typography-weight-bold);
       line-height: 1;
       cursor: pointer;
       user-select: none;
@@ -171,7 +168,7 @@ export const stepperStyles = [
 
     .hint {
       display: block;
-      font-size: var(--input-description-font-size);
+      font-size: var(--typography-size-xs);
       line-height: var(--typography-line-height-150);
       color: var(--input-description-text);
     }

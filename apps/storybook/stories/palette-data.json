@@ -977,11 +977,23 @@
     "oklch": "var(--color-blue-65)",
     "heritage": ""
   },
+  "--color-border-focus-glow": {
+    "hex": "rgba(0, 178, 229, 0.6)",
+    "rgb": "rgba(0, 178, 229, 0.6)",
+    "oklch": "oklch(0.71 0.14 227 / 0.6)",
+    "heritage": "4px glow around a focused field: Color/Border/focus at 60 %. Figma can't alias a colour with an alpha, so update it together with Border/focus."
+  },
   "--color-border-invalid": {
     "hex": "#f37b5f",
     "rgb": "rgb(243, 123, 95)",
     "oklch": "var(--color-red-75)",
     "heritage": ""
+  },
+  "--color-border-invalid-glow": {
+    "hex": "rgba(243, 123, 95, 0.6)",
+    "rgb": "rgba(243, 123, 95, 0.6)",
+    "oklch": "oklch(0.71 0.15 34 / 0.6)",
+    "heritage": "4px glow around an invalid field: Color/Border/invalid at 60 %. Figma can't alias a colour with an alpha, so update it together with Border/invalid."
   },
   "--color-border-strong": {
     "hex": "#cbccce",
@@ -1437,7 +1449,7 @@
     "hex": "#1b1c20",
     "rgb": "rgb(27, 28, 32)",
     "oklch": "var(--color-background)",
-    "heritage": "Header and navigation bands (TopBar + main nav, tabs band): white in light mode, the page background in dark mode, as production (.horizontal-nav-wrapper and .navigation: light-dark(#fff, $color-dark-background)). CSS --color-surface-header."
+    "heritage": "Topbar and navigation background."
   },
   "--color-surface-primary": {
     "hex": "#363b3e",
@@ -1479,7 +1491,7 @@
     "hex": "#ffffff",
     "rgb": "rgb(255, 255, 255)",
     "oklch": "var(--color-core-white)",
-    "heritage": "Text and icons on a branding surface (Color/Branding/*). White in light and dark mode, because branding colours do not change with the mode."
+    "heritage": "Text and icons on branding colours. White in both modes."
   },
   "--color-text-primary": {
     "hex": "#f1f3f5",
@@ -1569,7 +1581,7 @@
     "hex": "1008px",
     "rgb": "rgb(16, 8, NaN)",
     "oklch": "1008px",
-    "heritage": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width."
+    "heritage": "Cart, login and checkout pages. 100000px means full width."
   },
   "--container-narrow-padding": {
     "hex": "32px",
@@ -1605,19 +1617,19 @@
     "hex": "14px",
     "rgb": null,
     "oklch": "var(--typography-size-sm)",
-    "heritage": "Input size md: 16px, 14px from lg (1008px)."
+    "heritage": "Field label (both sizes) and input text (size md)."
   },
   "--input-height": {
     "hex": "32px",
     "rgb": null,
     "oklch": "var(--pixel-px-32)",
-    "heritage": "Input size md: 40px, 32px from lg (1008px) — production desktop()."
+    "heritage": "Input height, size md."
   },
   "--layout-sidebar-width": {
     "hex": "320px",
     "rgb": null,
     "oklch": "320px",
-    "heritage": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width."
+    "heritage": "Fixed sidebar width. Stacks below 1008px."
   },
   "--page-width": {
     "hex": "2560px",
@@ -2549,6 +2561,12 @@
     "oklch": "var(--color-text-primary)",
     "heritage": ""
   },
+  "--input-width": {
+    "hex": "220px",
+    "rgb": null,
+    "oklch": "220px",
+    "heritage": "Default field width (production)."
+  },
   "--menuitem-gap": {
     "hex": "4px",
     "rgb": null,
@@ -3273,13 +3291,13 @@
     "hex": "SF Mono",
     "rgb": null,
     "oklch": "SF Mono",
-    "heritage": "System UI font - will be replaced with system font stack on web: -system, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    "heritage": "Code and monospaced text."
   },
   "--typography-font-family-sans": {
     "hex": "Inter",
     "rgb": null,
     "oklch": "Inter",
-    "heritage": "System UI font - will be replaced with system font stack on web: -system, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    "heritage": "All UI text."
   },
   "--typography-line-height-90": {
     "hex": "90%",

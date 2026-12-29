@@ -103,11 +103,11 @@ tokens. The Figma `search` set binds the same ones:
 | Height, clear and submit width | `--input-height`, `lg` `--input-lg-height` | Layout `input/height`, `Input/lg/height` |
 | Submit corners | from `--input-border-radius` | `Input/border/radius` |
 | Magnifier | `--color-text-accent-link` | `Color/Text/accent/link` |
-| Clear icon, hover | `--color-text-secondary`, `--color-text-primary` | `Color/Text/secondary` (no hover variant) |
+| Clear icon, hover | `--color-text-secondary`, `--color-text-primary` | `Color/Text/secondary` (Figma's Hover state is the field's, not the icon's) |
 | Submit with focus | `--color-interaction-primary-surface` / `-accent` | `Color/Interaction/primary/default/surface` / `accent` |
 
-Not bindable as they are, shared with every Mini*S field: the focus / error glow (`--input-focus-shadow`,
-`--input-invalid-shadow`) and `--input-disabled-opacity` are typed values in Figma (see input.md).
+The focus / error glow is shared with every field (`--color-border-focus-glow`, `--color-border-invalid-glow`).
+Only the disabled opacity is typed in Figma (see [input.md](./input.md#tokens)).
 
 ## Differences from production
 
@@ -117,14 +117,13 @@ Everything from [input.md → Differences](./input.md#differences-from-productio
 |---|---|---|---|
 | Height | header 34 px wrapper / 32 px input, 16 → 13 px at 768 → 14 px; error page 40 px, 16 → 14 px | `md` 40 → 32 px at 1008, 16 → 14 px; `lg` 40 px | Base input skin (owner). No 13 px tablet step. |
 | Border | header grey-80 / **transparent** in dark, hover blue-45 / blue-65; error page border-subtle, no hover; filters none | `--input-border`, hover `--input-field-border-hover` (grey) | One skin for all. |
-| Inset shadow | none on all three (`box-shadow none`) | `--input-shadow` (light only), as every Mini*S field | Override `--input-shadow: none` on the element if needed. |
 | Focus | header: border stays as is; error page: only the submit turns blue | blue border + glow **and** blue submit | Base skin focus + error-page `--active`. |
 | Value text | header grey-50 / grey-90 | `--input-value` (black / grey-95) | |
 | Surface | filters white 90 % / grey-35 | `--input-surface` | |
 | Submit button | header 35 × 32, error page 40 × 40, both outside the input | square, as high as the field, inside its border, inner corners square | |
 | Magnifier | icon-font glyph `\e013` 16 px | `<minis-icon name="search">` 16 px, vertically centred | |
 | Clear button | `<a href="#">` with glyph `\e209`, right 16 px (13 px desktop) | `<button>` with `close` 16 px in a field-high square at the right edge | Real button; Escape clears too (production: only the native Chrome behaviour). |
-| Text padding left | filters 32 px with the magnifier at 12 px (10 px from 1008 px); header / error page 12 px | 32 px with the magnifier at 8 px; 8 px with submit | `--input-padding-x`, so search lines up with the other fields. |
+| Text padding left | filters 32 px with the magnifier at 12 px (10 px from 1008 px); header / error page 12 px | 32 px with the magnifier at 8 px; 8 px with submit | `--input-padding-x`, so search lines up with the other fields (confirmed by the owner, 2026-12-29). |
 | Text padding right | 4 px | room for the clear / submit button (one field height each) | |
 | Label | header and error page: none (placeholder only); filters: none | visually hidden label, required for screen readers | Accessibility fix. |
 

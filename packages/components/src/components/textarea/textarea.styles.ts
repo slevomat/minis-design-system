@@ -22,8 +22,8 @@ export const textareaStyles = [
 
     :host([size='lg']) .control {
       height: auto;
-      min-height: var(--textarea-lg-min-height);
-      line-height: var(--textarea-lg-line-height);
+      min-height: var(--input-lg-height);
+      line-height: var(--typography-line-height-125);
     }
 
     /* Autoresize sets the height itself; dragging the handle would fight it. */

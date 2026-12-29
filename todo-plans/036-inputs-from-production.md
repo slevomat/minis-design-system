@@ -103,41 +103,57 @@ Rules for every session:
 
 ## To come back to (new year 2027)
 
-> Noted 2026-12-29 at the owner's request. Goal (owner): Figma and code use **the same tokens, as few as
-> possible**; a component gets its own token only when no `--input-*` or general token fits.
+> Noted 2026-12-29 at the owner's request, done the same day. Goal (owner): Figma and code use **the same
+> tokens, as few as possible**; a component gets its own token only when no `--input-*` or general token fits.
 
-### Not 1:1 yet
+### Owner's answers (2026-12-29)
 
-From a read-only check of all nine component sets on 📁 Inputs, and a comparison of `tokens.css` with the
-export of 2026-12-22. "Typed" means the value sits in Figma without a variable.
+1. **Inset shadow: dropped.** Production removed it from every form field on the customer site on 2026-11-11
+   and keeps it only in the admin and partner portal. The local production clone was older than that, so the
+   code still showed it.
+2. **Mobile label: 16 px, 14 px from 1008 px**, as production's plain `label`. Only about 50 of 808 labels in
+   production's customer templates carry a type class, so "mostly 14 / 150 % / 700" in the appendix was wrong.
+   It reuses `input/font-size`.
+3. **Search padding: stays 8 px**, in line with the other fields.
 
-**Shared by input, select, textarea and search**
+### Audit of all eleven component sets
 
-- [ ] **Disabled opacity** (60 %) is typed; code has `--input-disabled-opacity: 0.6`. Figma stores opacity as
-      0–100 and CSS as 0–1, so check what the exporter does with such a variable before adding one.
-- [ ] **Focus and error glow** are typed: the border colour at 60 % opacity. Code mixes it in
-      `--input-focus-shadow` / `--input-invalid-shadow`; Figma has no variable for that colour.
-- [ ] **Inset shadow colour** is typed on input, select and textarea. Quick fix: bind `Color/black-a/black-a10`,
-      as `search` already does.
-- [ ] **Field gap** (8 px) and **loader dots** (3 px gap, 60 % / 30 % opacity) are typed on input, select and textarea.
-- [ ] **Code-only tokens that only rename a general one**: `--input-{label,description,error-message,lg}-font-size`,
-      `--input-{label,error-message}-line-height`, `--input-label-font-weight`, `--input-error-message-border-radius`,
-      `--input-loader-color`. Either drop them as `--search-*` were dropped, or add them to Figma. Dropping fits the goal.
-- [ ] **Code-only, no Figma counterpart**: `--input-width` (220 px), `--input-shadow`, `--input-color-scheme` (CSS only).
+Password and phone had the same gaps as input (glow, inset shadow, opacity, loader); phone itself is built from
+nested instances and had none of its own.
 
-**One component**
-
-- [ ] **Stepper**: disabled opacity (50 %) and the stacked layout's 4 px gap are typed; `--stepper-button-font-size`,
-      `--stepper-button-font-weight` and `--stepper-disabled-opacity` are code only.
-- [ ] **Radio, radio group**: all gaps and the list variant's 12 px padding are typed, also the group label's font
-      size and the disabled opacity.
-- [ ] **Checkbox**: disabled opacity is typed.
-- [ ] **File upload**: the most typed values: dropzone padding (24 / 40), all gaps, overlay and error-message padding,
-      progress radius (8), the icon and remove-button stroke colours, the remove button's shadow.
-- [ ] **Select**: `--select-option-disabled-text` is code only (Figma does not draw the option list).
-- [ ] **Search**: no Hover, Readonly or Loading variant in Figma, and no hover colour for the clear icon.
+- [x] **Focus and error glow**: new `Color/Border/focus-glow` / `invalid-glow` in Figma and code, replacing two
+      code-only shadow tokens. The typed error glow was also wrong in dark mode.
+- [x] **Inset shadow**: removed in Figma and code.
+- [x] **Field gap, loader gap**: bound to `Input/padding/x` and `pixel/px-3`. Fonts and weights bound too.
+- [x] **Code-only aliases**: 19 tokens removed (list in `CHANGELOG.md`, 2026-12-29).
+- [x] **`--input-width`**: `Input/width` added in Figma.
+- [x] **Stepper**: gap, height and fonts bound, three code-only tokens removed, label line height as in code.
+- [x] **Radio, radio group**: gaps, list padding and the group label's font bound.
+- [x] **File upload**: paddings, gaps, radius and overlay bound; the black icon strokes were a drawing mistake.
+- [x] **Select**: `--select-option-disabled-text` removed, `--color-border` has the same values.
+- [x] **Search**: Hover, Readonly and Loading added in Figma.
 - [x] **Textarea, counter**: `--textarea-*` and `--input-counter-*` reach `tokens.css` with
       [slevomat/minis-design-system#49](https://github.com/slevomat/minis-design-system/pull/49).
+
+**Left on purpose**
+
+- **Opacities** (disabled 60 %, stepper 50 %, the checkbox veil, loader dots): typed in Figma. The exporter
+  writes a number variable as it is, so 60 would reach CSS as `60`, not `0.6`. Possible once the exporter divides
+  opacity by 100. The loader dots are one frame of the animation.
+- **`--input-color-scheme`**: CSS only, for native date and time widgets.
+- **Remove button's shadow** in file upload (black 40 %): one component, no general token.
+- **Italic placeholder**: there is no italic variable, and the redesign may drop it.
+
+**Still open**
+
+- [x] **Fresh token export** (2026-12-29): the only token changes are the three new variables.
+- [x] **Label gap in Figma** is 6 px, as in code and production (was 10: the label's 6 px padding added to the stack's
+      4 px gap). Owner's decision, 2026-12-29. Field and messages now sit in a `body` stack, so `Input/label/gap` alone
+      sets the distance. Input, select, textarea, search, password and phone; the stepper keeps production's 4 px.
+- [ ] **Radio group label** stays 14 px on mobile, while field labels are now 16 px there. The owner's answer covered
+      field labels only.
+- [ ] **Search, clear icon hover**: `--color-text-primary` in code, not drawn in Figma (icon hovers aren't drawn on
+      other controls either).
 
 Plan 037 (Figma binding audit) would keep finding this kind of gap; it is still a draft.
 
@@ -154,7 +170,7 @@ code and Storybook get it when that PR is merged.
 | Clear and submit button width | field height − 2 px | field height | 35 px header, 40 px error page |
 | Loading dots with a submit button | touched the button | 8 px away from it | — |
 
-- [ ] Look at the 8 px padding again next to production and decide whether it stays.
+- [x] 8 px padding compared with production: it stays (owner, 2026-12-29).
 
 ### Where Mini*S looks different from production
 
@@ -268,7 +284,7 @@ Disabled/readonly opacity .6. Loading `.s-loading` = three-dot SVG at 96% (email
 #6b6b70 / #e3e4e6, italic, .92em, -0.01em. Dark via `light-dark()` + `color-scheme`.
 
 **Label** (`_base.styl:259-281`): 16 / desktop 14, margin-right 12px, no weight in CSS; frontend forms
-mostly use `typo-caption-sm typo-bold` (14 / 150% / 700). No required marker on the frontend.
+mostly a bare `label`; about 50 of 808 carry a type class, e.g. `typo-caption-sm typo-bold` (14 / 150% / 700; corrected 2026-12-29). No required marker on the frontend.
 **Help text**: `<small>` (Nette description); no frontend class. **Inline error**
 `.inline-error-message` (`_base.styl:488-494`): margin 4px 0, padding 4px 8px, radius 8px,
 bg #ffefec / #260600, text #260600 / #ffefec, line-height 18px, id `<inputId>-inline-error-message`.

@@ -33,9 +33,9 @@ export const fieldStyles = css`
   .label {
     display: block;
     margin: 0 0 var(--input-label-gap, 6px);
-    font-size: var(--input-label-font-size);
-    line-height: var(--input-label-line-height);
-    font-weight: var(--input-label-font-weight);
+    font-size: var(--input-font-size); /* 16px, 14px from 1008px, in both sizes (production label) */
+    line-height: var(--typography-line-height-150);
+    font-weight: var(--typography-weight-bold);
     color: var(--input-label);
     cursor: pointer;
   }
@@ -53,7 +53,6 @@ export const fieldStyles = css`
     border: 1px solid var(--input-border);
     border-radius: var(--input-border-radius);
     background-color: var(--input-surface);
-    box-shadow: var(--input-shadow);
     color: var(--input-value);
     color-scheme: var(--input-color-scheme, light);
     font: inherit;
@@ -64,7 +63,7 @@ export const fieldStyles = css`
 
   :host([size='lg']) .control {
     height: var(--input-lg-height);
-    font-size: var(--input-lg-font-size);
+    font-size: var(--typography-size-md);
   }
 
   .control::placeholder {
@@ -80,7 +79,6 @@ export const fieldStyles = css`
   @media (hover: hover) {
     .control:hover:not(:disabled):not([readonly]):not(:focus) {
       border-color: var(--input-field-border-hover);
-      box-shadow: none;
     }
   }
 
@@ -88,7 +86,7 @@ export const fieldStyles = css`
   :host([invalid]) .control:not(:focus),
   :host([invalid]) .control:hover:not(:disabled):not([readonly]):not(:focus) {
     border-color: var(--input-border-invalid);
-    box-shadow: var(--input-invalid-shadow);
+    box-shadow: 0 0 4px var(--color-border-invalid-glow);
   }
 
   /* Focus — blue border + glow; wins over hover (production lets hover win, see
@@ -96,12 +94,12 @@ export const fieldStyles = css`
      message keeps it red (production .with-inline-error). */
   .control:focus {
     border-color: var(--input-border-focus);
-    box-shadow: var(--input-focus-shadow);
+    box-shadow: 0 0 4px var(--color-border-focus-glow);
   }
 
   :host([has-error]) .control:focus {
     border-color: var(--input-border-invalid);
-    box-shadow: var(--input-invalid-shadow);
+    box-shadow: 0 0 4px var(--color-border-invalid-glow);
   }
 
   /* Disabled + readonly */
@@ -126,7 +124,7 @@ export const fieldStyles = css`
     top: 50%;
     right: var(--input-padding-x);
     display: none;
-    gap: 3px;
+    gap: var(--pixel-px-3);
     transform: translateY(-50%);
     pointer-events: none;
   }
@@ -139,7 +137,7 @@ export const fieldStyles = css`
     width: 6px;
     height: 6px;
     border-radius: var(--border-radius-full);
-    background: var(--input-loader-color);
+    background: var(--input-border-focus);
     opacity: 0;
     animation: minis-field-dot 1s infinite;
   }
@@ -166,7 +164,7 @@ export const fieldStyles = css`
     align-items: flex-start;
     gap: var(--input-counter-gap);
     margin: var(--input-gap, 4px) 0 0;
-    font-size: var(--input-description-font-size);
+    font-size: var(--typography-size-xs);
     line-height: var(--typography-line-height-150);
   }
 
@@ -187,7 +185,7 @@ export const fieldStyles = css`
   }
 
   .counter[data-over] {
-    color: var(--input-counter-over-text);
+    color: var(--color-text-accent-danger);
     font-weight: var(--typography-weight-medium);
   }
 
@@ -197,11 +195,11 @@ export const fieldStyles = css`
     display: block;
     margin: var(--input-gap, 4px) 0 0;
     padding: var(--input-error-message-padding-y) var(--input-error-message-padding-x);
-    border-radius: var(--input-error-message-border-radius);
+    border-radius: var(--input-border-radius);
     background-color: var(--input-error-message-surface);
     color: var(--input-error-message-text);
-    font-size: var(--input-error-message-font-size);
-    line-height: var(--input-error-message-line-height);
+    font-size: var(--typography-size-sm);
+    line-height: var(--typography-line-height-130);
   }
 
   [hidden] {

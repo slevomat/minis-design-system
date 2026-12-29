@@ -37,16 +37,22 @@ export const dateFieldStyles = [
        Set through the skin's own tokens, so every state rule of fieldStyles follows. */
     .control[data-valid] {
       --input-border-invalid: var(--input-border);
-      --input-invalid-shadow: var(--input-shadow);
+      --color-border-invalid-glow: transparent;
+    }
+
+    .control[data-valid]:focus {
+      --input-border-invalid: var(--input-border-focus);
+      --color-border-invalid-glow: var(--color-border-focus-glow);
     }
 
     /* The end of the range the calendar is setting looks focused, wherever focus is. */
     .field[data-active] .control {
-      --input-border: var(--color-border-focus);
-      --input-field-border-hover: var(--color-border-focus);
-      --input-border-invalid: var(--color-border-focus);
-      --input-shadow: var(--input-focus-shadow);
-      --input-invalid-shadow: var(--input-focus-shadow);
+      --input-border: var(--input-border-focus);
+      --input-field-border-hover: var(--input-border-focus);
+      --input-border-invalid: var(--input-border-focus);
+      --color-border-invalid-glow: var(--color-border-focus-glow);
+
+      box-shadow: 0 0 4px var(--color-border-focus-glow);
     }
 
     /* ---- Calendar button -------------------------------------------------- */
