@@ -180,7 +180,7 @@ Apply a role through its part tokens:
 ```
 
 Line height is always a percentage and letter spacing always em, never px. Letter-spacing tokens are
-named by percentage: `--typography-spacing-n2` (−2 %), `-n1`, `-n0_3` (−0.3 %), `-0`, `-3` (3 %).
+named by percentage: `--typography-spacing-n2` (−2 %), `-n1`, `-n0_3` (−0.3 %), `-0`, `-1` (1 %).
 The full role table, the Figma rules and the production mapping are in
 [typography.md](./typography.md).
 

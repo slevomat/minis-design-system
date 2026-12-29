@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-22
 
+### Tokens — brand headings step at tablet, 1% letter spacing, new `md`
+
+Follows feedback from Slevomat's production developers on the token import.
+
+- **Sizes** now reach their maximum from 768px, as production's `clamp()` does (about 800px), instead of 1480px:
+  - `--typography-brand-xl-size`: 32px → **40px from 600px → 56px from 768px** (was 32px, 56px from 1480px)
+  - `--typography-brand-lg-size`: 24px → **32px from 600px → 40px from 768px** (was 24px, 32px from 1480px)
+- **Added** for special cases that keep one size: `--typography-brand-md-size: var(--typography-size-2xl)` (24px at every breakpoint) and `--typography-brand-md-line-height: var(--typography-line-height-110)`.
+- **Breaking — letter spacing:** `--typography-spacing-3` (`0.03em`) is removed and replaced by `--typography-spacing-1: 0.01em`. Brand headings are the only text that used it.
+- Figma: `Typography/spacing/3%` is renamed to `1%`, `typography/brand/md/{size,line-height}` are added, and the letter-spacing variables have short descriptions (they end up as comments in production's `_variables.styl`).
+- Figma text styles: `Brand/Heading/xl` and `lg` use 1% letter spacing, `Brand/Heading/md` is new.
+- `pnpm tokens:check` expects the new letter-spacing set and the `md` tokens.
+- `tokens.json` and `tokens.rgb.json` re-exported (exporter 1.3.2). They also carry a rename already made in Figma for the textarea work: `--textarea-counter-{gap,text}` → `--input-counter-{gap,text}`. The code for it lands with that work; `tokens.css` is unchanged here.
+
+### Page Header, Promo Card — brand heading changes
+
+- **Page Header heading**: 40px from a 600px viewport and 56px from 768px (was 32px up to 1480px); letter spacing 3% → 1%. The badge seal is `sm` next to the 32px and 40px heading, `md` next to 56px.
+- **Promo Card headline**: letter spacing 3% → 1%. Its size is unchanged.
+
 ### Breadcrumbs — dark text follows production's `$color-text-primary`
 
 - Production replaced its hardcoded `light-dark(#000, $color-grey-90)` with `$color-text-primary` ([issue 46](https://github.com/slevomat/minis-design-system/issues/46), live since 2026-12-21), so the breadcrumbs text no longer needs its own dark value. Light mode is unchanged. The chevron keeps its grey-70 dark override.
