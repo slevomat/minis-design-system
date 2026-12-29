@@ -38,6 +38,7 @@ export { MinisTextarea } from './components/textarea/textarea.js';
 export { MinisSelect } from './components/select/select.js';
 export { MinisStepper } from './components/stepper/stepper.js';
 export type { StepperLayout, StepperInputWidth } from './components/stepper/stepper.js';
+export { MinisPhoneInput } from './components/phone-input/phone-input.js';
 export { MinisSearch } from './components/search/search.js';
 export type { SearchEventDetail } from './components/search/search.js';
 export { MinisFormField } from './components/field/form-field.js';

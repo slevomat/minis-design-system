@@ -26,6 +26,7 @@ message). Options are ordinary `<option>` / `<optgroup>` children.
 | `disabled` | boolean | `false` | Native disabled, 60 % opacity. |
 | `readonly` | boolean | `false` | A native select ignores `readonly`; Mini*S blocks changes itself (pointer + revert) and sets `aria-readonly`. 60 % opacity like production. |
 | `loading` | boolean | `false` | Three-dot loader, placed left of the arrow. Sets `aria-busy`. |
+| `autocomplete` | string | — | Native autofill token (`country`, `tel-country-code`…). |
 | `aria-label` | string | — | Forwarded to the native select — for a select without a visible label (the phone prefix). |
 
 Getters: `options` (the mirrored `HTMLOptionsCollection`, placeholder included), `selectedIndex`,
@@ -74,18 +75,10 @@ else the first) and updates `value`.
 - **Width:** no default (production has no width rule) — a select is as wide as its longest
   option (or its label). In a form column set `width:100%` on the element.
 
-### Building on it (phone input, plan 036 session 8)
+### Country prefix
 
-The phone input reuses `<minis-select>` for the country prefix: label-less, `aria-label="Předvolba"`,
-sized to its content, options as children. Keep to the public API above (attributes, children,
-`value`, `change`); don't reach into the shadow root.
-
-```html
-<minis-select aria-label="Předvolba" name="prefix" value="+420">
-  <option value="+420">+420</option>
-  <option value="+421">+421</option>
-</minis-select>
-```
+For a phone number use [`<minis-phone-input>`](./phone-input.md), which nests a label-less
+`<minis-select>` for the prefix. Don't pair the two controls by hand.
 
 ## Tokens
 

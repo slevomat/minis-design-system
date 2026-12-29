@@ -587,6 +587,21 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Phone Input — new component</h3>
+      <ul>
+        <li><code>&lt;minis-phone-input&gt;</code>: country prefix (<code>&lt;minis-select&gt;</code>) and a number field under one label, as in the production checkout.</li>
+        <li>Submits two form fields like production, <code>name[prefix]</code> (<code>420</code>) and <code>name[number]</code>. <code>internationalNumber</code> returns <code>+420777123456</code>.</li>
+        <li>Prefixes are <code>&lt;option&gt;</code> children; the default list is +420 and +421.</li>
+        <li>A pasted, autofilled or preset <code>+421 905…</code> / <code>00421 905…</code> is split into prefix and number (production answers with an error).</li>
+        <li>Production look: 6px gap, prefix as wide as its content, sizes <code>md</code> / <code>lg</code>, error skin on the number only. No tokens of its own.</li>
+        <li>Figma: <code>phone input</code> component set and docs card on 📁 Inputs.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem">Select</h3>
+      <ul>
+        <li>New <code>autocomplete</code> attribute, passed to the native <code>&lt;select&gt;</code>.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Search — no tokens of its own, 1:1 with Figma</h3>
       <ul>
         <li><code>&lt;minis-search&gt;</code> uses only <code>--input-*</code> and general tokens, the same ones the Figma <code>search</code> set binds.</li>

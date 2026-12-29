@@ -95,7 +95,7 @@ Rules for every session:
 - [x] 5 Select — `<minis-select>` (2026-12-16): native OS arrow (owner), light-DOM options, `placeholder`; Figma `select` set `6929:349` + docs card `6929:1054`
 - [ ] 6 Password
 - [x] 7 Number stepper — `<minis-stepper>` (2026-12-16), `--stepper-*` tokens, Figma `stepper` set `6929:1666` + docs card `6929:1686`; adds `unit` / `formatValue` count text and keyboard steps
-- [ ] 8 Phone
+- [x] 8 Phone — `<minis-phone-input>` (2026-12-29): prefix `<minis-select>` + number, submits `name[prefix]` / `name[number]`, splits a pasted `+421…`; no tokens of its own; Figma `phone input` set `7053:1963` + docs card `7053:1964`
 - [ ] 9 Date picker + range
 - [x] 10a Search field — `<minis-search>` (2026-12-16): base input skin, leading magnifier, clear (Escape), optional submit (`submit-label`) firing `search`; no tokens of its own (owner, 2026-12-29: `--input-*` + general tokens, 1:1 with Figma); `results` slot reserved for 10b; Figma `search` set `6933:534` + docs card `6933:1030`
 - [ ] 10b Autocomplete
@@ -202,6 +202,18 @@ Each control has its own list, "Differences from production", in `docs/ai-prompt
    submit button** and turns blue on focus (header + error page). The label is visually hidden but required.
    Differences in `docs/ai-prompts/components/search.md`.
 
+7. **Phone: API and behaviour (session 8, 2026-12-29).** Production settled most of it, so nothing was asked;
+   the owner can still overrule any point:
+   - **Form value:** two fields, `name[prefix]` (`420`, no "+") and `name[number]`, as `PhoneNumberInput` submits
+     them. In JS `phonePrefix`, `value` (number) and `internationalNumber` (`+420777123456`).
+   - **Prefixes:** `<option>` children; default +420, +421 (`phone.allowedCountries.local`), first one selected.
+     zlavomat.sk uses the opposite order.
+   - **Formatting:** none, neither while typing nor on blur. Production formats only read-only text
+     (`cart-helpers.formatPhone`, "+420 777 123 456").
+   - **Paste of a full number (differs from production):** production prepends the prefix again and rejects it;
+     Mini*S splits it when the prefix is in the list.
+   - **Validity:** digits and spaces only; whether the number exists is the server's job (libphonenumber).
+
 ## Sources
 
 - **Production code** (authority): `../slevomat/app/stylus/_base.styl`, `components/*`, `_filters.styl`,
@@ -247,8 +259,15 @@ border without left edge, eye icon `\e920` / active `\e91e`, active bg #e6f7fc; 
 buttons 44×40 secondary, border #cbccce, bold 20px link colour, outer corners 8px; input 80px
 (`--wide` 142), radius 0; disabled button bg #f1f3f5 colour #cbccce; `--one-line` row variant.
 
-**Phone** (`ui/Form/Control/PhoneNumberInput.php:170-225`): prefix `<select>` + `input[type=tel]
-inputmode=numeric maxlength=30`.
+**Phone** (corrected 2026-12-29, session 8; the first survey missed the checkout): shared PHP control
+`ui/Form/Control/PhoneNumberInput.php:170-225`, prefix `<select>` (value `420`, text `+420`) + `input[type=tel]
+inputmode=numeric maxlength=30 pattern=[\d ]*`, submitted as `[prefix]` and `[number]`. **Checkout is the main use:**
+8 templates in `ui/Cart/Cart/` (`_billingInfo`, `_addressDeliveryFormContent`, `_goodsPickupDeliveryForm`,
+`_giftWrappingPickupDeliveryForm`, `_reservation`, `_reservationParticipants`, `_eventReservation`, `_shoppingEvent`)
+with `.cart__phone-flex` / `.cart-phone-prefix` (`cart.styl:1844-1855`, wrapping row, 6px gap) and
+`js/cart/cart-phone.ts` + the `phoneValue` binding (`js/cart/knockout-handlers.ts:54`). Also: phone verification
+(`ui/_phoneVerification.latte`, `--big`, strips non-digits), voucher forms and SMS (`ui/Voucher/*`), call-me-back and
+contact form (`ui/CustomerSupport/`), partner pages (`ui/Partner/*`, 4px gap, own skins). Admin and partner admin out of scope.
 
 **Datepicker** (`thedatepicker` 3.1.3, `js/lib/datepicker.ts`, `components/_the-datepicker.styl`):
 `.the-datepicker-wrapper` calendar icon `\e004` right 10px; mobile full-screen dialog, tablet+ popover

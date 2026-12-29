@@ -176,10 +176,13 @@ export abstract class MinisFormField extends LitElement {
 
   protected updated(changed: PropertyValues) {
     super.updated(changed);
-    if (changed.has('value')) {
-      this.internals.setFormValue(this.value);
-    }
+    if (changed.has('value')) this.syncFormValue();
     this.syncValidity();
+  }
+
+  /** Hands the value to the form. Override to submit something other than `value` under `name`. */
+  protected syncFormValue() {
+    this.internals.setFormValue(this.value);
   }
 
   /** Copies the native control's validity (+ `error`) into ElementInternals. */
@@ -267,7 +270,7 @@ export abstract class MinisFormField extends LitElement {
     const hasDescription = !!this.description || this._slotted.description;
     const hasError = !!this.error || this._slotted.error;
     return html`
-      <label class="label" part="label" for=${this.controlId} ?hidden=${!hasLabel}>
+      <label class="label" part="label" id="${this.fieldId}-label" for=${this.controlId} ?hidden=${!hasLabel}>
         <slot name="label" @slotchange=${this._onSlotChange}>${this.label}</slot>
       </label>
       <span class="control-wrap" part="control-wrap">
