@@ -1,6 +1,6 @@
 {
   "$metadata": {
-    "exportDate": "2026-12-22T15:41:55.157Z",
+    "exportDate": "2026-12-29T12:01:01.121Z",
     "exportMode": "resolved",
     "figmaFile": "MiniS DS",
     "exporterVersion": "1.3.2",
@@ -1081,11 +1081,25 @@
             "cssName": "--color-border-focus",
             "origin": "--color-blue-65"
           },
+          "focus-glow": {
+            "value": "rgba(0, 178, 229, 0.6)",
+            "type": "color",
+            "cssName": "--color-border-focus-glow",
+            "comment": "4px glow around a focused field: Color/Border/focus at 60 %. Figma can't alias a colour with an alpha, so update it together with Border/focus.",
+            "origin": null
+          },
           "invalid": {
             "value": "#e8472a",
             "type": "color",
             "cssName": "--color-border-invalid",
             "origin": "--color-red-55"
+          },
+          "invalid-glow": {
+            "value": "rgba(232, 71, 42, 0.6)",
+            "type": "color",
+            "cssName": "--color-border-invalid-glow",
+            "comment": "4px glow around an invalid field: Color/Border/invalid at 60 %. Figma can't alias a colour with an alpha, so update it together with Border/invalid.",
+            "origin": null
           },
           "strong": {
             "value": "#616266",
@@ -1633,7 +1647,7 @@
             "value": "#ffffff",
             "type": "color",
             "cssName": "--color-surface-header",
-            "comment": "Header and navigation bands (TopBar + main nav, tabs band): white in light mode, the page background in dark mode, as production (.horizontal-nav-wrapper and .navigation: light-dark(#fff, $color-dark-background)). CSS --color-surface-header.",
+            "comment": "Topbar and navigation background.",
             "origin": "--color-core-white"
           },
           "primary": {
@@ -1686,7 +1700,7 @@
             "value": "#ffffff",
             "type": "color",
             "cssName": "--color-text-on-branding",
-            "comment": "Text and icons on a branding surface (Color/Branding/*). White in light and dark mode, because branding colours do not change with the mode.",
+            "comment": "Text and icons on branding colours. White in both modes.",
             "origin": "--color-core-white"
           },
           "primary": {
@@ -1732,11 +1746,25 @@
             "cssName": "--color-border-focus",
             "origin": "--color-blue-65"
           },
+          "focus-glow": {
+            "value": "rgba(0, 178, 229, 0.6)",
+            "type": "color",
+            "cssName": "--color-border-focus-glow",
+            "comment": "4px glow around a focused field: Color/Border/focus at 60 %. Figma can't alias a colour with an alpha, so update it together with Border/focus.",
+            "origin": null
+          },
           "invalid": {
             "value": "#f37b5f",
             "type": "color",
             "cssName": "--color-border-invalid",
             "origin": "--color-red-75"
+          },
+          "invalid-glow": {
+            "value": "rgba(243, 123, 95, 0.6)",
+            "type": "color",
+            "cssName": "--color-border-invalid-glow",
+            "comment": "4px glow around an invalid field: Color/Border/invalid at 60 %. Figma can't alias a colour with an alpha, so update it together with Border/invalid.",
+            "origin": null
           },
           "strong": {
             "value": "#cbccce",
@@ -2284,7 +2312,7 @@
             "value": "#1b1c20",
             "type": "color",
             "cssName": "--color-surface-header",
-            "comment": "Header and navigation bands (TopBar + main nav, tabs band): white in light mode, the page background in dark mode, as production (.horizontal-nav-wrapper and .navigation: light-dark(#fff, $color-dark-background)). CSS --color-surface-header.",
+            "comment": "Topbar and navigation background.",
             "origin": "--color-grey-10"
           },
           "primary": {
@@ -2337,7 +2365,7 @@
             "value": "#ffffff",
             "type": "color",
             "cssName": "--color-text-on-branding",
-            "comment": "Text and icons on a branding surface (Color/Branding/*). White in light and dark mode, because branding colours do not change with the mode.",
+            "comment": "Text and icons on branding colours. White in both modes.",
             "origin": "--color-core-white"
           },
           "primary": {
@@ -2451,7 +2479,7 @@
             "value": "100000px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -2495,14 +2523,14 @@
           "value": "16px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "40px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -2511,7 +2539,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -2781,7 +2809,7 @@
             "value": "100000px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -2825,14 +2853,14 @@
           "value": "16px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "40px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -2841,7 +2869,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -3111,7 +3139,7 @@
             "value": "100000px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -3155,14 +3183,14 @@
           "value": "16px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "40px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -3171,7 +3199,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -3441,7 +3469,7 @@
             "value": "100000px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -3485,14 +3513,14 @@
           "value": "16px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "40px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -3501,7 +3529,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -3771,7 +3799,7 @@
             "value": "100000px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -3815,14 +3843,14 @@
           "value": "16px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "40px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -3831,7 +3859,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -4101,7 +4129,7 @@
             "value": "1008px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -4145,14 +4173,14 @@
           "value": "14px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "32px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -4161,7 +4189,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -4431,7 +4459,7 @@
             "value": "1008px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -4475,14 +4503,14 @@
           "value": "14px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "32px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -4491,7 +4519,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -4761,7 +4789,7 @@
             "value": "1008px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -4805,14 +4833,14 @@
           "value": "14px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "32px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -4821,7 +4849,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -5091,7 +5119,7 @@
             "value": "1008px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -5135,14 +5163,14 @@
           "value": "14px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "32px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -5151,7 +5179,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -5421,7 +5449,7 @@
             "value": "1008px",
             "type": "float",
             "cssName": "--container-medium-width",
-            "comment": "Medium container (task pages: cart, login, checkout). 100% (100000px) below lg; 1008px from lg (1008px). CSS --container-medium-width.",
+            "comment": "Cart, login and checkout pages. 100000px means full width.",
             "origin": null
           }
         },
@@ -5465,14 +5493,14 @@
           "value": "14px",
           "type": "float",
           "cssName": "--input-font-size",
-          "comment": "Input size md: 16px, 14px from lg (1008px).",
+          "comment": "Field label (both sizes) and input text (size md).",
           "origin": null
         },
         "height": {
           "value": "32px",
           "type": "float",
           "cssName": "--input-height",
-          "comment": "Input size md: 40px, 32px from lg (1008px) — production desktop().",
+          "comment": "Input height, size md.",
           "origin": null
         }
       },
@@ -5481,7 +5509,7 @@
           "value": "320px",
           "type": "float",
           "cssName": "--layout-sidebar-width",
-          "comment": "Fixed sidebar width of the main + sidebar layout (<minis-sidebar-layout>). Main column is fluid; stacks below 1008px. CSS --layout-sidebar-width.",
+          "comment": "Fixed sidebar width. Stacks below 1008px.",
           "origin": null
         }
       },
@@ -6605,6 +6633,13 @@
         "type": "color",
         "cssName": "--input-value",
         "origin": "--color-core-black"
+      },
+      "width": {
+        "value": "220px",
+        "type": "float",
+        "cssName": "--input-width",
+        "comment": "Default field width (production).",
+        "origin": null
       }
     },
     "menuitem": {
@@ -7390,14 +7425,14 @@
         "value": "SF Mono",
         "type": "string",
         "cssName": "--typography-font-family-mono",
-        "comment": "System UI font - will be replaced with system font stack on web: -system, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "comment": "Code and monospaced text.",
         "origin": null
       },
       "sans": {
         "value": "Inter",
         "type": "string",
         "cssName": "--typography-font-family-sans",
-        "comment": "System UI font - will be replaced with system font stack on web: -system, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "comment": "All UI text.",
         "origin": null
       }
     },

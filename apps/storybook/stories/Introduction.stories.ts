@@ -601,6 +601,7 @@ const changelogHTML = `
       <ul>
         <li><strong>Added:</strong> <code>--color-border-focus-glow</code> and <code>--color-border-invalid-glow</code>, the border colour at 60 % (<code>color-mix(in srgb, var(--color-border-focus) 60%, transparent)</code>, same for <code>-invalid</code>), light and dark. Figma: <code>Color/Border/focus-glow</code>, <code>Color/Border/invalid-glow</code>.</li>
         <li><strong>In Figma now too:</strong> <code>Input/width</code> (220px) for the existing <code>--input-width</code>.</li>
+        <li><code>tokens.json</code> and <code>tokens.rgb.json</code> re-exported (exporter 1.3.2): these three tokens are added, and several descriptions are shorter. No other token changed.</li>
         <li><strong>Breaking, removed.</strong> Each only renamed a general token; use the general one:
           <ul>
             <li><code>--input-shadow</code> (no replacement)</li>

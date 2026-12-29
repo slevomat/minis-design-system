@@ -19,6 +19,7 @@ Plan 036 cleanup, before the date picker and autocomplete reuse the shared field
 
 - **Added:** `--color-border-focus-glow` and `--color-border-invalid-glow`, the border colour at 60 % (`color-mix(in srgb, var(--color-border-focus) 60%, transparent)`, same for `-invalid`), light and dark. Figma: `Color/Border/focus-glow`, `Color/Border/invalid-glow`.
 - **In Figma now too:** `Input/width` (220 px) for the existing `--input-width`.
+- `tokens.json` and `tokens.rgb.json` re-exported (exporter 1.3.2): these three tokens are added, and several descriptions are shorter. No other token changed.
 - **Breaking, removed.** Each only renamed a general token; use the general one:
   - `--input-shadow` (no replacement)
   - `--input-focus-shadow` → `0 0 4px var(--color-border-focus-glow)`, `--input-invalid-shadow` → `0 0 4px var(--color-border-invalid-glow)`

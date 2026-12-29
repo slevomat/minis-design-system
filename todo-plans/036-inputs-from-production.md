@@ -146,8 +146,7 @@ nested instances and had none of its own.
 
 **Still open**
 
-- [ ] **Fresh token export** with the new variables (`Color/Border/focus-glow`, `invalid-glow`, `Input/width`):
-      `tokens.json` / `tokens.rgb.json` don't have them yet. Only the owner can export.
+- [x] **Fresh token export** (2026-12-29): the only token changes are the three new variables.
 - [ ] **Label gap in Figma is 10 px, in code 6 px** (production 6): the label's 6 px padding adds to the 4 px gap
       of the stack. Affects input, select, textarea, search, password and phone. Found in this audit; a visual
       change, so it waits for the owner.
