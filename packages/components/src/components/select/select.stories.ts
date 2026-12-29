@@ -203,8 +203,8 @@ export const PhonePrefix: Story = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <p style="margin:0 0 16px; font: 14px/1.5 var(--typography-font-family-sans); color: var(--color-text-secondary);">
-      How <code>&lt;minis-phone-input&gt;</code> (plan 036, session 8) will use it: a label-less select sized to its
-      content, with <code>aria-label</code>, next to the number field.
+      A label-less select sized to its content, with <code>aria-label</code>. For a phone number use
+      <code>&lt;minis-phone-input&gt;</code>, which has it built in.
     </p>
     <minis-select aria-label="Předvolba" name="prefix" value="+420">
       <option value="+420">+420</option>

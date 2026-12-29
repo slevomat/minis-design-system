@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-29
 
+### Phone Input — new component
+
+- **`<minis-phone-input>`**: country prefix (`<minis-select>`) and a number field under one label, as in the production checkout. Plan 036, session 8.
+- Submits two form fields like production, `name[prefix]` (`420`) and `name[number]`. `internationalNumber` returns `+420777123456`.
+- Prefixes are `<option>` children; the default list is +420 and +421.
+- A pasted, autofilled or preset `+421 905…` / `00421 905…` is split into prefix and number (production answers with an error).
+- Production look: 6 px gap, prefix as wide as its content, sizes `md` / `lg`, error skin on the number only. No tokens of its own.
+- Figma: `phone input` component set (`7053:1963`) and docs card on 📁 Inputs.
+
+### Select
+
+- New `autocomplete` attribute, passed to the native `<select>`.
+
 ### Password — new component `<minis-password>`
 
 - Password field from the production login on the shared field skin, sizes `md` and `lg`, with label, description, error, form behaviour and native validity from `MinisFormField`. Its own element, not a type of `<minis-input>`.

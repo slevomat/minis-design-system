@@ -1,5 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { customElement, query, state } from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { MinisFormField } from '../field/form-field.js';
 import { selectStyles } from './select.styles.js';
@@ -45,6 +45,9 @@ const DEFAULT_PLACEHOLDER = 'Vyberte';
 @customElement('minis-select')
 export class MinisSelect extends MinisFormField {
   static styles = selectStyles;
+
+  /** Native `autocomplete` token (`country`, `tel-country-code`…) */
+  @property({ type: String }) autocomplete?: string;
 
   @query('select')
   private _select!: HTMLSelectElement | null;
@@ -160,6 +163,7 @@ export class MinisSelect extends MinisFormField {
         class="control"
         part="control"
         name=${ifDefined(this.name)}
+        autocomplete=${ifDefined(this.autocomplete as HTMLSelectElement['autocomplete'] | undefined)}
         ?required=${this.required}
         ?disabled=${this.disabled}
         ?readonly=${this.readonly}
