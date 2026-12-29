@@ -630,6 +630,17 @@ const changelogHTML = `
         </li>
       </ul>
 
+      <h3 style="margin-top:1rem">Autocomplete — new component</h3>
+      <ul>
+        <li><strong><code>&lt;minis-autocomplete&gt;</code></strong>: a text field that suggests as people type, with the look of <code>&lt;minis-input&gt;</code> or, with <code>variant="search"</code>, of <code>&lt;minis-search&gt;</code>. Single choice only. Plan 036, session 10b.</li>
+        <li>Suggestions come from a list (<code>items</code>, matched regardless of diacritics) or a function (<code>load</code>). The component handles the delay, loading, late answers and failure with a <em>Zkusit znovu</em> button.</li>
+        <li>Free text by default. With <code>require-choice</code> the form gets the chosen item's ID, and text that matches nothing stays with an error.</li>
+        <li>Rows show a label with the match in bold, an optional second line, and an icon or image. Full keyboard control and screen reader announcements.</li>
+        <li>Search looks the same as before; it now shares the magnifier and clear button styles with the autocomplete. Its <code>results</code> slot stays, unused.</li>
+        <li>Figma 📁 Inputs: component sets <code>autocomplete</code>, <code>autocomplete panel</code> and <code>autocomplete option</code>, with a docs card.</li>
+        <li>No new tokens.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Phone Input — new component</h3>
       <ul>
         <li><code>&lt;minis-phone-input&gt;</code>: country prefix (<code>&lt;minis-select&gt;</code>) and a number field under one label, as in the production checkout.</li>

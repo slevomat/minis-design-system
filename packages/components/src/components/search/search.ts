@@ -25,13 +25,13 @@ export interface SearchEventDetail {
  * The label is visually hidden by default — a search field is recognised by
  * its magnifier — but always reaches screen readers. `label-visible` shows it.
  *
- * Suggestions / results are not part of this component: `<minis-autocomplete>`
- * (plan 036, session 10b) wraps it and fills the `results` slot.
+ * Suggestions / results are not part of this component: use `<minis-autocomplete>`,
+ * a field of its own (the highlighted suggestion is referenced by ID, which can't cross shadow roots).
  *
  * @slot label - Rich label content
  * @slot description - Rich help text
  * @slot error - Rich error message
- * @slot results - Reserved for suggestions (session 10b). Positioned under the field, full width.
+ * @slot results - Content positioned under the field, full width. Not used by `<minis-autocomplete>`.
  * @csspart label - The `<label>`
  * @csspart control - The native `<input type="search">`
  * @csspart icon - The leading magnifier

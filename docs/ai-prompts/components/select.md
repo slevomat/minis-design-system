@@ -70,7 +70,7 @@ else the first) and updates `value`.
 ```
 
 - Use a select for one value from a short, known list. Two or three options that should all be
-  visible → `<minis-radio-group>`. A long, searchable list → autocomplete (plan 036, session 10).
+  visible → `<minis-radio-group>`. A long, searchable list → [`<minis-autocomplete>`](./autocomplete.md).
 - Start with `placeholder` + `required` when nothing should be preselected — don't preselect a guess.
 - **Width:** no default (production has no width rule) — a select is as wide as its longest
   option (or its label). In a form column set `width:100%` on the element.

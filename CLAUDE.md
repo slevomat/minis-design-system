@@ -426,7 +426,8 @@ Full component references with API tables, token lists, usage examples, and copy
 - `docs/ai-prompts/components/datepicker.md` — `<minis-datepicker>` (and `<minis-calendar>`): own Lit calendar, popover / full screen, typing `1. 2. 2027`, form value ISO
 - `docs/ai-prompts/components/date-range.md` — `<minis-date-range>`: from–to on the same calendar, submits two ISO dates
 - `docs/ai-prompts/components/password.md` — `<minis-password>`, own element on `MinisFormField`: show / hide toggle, Caps Lock hint; never puts the value in an event
-- `docs/ai-prompts/components/search.md` — `<minis-search>`, the one search field (header / error page / filters merged); `results` slot reserved for the autocomplete
+- `docs/ai-prompts/components/search.md` — `<minis-search>`, the one search field (header / error page / filters merged)
+- `docs/ai-prompts/components/autocomplete.md` — `<minis-autocomplete>`, combobox on `MinisFormField` (input or search look): `items` or `load`, free text unless `require-choice`; single choice only
 - `docs/ai-prompts/components/action-row.md`
 - `docs/ai-prompts/components/badge.md`
 - `docs/ai-prompts/components/accordion.md`

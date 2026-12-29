@@ -22,7 +22,7 @@ selectors in `app/stylus/_base.styl:283-507` (one spec, two sizes). What makes i
   (frontend `_base`, admin, partner), three search fields with different heights, and two
   multiupload generations. We have to choose one of each.
 - **The interesting controls are bespoke**: datepicker (TheDatepicker library + 1,600 lines of TS),
-  autocomplete (in-house, ~200 template uses), stepper (Knockout), password toggle, phone prefix.
+  autocomplete (in-house, about 20 places), stepper (Knockout), password toggle, phone prefix.
 - **There is no shared field markup.** Templates write `{label}` + `{input}` + `<small>` /
   `.inline-error-message` by hand, about 3,500 times. Mini*S has to define the field anatomy that
   production never had.
@@ -73,7 +73,7 @@ error message) and tokens. Wave 1 sessions that don't depend on it run beside it
 | 8 | **Phone** | `<minis-phone-input>` (country-prefix select + tel) | 2 | 1, 5 |
 | 9 | **Date picker + range** | `<minis-datepicker>` / range; decide: wrap TheDatepicker or own calendar | 3 | 1 |
 | 10a | **Search field** | one `<minis-search>` replacing the three search fields | 3 | 1 |
-| 10b | **Autocomplete** | `<minis-autocomplete>` wrapping `<minis-search>` / `<minis-input>` (results panel, keyboard, multiselect) | 3 | 1, 10a |
+| 10b | **Autocomplete** | `<minis-autocomplete>`, input or search look, single choice (panel, keyboard, loading) | 3 | 1, 10a |
 | — | Range slider | `<minis-slider>` (one use: municipality radius) | later | 1 |
 
 Rules for every session:
@@ -98,7 +98,9 @@ Rules for every session:
 - [x] 8 Phone — `<minis-phone-input>` (2026-12-29): prefix `<minis-select>` + number, submits `name[prefix]` / `name[number]`, splits a pasted `+421…`; no tokens of its own; Figma `phone input` set `7053:1963` + docs card `7053:1964`
 - [x] 9 Date picker + range — `<minis-datepicker>` + `<minis-date-range>` on a shared `<minis-calendar>` (2026-12-29): own Lit calendar, ISO form value, core only (no holiday or birthday marks yet), no tokens of its own; Figma `date field` `7061:1724`, `date range` `7061:2291`, `date picker` `7061:2828`, `calendar` `7060:1898`, `calendar day` `7060:1157` + docs card `7061:2829`
 - [x] 10a Search field — `<minis-search>` (2026-12-16): base input skin, leading magnifier, clear (Escape), optional submit (`submit-label`) firing `search`; no tokens of its own (owner, 2026-12-29: `--input-*` + general tokens, 1:1 with Figma); `results` slot reserved for 10b; Figma `search` set `6933:534` + docs card `6933:1030`
-- [ ] 10b Autocomplete
+- [x] 10b Autocomplete — `<minis-autocomplete>` (2026-12-29): single choice, input or search look, `items` or `load`, free text or `require-choice`; no tokens of its own; the `results` slot of `<minis-search>` stays unused; Figma `autocomplete` `7065:3472`, `autocomplete panel` `7065:3307`, `autocomplete option` `7065:3257` + docs card `7065:3473`
+- [ ] Autocomplete with several choices (chips, full screen on phones), its own session (question 9)
+- [ ] Header suggestions, a separate component, later (question 9)
 - [ ] Range slider (later)
 
 ## To come back to (new year 2027)
@@ -235,6 +237,23 @@ Each control has its own list, "Differences from production", in `docs/ai-prompt
    - **Paste of a full number (differs from production):** production prepends the prefix again and rejects it;
      Mini*S splits it when the prefix is in the list.
    - **Validity:** digits and spaces only; whether the number exists is the server's job (libphonenumber).
+9. **Autocomplete: scope, field, value, suggestions (session 10b).** *Findings first:* the "~200 template uses" of the
+   first survey counted the HTML attribute `autocomplete`. The control itself is in about 20 places on the customer site: single
+   choice in 15 address fields (street, city, postcode), the listing's locality filter, the trips search and the
+   voucher picker in the contact forms; multi-select (chips, checkboxes, sticky button) in three: travel homepage,
+   tour departure cities, gift interests. Full-screen on mobile exists only in the multi-select. The header
+   suggestions and the municipality field are separate code. **Answers (owner, 2026-12-29):**
+   - **Scope: single choice only**, with the filters' magnifier look as an option. The postcode is the same field,
+     narrower. Multi-select with its full-screen view is a session of its own, the header suggestions a separate
+     component later.
+   - **Field: one element, `<minis-autocomplete>`, two looks** (input, or search with a magnifier), on `MinisFormField`.
+     It can't fill the `results` slot of `<minis-search>` (question 6): the field names the highlighted suggestion by
+     ID, and IDs don't cross shadow roots. The slot stays, unused.
+   - **Value: free text by default**, the form sends the text. With `require-choice` it sends the chosen item's ID, and
+     text that matches nothing stays with an error (production empties the field).
+   - **Suggestions: a list or a load function.** The component filters a list itself, ignoring diacritics; for a
+     function it handles the delay, loading, late answers and failure (message with "Zkusit znovu" instead of
+     production's alert). Rows: label, optional second line, icon or image. No custom row HTML.
 
 9. **Date picker: findings before the build (session 9, 2026-12-29).**
    - **TheDatepicker is Slevomat's own library** (MIT, public on npm, last release 2026-10-02), 18 KB gzipped without styles.
