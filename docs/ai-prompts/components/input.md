@@ -16,7 +16,7 @@ message — that every later form control (textarea, select, password, stepper, 
 
 | Attribute / Prop | Type | Default | Description |
 |---|---|---|---|
-| `type` | `text \| email \| tel \| url \| number \| search \| date \| time` | `text` | Native input type. Password ships separately (plan 036 #6). |
+| `type` | `text \| email \| tel \| url \| number \| search \| date \| time` | `text` | Native input type. For passwords use [`<minis-password>`](./password.md). |
 | `size` | `md \| lg` | `md` | `md`: 40 px / 16 px, **32 px / 14 px from 1008 px** (production default). `lg`: always 40 px / 16 px (production `.input--big`, ~89 uses: OTP, checkout, filters). |
 | `label` | string | — | Visible label above the field. Or use the `label` slot. |
 | `description` | string | — | Help text under the field. Or use the `description` slot. |

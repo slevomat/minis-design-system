@@ -41,6 +41,7 @@ export type { StepperLayout, StepperInputWidth } from './components/stepper/step
 export { MinisPhoneInput } from './components/phone-input/phone-input.js';
 export { MinisSearch } from './components/search/search.js';
 export type { SearchEventDetail } from './components/search/search.js';
+export { MinisPassword } from './components/password/password.js';
 export { MinisFormField } from './components/field/form-field.js';
 export type { FieldSize } from './components/field/form-field.js';
 export { MinisFileUpload } from './components/file-upload/file-upload.js';

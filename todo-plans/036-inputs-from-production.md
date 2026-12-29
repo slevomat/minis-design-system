@@ -68,7 +68,7 @@ error message) and tokens. Wave 1 sessions that don't depend on it run beside it
 | 3 | **File upload** | `<minis-file-upload>` from the new multiupload dropzone | 1 | — |
 | 4 | **Textarea** | `<minis-textarea>` (auto-resize, character counter) | 2 | 1 |
 | 5 | **Select** | `<minis-select>` (native select, base skin, `lg`) | 2 | 1 |
-| 6 | **Password** | `<minis-input type="password">` show/hide toggle + caps-lock hint | 2 | 1 |
+| 6 | **Password** | `<minis-password>` show/hide toggle + caps-lock hint | 2 | 1 |
 | 7 | **Number stepper** | `<minis-stepper>` (dynamic-counter: − input +, min/max, disabled) | 2 | 1 |
 | 8 | **Phone** | `<minis-phone-input>` (country-prefix select + tel) | 2 | 1, 5 |
 | 9 | **Date picker + range** | `<minis-datepicker>` / range; decide: wrap TheDatepicker or own calendar | 3 | 1 |
@@ -93,7 +93,7 @@ Rules for every session:
 - [x] 3 File upload — `<minis-file-upload>`, Figma `file upload` (`6923:500`) + docs card (`6923:623`), 2026-12-16
 - [x] 4 Textarea — `<minis-textarea>` (2026-12-16): `autoresize`, counter from `maxlength` (`no-counter`; the counter moved into `MinisFormField`, so `<minis-input counter>` has it too), `--textarea-*` tokens, Figma `textarea` (`6929:1053`) + docs card (`6929:1391`)
 - [x] 5 Select — `<minis-select>` (2026-12-16): native OS arrow (owner), light-DOM options, `placeholder`; Figma `select` set `6929:349` + docs card `6929:1054`
-- [ ] 6 Password
+- [x] 6 Password — `<minis-password>` (2026-12-29): own element (owner, open question 7), toggle with `aria-pressed`, Caps Lock hint, no tokens of its own; Figma `password` set `7053:679` + docs card `7053:1308`
 - [x] 7 Number stepper — `<minis-stepper>` (2026-12-16), `--stepper-*` tokens, Figma `stepper` set `6929:1666` + docs card `6929:1686`; adds `unit` / `formatValue` count text and keyboard steps
 - [x] 8 Phone — `<minis-phone-input>` (2026-12-29): prefix `<minis-select>` + number, submits `name[prefix]` / `name[number]`, splits a pasted `+421…`; no tokens of its own; Figma `phone input` set `7053:1963` + docs card `7053:1964`
 - [ ] 9 Date picker + range
@@ -202,7 +202,13 @@ Each control has its own list, "Differences from production", in `docs/ai-prompt
    submit button** and turns blue on focus (header + error page). The label is visually hidden but required.
    Differences in `docs/ai-prompts/components/search.md`.
 
-7. **Phone: API and behaviour (session 8, 2026-12-29).** Production settled most of it, so nothing was asked;
+7. **Password: `<minis-input type="password">` or its own element? (session 6)** **Answer (owner, 2026-12-29):** its
+   own element, `<minis-password>`, a subclass of `MinisFormField` like `<minis-search>`. The toggle, the Caps Lock hint,
+   Enter submitting the form and keeping the value out of session history would be code and attributes the other
+   `<minis-input>` types never use. Found on the way: production's `password.ts` listens for Caps Lock on the toggle link,
+   so its hint can't show while typing; Mini*S listens on the field. Still to test: password managers and browser
+   autofill, because the native input sits in a shadow root.
+8. **Phone: API and behaviour (session 8, 2026-12-29).** Production settled most of it, so nothing was asked;
    the owner can still overrule any point:
    - **Form value:** two fields, `name[prefix]` (`420`, no "+") and `name[number]`, as `PhoneNumberInput` submits
      them. In JS `phonePrefix`, `value` (number) and `internationalNumber` (`+420777123456`).

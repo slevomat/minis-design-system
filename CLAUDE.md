@@ -423,6 +423,7 @@ Full component references with API tables, token lists, usage examples, and copy
 - `docs/ai-prompts/components/radio.md`
 - `docs/ai-prompts/components/stepper.md` — production's dynamic counter (− number +), subclass of `MinisFormField`
 - `docs/ai-prompts/components/phone-input.md` — `<minis-phone-input>`: prefix `<minis-select>` + number under one label; submits `name[prefix]` / `name[number]` like production
+- `docs/ai-prompts/components/password.md` — `<minis-password>`, own element on `MinisFormField`: show / hide toggle, Caps Lock hint; never puts the value in an event
 - `docs/ai-prompts/components/search.md` — `<minis-search>`, the one search field (header / error page / filters merged); `results` slot reserved for the autocomplete
 - `docs/ai-prompts/components/action-row.md`
 - `docs/ai-prompts/components/badge.md`

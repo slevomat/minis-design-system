@@ -32,6 +32,7 @@ Individual UI elements with props and variants.
 - [Radio](./components/radio.md) - Single choice from a short list: `<minis-radio-group>` + `<minis-radio>`, production look, optional settings-list variant
 - [Stepper](./components/stepper.md) - Production's dynamic counter (− number +): min / max with grey at-limit buttons and a max hint, count text ("2 ks"), stacked or one-line
 - [Phone Input](./components/phone-input.md) - Country prefix + number under one label, as the checkout: submits `name[prefix]` and `name[number]`, splits a pasted +420… number
+- [Password](./components/password.md) - Password field with a show / hide toggle and a Caps Lock hint; `autocomplete` current-password / new-password, Enter submits, the value is never in an event
 - [Search](./components/search.md) - One search field for production's three: magnifier, clear button (Escape), optional submit (`submit-label`) firing `search`, hidden-but-read label, `results` slot for the autocomplete
 - [Action Row](./components/action-row.md) - Interactive list row for vertical menus and filters (label · icon · checkbox + optional counter)
 - [Tile](./components/tile.md) - Vertical icon-based navigation tile for primary shortcuts, typically arranged in a grid
