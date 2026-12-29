@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-29
 
+### Password — new component `<minis-password>`
+
+- Password field from the production login on the shared field skin, sizes `md` and `lg`, with label, description, error, form behaviour and native validity from `MinisFormField`. Its own element, not a type of `<minis-input>`.
+- Show / hide toggle: a real button with `aria-pressed`. Focus and caret stay in the field; submitting or resetting the form hides the password again.
+- Caps Lock hint under the field, announced to screen readers. Production listens on the toggle, so its hint never shows while typing.
+- `autocomplete` is `current-password` by default; use `new-password` for registration. Enter submits the form. No event carries the value, and it isn't kept in the browser's session history.
+- Figma: `password` component set (`7053:679`) and docs card (`7053:1308`) on 📁 Inputs.
+- No new tokens: `--input-*` and general tokens, the same ones in Figma. Docs: `docs/ai-prompts/components/password.md`.
+
 ### Search — no tokens of its own, 1:1 with Figma
 
 - `<minis-search>` uses only `--input-*` and general tokens, the same ones the Figma `search` set binds. The mapping is in `docs/ai-prompts/components/search.md`.
