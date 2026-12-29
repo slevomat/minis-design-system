@@ -587,6 +587,15 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Password — new component <code>&lt;minis-password&gt;</code></h3>
+      <ul>
+        <li>Password field from the production login on the shared field skin, sizes <code>md</code> and <code>lg</code>. Its own element, not a type of <code>&lt;minis-input&gt;</code>.</li>
+        <li>Show / hide toggle: a real button with <code>aria-pressed</code>. Focus and caret stay in the field; submitting or resetting the form hides the password again.</li>
+        <li>Caps Lock hint under the field, announced to screen readers. Production listens on the toggle, so its hint never shows while typing.</li>
+        <li><code>autocomplete</code> is <code>current-password</code> by default; use <code>new-password</code> for registration. Enter submits the form. No event carries the value.</li>
+        <li>Figma: <code>password</code> component set and docs card on 📁 Inputs. No new tokens.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Search — no tokens of its own, 1:1 with Figma</h3>
       <ul>
         <li><code>&lt;minis-search&gt;</code> uses only <code>--input-*</code> and general tokens, the same ones the Figma <code>search</code> set binds.</li>

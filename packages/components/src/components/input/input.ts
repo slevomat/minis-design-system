@@ -41,7 +41,7 @@ export type InputType = 'text' | 'email' | 'tel' | 'url' | 'number' | 'search' |
 export class MinisInput extends MinisFormField {
   static styles = inputStyles;
 
-  /** Native input type. Password has its own session (plan 036, #6). */
+  /** Native input type. Passwords use `<minis-password>`. */
   @property({ type: String, reflect: true })
   type: InputType = 'text';
 
