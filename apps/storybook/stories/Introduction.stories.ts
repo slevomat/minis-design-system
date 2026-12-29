@@ -587,6 +587,18 @@ const changelogHTML = `
         </button>
       </div>
 
+      <h3 style="margin-top:1rem">Datepicker and Date Range — new components</h3>
+      <ul>
+        <li><code>&lt;minis-datepicker&gt;</code>: a date typed as <code>1. 2. 2027</code> or picked from a calendar. Popover from 768px, full-screen view below.</li>
+        <li><code>&lt;minis-date-range&gt;</code>: from–to with one calendar; picking the start moves on to the end, and the range is previewed. Submits two dates under <code>start-name</code> and <code>end-name</code>.</li>
+        <li><code>&lt;minis-calendar&gt;</code>: the calendar both share, also usable alone. Written in Lit, no dependency.</li>
+        <li>Limits: <code>min</code> / <code>max</code> (also <code>today</code>), <code>disabled-dates</code>, <code>only-dates</code>, <code>isDateDisabled</code>. <code>birthday</code> and <code>year-select</code> add month and year selects. Czech by default, Slovak with <code>locale="sk"</code>.</li>
+        <li>The form value is ISO (<code>2027-02-01</code>). Production's backend has to accept it before adopting the component.</li>
+        <li>Keyboard: arrows, Home / End, Page Up / Page Down, Escape; focus returns to the field.</li>
+        <li>Not included yet: holiday and birthday marks.</li>
+        <li>Figma: <code>date field</code>, <code>date range</code>, <code>date picker</code>, <code>calendar</code> and <code>calendar day</code> with a docs card on 📁 Inputs. No new tokens.</li>
+      </ul>
+
       <h3 style="margin-top:1rem">Form fields — one set of tokens in code and Figma</h3>
       <p>Plan 036 cleanup, before the date picker and autocomplete reuse the shared field style. Covers input, textarea, select, search, password, phone, stepper, radio, checkbox and file upload.</p>
       <ul>

@@ -32,6 +32,8 @@ Individual UI elements with props and variants.
 - [Radio](./components/radio.md) - Single choice from a short list: `<minis-radio-group>` + `<minis-radio>`, production look, optional settings-list variant
 - [Stepper](./components/stepper.md) - Production's dynamic counter (− number +): min / max with grey at-limit buttons and a max hint, count text ("2 ks"), stacked or one-line
 - [Phone Input](./components/phone-input.md) - Country prefix + number under one label, as the checkout: submits `name[prefix]` and `name[number]`, splits a pasted +420… number
+- [Datepicker](./components/datepicker.md) - One date, typed or picked: popover or full-screen calendar, `min` / `max`, unavailable days, `birthday`; the form gets ISO. Also `<minis-calendar>`
+- [Date Range](./components/date-range.md) - From–to dates: two fields, one calendar with a range preview, submits `start-name` and `end-name`
 - [Password](./components/password.md) - Password field with a show / hide toggle and a Caps Lock hint; `autocomplete` current-password / new-password, Enter submits, the value is never in an event
 - [Search](./components/search.md) - One search field for production's three: magnifier, clear button (Escape), optional submit (`submit-label`) firing `search`, hidden-but-read label
 - [Autocomplete](./components/autocomplete.md) - Text field that suggests as you type, input or search look: `items` or a `load` function (delay, late answers, failure with retry handled), free text by default, `require-choice` submits the item's ID; single choice only

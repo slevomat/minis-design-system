@@ -96,7 +96,7 @@ Rules for every session:
 - [x] 6 Password — `<minis-password>` (2026-12-29): own element (owner, open question 7), toggle with `aria-pressed`, Caps Lock hint, no tokens of its own; Figma `password` set `7053:679` + docs card `7053:1308`
 - [x] 7 Number stepper — `<minis-stepper>` (2026-12-16), `--stepper-*` tokens, Figma `stepper` set `6929:1666` + docs card `6929:1686`; adds `unit` / `formatValue` count text and keyboard steps
 - [x] 8 Phone — `<minis-phone-input>` (2026-12-29): prefix `<minis-select>` + number, submits `name[prefix]` / `name[number]`, splits a pasted `+421…`; no tokens of its own; Figma `phone input` set `7053:1963` + docs card `7053:1964`
-- [ ] 9 Date picker + range
+- [x] 9 Date picker + range — `<minis-datepicker>` + `<minis-date-range>` on a shared `<minis-calendar>` (2026-12-29): own Lit calendar, ISO form value, core only (no holiday or birthday marks yet), no tokens of its own; Figma `date field` `7061:1724`, `date range` `7061:2291`, `date picker` `7061:2828`, `calendar` `7060:1898`, `calendar day` `7060:1157` + docs card `7061:2829`
 - [x] 10a Search field — `<minis-search>` (2026-12-16): base input skin, leading magnifier, clear (Escape), optional submit (`submit-label`) firing `search`; no tokens of its own (owner, 2026-12-29: `--input-*` + general tokens, 1:1 with Figma); `results` slot reserved for 10b; Figma `search` set `6933:534` + docs card `6933:1030`
 - [x] 10b Autocomplete — `<minis-autocomplete>` (2026-12-29): single choice, input or search look, `items` or `load`, free text or `require-choice`; no tokens of its own; the `results` slot of `<minis-search>` stays unused; Figma `autocomplete` `7065:3472`, `autocomplete panel` `7065:3307`, `autocomplete option` `7065:3257` + docs card `7065:3473`
 - [ ] Autocomplete with several choices (chips, full screen on phones), its own session (question 9)
@@ -194,7 +194,7 @@ Each control has its own list, "Differences from production", in `docs/ai-prompt
    `this.renderField()`, and get form association, validity mirroring, `:user-invalid`-like `invalid`,
    `size`, `loading` and `error` for free. Details: `docs/ai-prompts/components/input.md`.
 2. Datepicker: wrap TheDatepicker (behaviour identical to production) or build a Lit calendar
-   (no dependency)? Session 9 decides with the owner.
+   (no dependency)? **Answer (owner, 2026-12-29):** own Lit calendar, see question 9.
 3. Should the filter-panel controls (`.filter-item__checkbox` icon-font checkbox, chip radios in
    `.tags--filter-form`) become variants of checkbox/radio/tag, or stay production-only?
    *Findings (session 2, radio):* `.filter-item__radio` is an 18px icon-font glyph (`\e940` / `\e941`,
@@ -254,6 +254,29 @@ Each control has its own list, "Differences from production", in `docs/ai-prompt
    - **Suggestions: a list or a load function.** The component filters a list itself, ignoring diacritics; for a
      function it handles the delay, loading, late answers and failure (message with "Zkusit znovu" instead of
      production's alert). Rows: label, optional second line, icon or image. No custom row HTML.
+
+9. **Date picker: findings before the build (session 9, 2026-12-29).**
+   - **TheDatepicker is Slevomat's own library** (MIT, public on npm, last release 2026-10-02), 18 KB gzipped without styles.
+     Production adds a wrapper of about 1,600 lines on top: the mobile full-screen view, the linking of two fields,
+     holidays and badges. Wrapping the library would not bring any of that along.
+   - **Spike: the library in a shadow root**, next to a light-DOM copy. Works: opening, picking up a typed date, arrow keys.
+     Breaks: once focus has moved inside the calendar, the first click outside does not close it (light DOM: closes);
+     the field is reformatted while it still has focus. After Escape, focus is not returned to the field.
+   - **Accessibility of the library:** no roles at all (no grid, no dialog), no `aria-live`, every day its own tab stop in an open
+     calendar, day buttons without a full date. It would need rebuilding from outside.
+   - **Frontend uses:** single date with month and year selects (birthdays, passport dates, benefit form: the largest
+     group); single date with min / max (travel insurance); min / max with disabled ranges and holidays (call me back);
+     from–to pairs (travel filter, local reservation filter, beauty filter, travel homepage).
+   - **Not used on the customer frontend:** badges and week numbers; date with time appears only in a staff tool.
+     Prices per day belong to the product-detail calendars, which are a different component.
+   - **Form format:** production's `DateInput` accepts only `j. n. Y`. An ISO value would be read as empty, so adopting
+     an ISO-submitting field needs a change on the PHP side.
+   - **Answers (owner, 2026-12-29):** (a) **own Lit calendar**, no dependency; (b) first version = **core only**: min / max,
+     disabled days and ranges, typing, month and year selects, from–to ranges, mobile full-screen view. Holiday and birthday
+     marks with tooltips come later, so call me back and the filters can't move over before that; (c) **two components**,
+     `<minis-datepicker>` and `<minis-date-range>`, sharing one calendar; the range submits two values under two names;
+     (d) the form value is **ISO** (`2027-02-01`), people see and type `1. 2. 2027`. `DateInput` has to accept ISO before
+     production adopts it.
 
 ## Sources
 
