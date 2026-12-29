@@ -33,7 +33,8 @@ Individual UI elements with props and variants.
 - [Stepper](./components/stepper.md) - Production's dynamic counter (− number +): min / max with grey at-limit buttons and a max hint, count text ("2 ks"), stacked or one-line
 - [Phone Input](./components/phone-input.md) - Country prefix + number under one label, as the checkout: submits `name[prefix]` and `name[number]`, splits a pasted +420… number
 - [Password](./components/password.md) - Password field with a show / hide toggle and a Caps Lock hint; `autocomplete` current-password / new-password, Enter submits, the value is never in an event
-- [Search](./components/search.md) - One search field for production's three: magnifier, clear button (Escape), optional submit (`submit-label`) firing `search`, hidden-but-read label, `results` slot for the autocomplete
+- [Search](./components/search.md) - One search field for production's three: magnifier, clear button (Escape), optional submit (`submit-label`) firing `search`, hidden-but-read label
+- [Autocomplete](./components/autocomplete.md) - Text field that suggests as you type, input or search look: `items` or a `load` function (delay, late answers, failure with retry handled), free text by default, `require-choice` submits the item's ID; single choice only
 - [Action Row](./components/action-row.md) - Interactive list row for vertical menus and filters (label · icon · checkbox + optional counter)
 - [Tile](./components/tile.md) - Vertical icon-based navigation tile for primary shortcuts, typically arranged in a grid
 - [Badge](./components/badge.md) - Decorative scalloped seal badge with a white checkmark; six `color` values (brand, yellow, summer, pink, green, blue)

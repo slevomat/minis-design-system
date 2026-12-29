@@ -32,6 +32,16 @@ Plan 036 cleanup, before the date picker and autocomplete reuse the shared field
   - `--select-option-disabled-text` → `--color-border`
   - `--stepper-button-font-size` → `--typography-size-xl`, `--stepper-button-font-weight` → `--typography-weight-bold`, `--stepper-disabled-opacity` → `0.5`
 
+### Autocomplete — new component
+
+- **`<minis-autocomplete>`**: a text field that suggests as people type, with the look of `<minis-input>` or, with `variant="search"`, of `<minis-search>`. Single choice only. Plan 036, session 10b.
+- Suggestions come from a list (`items`, matched regardless of diacritics) or a function (`load`). The component handles the delay, loading, late answers and failure with a *Zkusit znovu* button.
+- Free text by default. With `require-choice` the form gets the chosen item's ID, and text that matches nothing stays with an error.
+- Rows show a label with the match in bold, an optional second line, and an icon or image. Full keyboard control and screen reader announcements.
+- Search looks the same as before; it now shares the magnifier and clear button styles with the autocomplete. Its `results` slot stays, unused.
+- Figma 📁 Inputs: component sets `autocomplete`, `autocomplete panel` and `autocomplete option`, with a docs card.
+- No new tokens.
+
 ### Phone Input — new component
 
 - **`<minis-phone-input>`**: country prefix (`<minis-select>`) and a number field under one label, as in the production checkout. Plan 036, session 8.

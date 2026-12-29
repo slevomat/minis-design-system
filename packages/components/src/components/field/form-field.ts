@@ -130,6 +130,11 @@ export abstract class MinisFormField extends LitElement {
     return false;
   }
 
+  /** Text of the inline error box. A control may add its own message; only `error` reports a custom error to the form. */
+  protected get shownError(): string {
+    return this.error ?? '';
+  }
+
   /** True when the `n/max` counter is rendered */
   protected get showCounter(): boolean {
     return this.maxlength !== undefined && this.maxlength >= 0 && !this.noCounter
@@ -196,9 +201,10 @@ export abstract class MinisFormField extends LitElement {
     } else {
       this.internals.setValidity({});
     }
-    const invalid = !!this.error || this._hasSlotted('error') || (this._touched && !control.validity.valid);
+    const hasError = !!this.shownError || this._hasSlotted('error');
+    const invalid = hasError || (this._touched && !control.validity.valid);
     this.toggleAttribute('invalid', invalid);
-    this.toggleAttribute('has-error', !!this.error || this._hasSlotted('error'));
+    this.toggleAttribute('has-error', hasError);
     control.setAttribute('aria-invalid', String(invalid));
   }
 
@@ -239,7 +245,7 @@ export abstract class MinisFormField extends LitElement {
     const ids: string[] = [];
     if (this.description || this._slotted.description) ids.push(`${this.fieldId}-description`);
     if (this.showCounter) ids.push(`${this.fieldId}-counter`);
-    if (this.error || this._slotted.error) ids.push(`${this.fieldId}-inline-error-message`);
+    if (this.shownError || this._slotted.error) ids.push(`${this.fieldId}-inline-error-message`);
     return ids.join(' ');
   }
 
@@ -268,7 +274,7 @@ export abstract class MinisFormField extends LitElement {
   protected renderField(control: TemplateResult): TemplateResult {
     const hasLabel = !!this.label || this._slotted.label;
     const hasDescription = !!this.description || this._slotted.description;
-    const hasError = !!this.error || this._slotted.error;
+    const hasError = !!this.shownError || this._slotted.error;
     return html`
       <label class="label" part="label" id="${this.fieldId}-label" for=${this.controlId} ?hidden=${!hasLabel}>
         <slot name="label" @slotchange=${this._onSlotChange}>${this.label}</slot>
@@ -290,7 +296,7 @@ export abstract class MinisFormField extends LitElement {
         role=${hasError ? 'alert' : nothing}
         ?hidden=${!hasError}
       >
-        <slot name="error" @slotchange=${this._onSlotChange}>${this.error ?? ''}</slot>
+        <slot name="error" @slotchange=${this._onSlotChange}>${this.shownError}</slot>
       </span>
     `;
   }

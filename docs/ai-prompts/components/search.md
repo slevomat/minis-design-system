@@ -7,7 +7,7 @@ The one search field Mini*S ships in place of production's three, on Mini*S toke
 - Source: `packages/components/src/components/search/` (subclass of `MinisFormField`, see [input.md](./input.md))
 - Figma: [`search` component set, node 6933:534](https://www.figma.com/design/mfiAVMWkxiBRGnegjqLMNW/MiniS-DS?node-id=6933-534) on the 📁 Inputs page (`Size` = `md | lg` × `State` = `Default | Filled | Focus | Error | Disabled` × `Submit` = `false | true`)
 - Storybook: *Components → Inputs → Search*
-- Plan: `todo-plans/036-inputs-from-production.md` (session 10a; the autocomplete is 10b)
+- Plan: `todo-plans/036-inputs-from-production.md` (session 10a)
 
 ## Which production field it replaces
 
@@ -57,7 +57,7 @@ an input inside a shadow root can't do the browser's implicit submission itself.
 | Slot | Description |
 |---|---|
 | `label`, `description`, `error` | As `<minis-input>`. |
-| `results` | **Reserved for `<minis-autocomplete>`** (plan 036, 10b): absolutely positioned under the field, full width, `z-index: 1`. Empty in 10a. |
+| `results` | Content absolutely positioned under the field, full width, `z-index: 1`. Unused: `<minis-autocomplete>` is a field of its own, because IDs for the highlighted suggestion can't cross shadow roots. |
 
 Parts: `label`, `control`, `control-wrap`, `icon`, `clear`, `submit`, `results`, `description`, `error-message`.
 
@@ -88,7 +88,7 @@ Parts: `label`, `control`, `control-wrap`, `icon`, `clear`, `submit`, `results`,
   belongs to the form, not to the field.
 - Width: fills its column (`width: 100%`). Production's error page uses 280 / 360 px; set
   `width` on the element where a fixed width is wanted.
-- Suggestions are not part of this component — use `<minis-autocomplete>` once 10b ships.
+- Suggestions are not part of this component — use [`<minis-autocomplete variant="search">`](./autocomplete.md).
 
 ## Tokens
 

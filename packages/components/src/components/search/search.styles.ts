@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { affixStyles, visuallyHidden } from '../field/affix.styles.js';
 import { fieldStyles } from '../field/field.styles.js';
 
 /**
@@ -17,27 +18,15 @@ import { fieldStyles } from '../field/field.styles.js';
  */
 export const searchStyles = [
   fieldStyles,
+  affixStyles,
   css`
     :host {
       width: 100%;
-      --_h: var(--input-height);
-    }
-
-    :host([size='lg']) {
-      --_h: var(--input-lg-height);
     }
 
     /* Label: visually hidden unless label-visible — still the accessible name. */
     :host(:not([label-visible])) .label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
+      ${visuallyHidden}
     }
 
     /* ---- Native search reset (production input[type=search]) ------------ */
@@ -81,56 +70,10 @@ export const searchStyles = [
       right: calc(var(--_h) + var(--input-padding-x));
     }
 
-    /* ---- Leading magnifier ---------------------------------------------- */
-
-    .icon {
-      position: absolute;
-      top: 50%;
-      left: calc(var(--input-padding-x) + 1px); /* + the field border */
-      transform: translateY(-50%);
-      color: var(--color-text-accent-link);
-      pointer-events: none;
-    }
-
-    .control:disabled ~ .icon,
-    .control[readonly] ~ .icon {
-      opacity: var(--input-disabled-opacity);
-    }
-
     /* ---- Buttons -------------------------------------------------------- */
-
-    .clear,
-    .submit {
-      position: absolute;
-      top: 1px;
-      bottom: 1px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: var(--_h);
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      font: inherit;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .clear {
-      right: 1px;
-      color: var(--color-text-secondary);
-      border-radius: var(--input-border-radius);
-    }
 
     :host([has-submit]) .clear {
       right: calc(var(--_h) + 1px);
-    }
-
-    @media (hover: hover) {
-      .clear:hover {
-        color: var(--color-text-primary);
-      }
     }
 
     .submit {
@@ -152,13 +95,7 @@ export const searchStyles = [
       opacity: var(--input-disabled-opacity);
     }
 
-    .clear:focus-visible,
-    .submit:focus-visible {
-      outline: 2px solid var(--input-border-focus);
-      outline-offset: -2px;
-    }
-
-    /* ---- Results (reserved for <minis-autocomplete>, plan 036 #10b) ----- */
+    /* ---- Results slot ------------------------------------------------------- */
 
     .results {
       position: absolute;
