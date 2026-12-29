@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12-29
+
+### Search — no tokens of its own, 1:1 with Figma
+
+- `<minis-search>` uses only `--input-*` and general tokens, the same ones the Figma `search` set binds. The mapping is in `docs/ai-prompts/components/search.md`.
+- Side padding follows the other fields: the magnifier sits 8 px in (was 12 px, 10 px from 1008 px) and text with a submit button starts 8 px in (was 12 px). Text after the magnifier stays at 32 px.
+- Clear and submit buttons are exactly as wide as the field is high (were 2 px narrower than in Figma). The loading dots no longer touch the submit button.
+- Figma `search` (`6933:534`): side padding, magnifier gap, submit corners and inset-shadow colour bound to variables; typed 1 px paddings removed.
+
+#### Tokens
+
+- **Removed** (added 2026-12-16, each only renamed another token): `--search-width` (now `100%`), `--search-icon` → `--color-text-accent-link`, `--search-icon-inset` and `--search-padding-start-plain` → `--input-padding-x`, `--search-padding-start` → `--input-padding-x` + 16 px + `--linear-sp-linear-2`, `--search-clear-icon` → `--color-text-secondary`, `--search-clear-icon-hover` → `--color-text-primary`, `--search-submit-active-surface` → `--color-interaction-primary-surface`, `--search-submit-active-icon` → `--color-interaction-primary-accent`.
+
 ## 2026-12-22
 
 ### Tokens — brand headings step at tablet, 1% letter spacing, new `md`

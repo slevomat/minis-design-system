@@ -578,6 +578,26 @@ const changelogHTML = `
 
       <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
 
+      <!-- 2026-12-29 (search without own tokens) -->
+      <div class="cl-heading">
+        <h2 id="2026-12-29" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-29</h2>
+        <button class="cl-copy-btn" data-anchor="2026-12-29">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="copy-label">Copy link</span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:1rem">Search — no tokens of its own, 1:1 with Figma</h3>
+      <ul>
+        <li><code>&lt;minis-search&gt;</code> uses only <code>--input-*</code> and general tokens, the same ones the Figma <code>search</code> set binds.</li>
+        <li>Side padding follows the other fields: magnifier 8px in (was 12px, 10px from 1008px), text with a submit button 8px in (was 12px). Text after the magnifier stays at 32px.</li>
+        <li>Clear and submit buttons are exactly as wide as the field is high. The loading dots no longer touch the submit button.</li>
+        <li>Figma <code>search</code>: side padding, magnifier gap, submit corners and inset-shadow colour bound to variables.</li>
+        <li><strong>Tokens removed:</strong> <code>--search-width</code> (now <code>100%</code>), <code>--search-icon</code> → <code>--color-text-accent-link</code>, <code>--search-icon-inset</code> and <code>--search-padding-start-plain</code> → <code>--input-padding-x</code>, <code>--search-padding-start</code> → <code>--input-padding-x</code> + 16px + <code>--linear-sp-linear-2</code>, <code>--search-clear-icon</code> → <code>--color-text-secondary</code>, <code>--search-clear-icon-hover</code> → <code>--color-text-primary</code>, <code>--search-submit-active-surface</code> → <code>--color-interaction-primary-surface</code>, <code>--search-submit-active-icon</code> → <code>--color-interaction-primary-accent</code>.</li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--color-border,#cbccce);margin:2rem 0"/>
+
       <!-- 2026-12-22 (breadcrumbs dark text, tag toggle and topbar icons in Figma) -->
       <div class="cl-heading">
         <h2 id="2026-12-22" style="font-size:1.25rem;margin-bottom:.25rem;margin-top:0">2026-12-22</h2>
