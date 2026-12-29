@@ -81,10 +81,9 @@ Slots: `label`, `description`, `error`. Parts: `label`, `control`, `control-wrap
 | Toggle border, corners, surface | `--input-border`, `--input-border-radius`, `--input-surface` | `Input/border/default`, `Input/border/radius`, `Input/surface` |
 | Eye, hidden | `--color-text-secondary` (hover `--color-text-primary`) | `Color/Text/secondary` (no toggle hover variant) |
 | Toggle and eye, visible | `--color-feedback-info-light`, `--color-text-accent-link` | `Color/Feedback/info-light`, `Color/Text/accent/link` |
-| Caps Lock hint | `--color-feedback-warning-light`, `--color-text-primary`; padding and type from `--input-error-message-*`, corners `--input-border-radius` | `Color/Feedback/warning-light`, `Color/Text/primary`, `Input/error-message/padding-*`, `Typography/size/sm`, `Input/border/radius` |
+| Caps Lock hint | `--color-feedback-warning-light`, `--color-text-primary`; padding `--input-error-message-padding-*`, type `--typography-size-sm` / `--typography-line-height-130`, corners `--input-border-radius` | `Color/Feedback/warning-light`, `Color/Text/primary`, `Input/error-message/padding-*`, `Typography/size/sm`, `Input/border/radius` |
 
-Typed in Figma, as on every Mini*S field: the focus / error glow and the 60 % disabled opacity (plan 036,
-"To come back to").
+Typed in Figma, as on every Mini*S field: the 60 % disabled opacity (see [input.md](./input.md#tokens)).
 
 ## Differences from production
 

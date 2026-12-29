@@ -47,7 +47,7 @@ there with `counter`; see [input.md](input.md) → "Character counter"). On a te
 - Linked to the textarea through `aria-describedby`, so screen readers read it with the field. It
   is not a live region — announcing every keystroke would be noise.
 - The limit is hard (native `maxlength`), so the user can't type past it. A longer value set from
-  code turns the counter red (`--input-counter-over-text`, medium weight).
+  code turns the counter red (`--color-text-accent-danger`, medium weight).
 
 ## Usage
 
@@ -77,14 +77,13 @@ Reuses every `--input-*` token (skin, states, label, description, counter, error
 | Token | Value | Production |
 |---|---|---|
 | `--textarea-min-height` | `var(--pixel-px-40)`, `var(--pixel-px-32)` from 1008 px | `min-height 40px`, desktop 32 px |
-| `--textarea-lg-min-height` | `var(--pixel-px-40)` | `.input--big` |
 | `--textarea-padding-y` | `var(--linear-sp-linear-2)` 8 px | `padding 8px` (x reuses `--input-padding-x`) |
 | `--textarea-line-height` | `var(--typography-line-height-125)`, `var(--pixel-px-22)` from 1008 px | UA `normal`, desktop `line-height 22px` |
-| `--textarea-lg-line-height` | `var(--typography-line-height-125)` | — |
 | `--textarea-max-height` | `none` | `max-height` read by the autoresize script |
 
-The counter tokens are shared: `--input-counter-gap` (8 px), `--input-counter-text` (secondary text),
-`--input-counter-over-text` (`--color-text-accent-danger`, production `.v-alert` `$color-red-40`).
+Size `lg` uses `--input-lg-height` and `--typography-line-height-125`. The counter tokens are shared:
+`--input-counter-gap` (8 px) and `--input-counter-text` (secondary text); over the limit it is
+`--color-text-accent-danger` (production `.v-alert` `$color-red-40`).
 
 Figma: `.Components` `Textarea/padding/y`, `Input/counter/gap`, `Input/counter/text`; Layout
 `textarea/min-height` (40 → 32 from `lg`). The value text's line height binds the Figma-only

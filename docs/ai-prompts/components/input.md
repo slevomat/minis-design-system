@@ -82,7 +82,7 @@ later control the anatomy, form association, validity mirroring, `size`, `loadin
 `:user-invalid` behaviour for free. A subclass only renders its native control with
 `class="control"` through `this.renderField(html\`…\`)` and returns it from `get control()`.
 
-Layout: label (14 / 150 % / 700, production `typo-caption-sm typo-bold`) → 6 px → field → 4 px →
+Layout: label (16 px, 14 px from 1008 px, in both sizes; 150 % / 700) → 6 px → field → 4 px →
 description (12 px, secondary) with the optional counter on its right, and/or error box (padding 4 8, radius 8, line-height 130 %). No
 required marker (production has none on the frontend).
 
@@ -126,34 +126,44 @@ New (2026-12-16):
 |---|---|---|
 | `--input-field-border-hover` | `var(--color-border-strong)` | `$color-grey-50` / dark `$color-grey-90` |
 | `--input-border-focus` | `var(--color-border-focus)` | `$color-blue-65` #00b2e5 |
-| `--input-shadow` | `inset 1px 2px 4px 0 var(--color-black-a-black-a10)`; dark `none` | `shadow-inset()`; none in dark |
-| `--input-focus-shadow` | `0 0 4px color-mix(in srgb, var(--input-border-focus) 60%, transparent)` | `shadow-glow()` |
-| `--input-invalid-shadow` | same, from `--input-border-invalid` | `shadow-glow($color-red-40)` |
 | `--input-border-radius` | `var(--border-radius-md)` 8 px | `$border-radius-forms` 8 px |
 | `--input-padding-x` | `var(--linear-sp-linear-2)` 8 px | `padding 0 8px` |
 | `--input-width` | `220px` | `width 220px` |
 | `--input-height` | `var(--pixel-px-40)`, `var(--pixel-px-32)` from 1008 px | 40 / desktop 32 |
-| `--input-font-size` | `var(--typography-size-md)`, `var(--typography-size-sm)` from 1008 px | 16 / desktop 14 |
-| `--input-lg-height`, `--input-lg-font-size` | `var(--pixel-px-40)`, `var(--typography-size-md)` | `.input--big` |
+| `--input-font-size` | `var(--typography-size-md)`, `var(--typography-size-sm)` from 1008 px | 16 / desktop 14. Used by the value (`md`) **and the label** (both sizes) |
+| `--input-lg-height` | `var(--pixel-px-40)` | `.input--big` (font size: `--typography-size-md`) |
 | `--input-disabled-opacity` | `0.6` | `opacity 0.6` |
-| `--input-loader-color` | `var(--color-border-focus)` | loader SVG #00b2e5 |
 | `--input-color-scheme` | `light`; dark `dark` | `color-scheme` via `light-dark()` |
 | `--input-gap` | `var(--linear-sp-linear-1)` 4 px | `.inline-error-message` margin 4px 0 |
 | `--input-label-gap` | `var(--pixel-px-6)` | styleguide "distance 6" |
-| `--input-label-font-size` / `-line-height` / `-font-weight` | `--typography-size-sm` / `--typography-line-height-150` / `--typography-weight-bold` | `typo-caption-sm typo-bold` |
-| `--input-description-text`, `--input-description-font-size` | `var(--color-text-secondary)`, `var(--typography-size-xs)` | `<small>` (no class) |
+| `--input-description-text` | `var(--color-text-secondary)` | `<small>` (no class) |
 | `--input-error-message-surface` | `var(--color-feedback-error-light)`; dark `var(--color-red-10)` | `$color-red-95` / `#260600` |
 | `--input-error-message-text` | `var(--color-text-primary)` | `#260600` / `$color-red-95` |
-| `--input-error-message-font-size` / `-line-height` | `--typography-size-sm` / `--typography-line-height-130` | inherited 14 px / 18 px |
-| `--input-error-message-padding-y` / `-padding-x` / `-border-radius` | 4 px / 8 px / `--border-radius-md` | `padding 4px 8px`, radius 8 |
+| `--input-error-message-padding-y` / `-padding-x` | 4 px / 8 px | `padding 4px 8px` |
 | `--input-counter-gap` | `var(--linear-sp-linear-2)` 8 px | — (description ↔ counter) |
 | `--input-counter-text` | `var(--color-text-secondary)` | `.max-length-indicator` yellow-95 chip (see textarea.md) |
-| `--input-counter-over-text` | `var(--color-text-accent-danger)` | `.v-alert` red-40 |
 
-Figma: the matching variables are `Input/*` in `.Components` and the responsive `input/height` and
-`input/font-size` in **Layout** (40 / 16 below `lg`, 32 / 14 from `lg`). The colour, CSS-only ones
-(`--input-shadow`, glows, `--input-width`, `--input-disabled-opacity`, `--input-color-scheme`) have no
-Figma variable; the glows are 60 %-alpha effects on the component.
+Used directly, without an `--input-*` alias (the same ones Figma binds):
+
+| Part | Token |
+|---|---|
+| Focus glow, error glow (`0 0 4px`) | `--color-border-focus-glow`, `--color-border-invalid-glow` (the border colour at 60 %) |
+| Label | `--input-font-size`, `--typography-line-height-150`, `--typography-weight-bold` |
+| Description, counter | `--typography-size-xs`; counter over the limit `--color-text-accent-danger` |
+| Error message | `--typography-size-sm`, `--typography-line-height-130`, corners `--input-border-radius` |
+| Loader | `--input-border-focus`, gap `--pixel-px-3` |
+
+Figma: the matching variables are `Input/*` in `.Components`, the responsive `input/height` and
+`input/font-size` in **Layout** (40 / 16 below `lg`, 32 / 14 from `lg`) and `Color/Border/focus-glow` /
+`invalid-glow` in **Foundation**.
+
+**Not in Figma as variables, on purpose:**
+
+- `--input-disabled-opacity` (0.6): typed as 60 % in Figma. Figma stores opacity as 0–100 and the exporter
+  writes the raw number, so a variable would reach CSS as `60`. Same for the other opacities on form controls.
+- `--input-color-scheme`: CSS only, it switches native date and time widgets.
+
+A new form control reuses these. Give it its own token only when no `--input-*` or general token fits.
 
 ## Differences from production
 
@@ -170,9 +180,12 @@ the redesign changes tokens, not the component.
 | Error message, light | bg #ffefec, text #260600 | bg red-95 #ffefec, text black | Text: nearest token. |
 | Error message, dark | bg #260600, text #ffefec | bg red-10 #4f0a0a, text grey-95 | No token for #260600. |
 | Focus while hovered | hover rule wins (grey border, no glow) — a specificity accident | focus wins (blue + glow) | Deliberate fix. |
-| Loader | 56×56 SVG background at 96 % | three 6 px CSS dots, right 8 px, `--input-loader-color` | Same look, no data-URI; respects reduced motion. |
-| Label | 16 / desktop 14, no weight (bare `label`) | always 14 / 150 % / 700 | Follows the frontend forms (`typo-caption-sm typo-bold`), as the plan records. |
+| Loader | 56×56 SVG background at 96 % | three 6 px CSS dots, right 8 px, `--input-border-focus` | Same look, no data-URI; respects reduced motion. |
+| Label weight | none on a bare `label`; bold in the contact form and checkout | always 150 % / 700 | Size follows production: 16 / desktop 14 (owner, 2026-12-29). |
 | Description | `<small>` with no class | 12 px secondary | Production has no style for it. |
+
+No inset shadow: production removed it from the customer site on 2026-11-11 and keeps it only in the admin
+and partner portal; Mini*S follows (owner, 2026-12-29).
 
 Kept as production on purpose: italic 0.92 em placeholder (flagged for the redesign), 220 px default
 width, no valid/success state, no required marker, number fields without spin buttons.

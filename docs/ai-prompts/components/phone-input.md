@@ -102,8 +102,8 @@ spaces only (production `[\d ]*`) and does **not** check whether the number exis
 
 > Built from the production code, **not compared with the live checkout** it follows. The shared control was
 > measured once on the live contact form (2026-12-29): height, font, prefix width, radius, padding and label gap
-> match. Live fields there have no inset shadow, the label is 16px on mobile (14px here) and the gap to the
-> number is 8px (6px here, from the checkout code).
+> match; since the same day the mobile label (16px) and the missing inset shadow do too. The gap to the number
+> is 8px there (6px here, from the checkout code).
 
 Source: `PhoneNumberInput.php:170-225`, `cart.styl:1844-1855` (`.cart__phone-flex`), `cart-phone.ts`,
 `_phoneVerification.latte`. Everything in [input.md](./input.md#differences-from-production) and

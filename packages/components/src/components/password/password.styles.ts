@@ -84,8 +84,8 @@ export const passwordStyles = [
       border-radius: var(--input-border-radius);
       background-color: var(--color-feedback-warning-light);
       color: var(--color-text-primary);
-      font-size: var(--input-error-message-font-size);
-      line-height: var(--input-error-message-line-height);
+      font-size: var(--typography-size-sm);
+      line-height: var(--typography-line-height-130);
     }
   `,
 ];

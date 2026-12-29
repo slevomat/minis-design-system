@@ -192,7 +192,7 @@ export const fileUploadStyles = css`
   :host([disabled]) .dropzone,
   .dropzone.is-full {
     filter: grayscale(1);
-    opacity: 0.6;
+    opacity: var(--input-disabled-opacity);
     cursor: not-allowed;
     pointer-events: none;
   }
@@ -335,7 +335,7 @@ export const fileUploadStyles = css`
     justify-content: center;
     align-items: center;
     padding: var(--linear-sp-linear-2);
-    background-color: color-mix(in srgb, var(--color-core-black) 60%, transparent);
+    background-color: var(--color-black-a-black-a60);
   }
 
   .status {
@@ -374,7 +374,7 @@ export const fileUploadStyles = css`
     padding: 6px;
     border: 0;
     border-radius: 0 var(--border-radius-md) 0 0;
-    background: radial-gradient(circle at calc(100% - 18px) 18px, rgb(0 0 0 / 0.1) 0, transparent 18px);
+    background: radial-gradient(circle at calc(100% - 18px) 18px, var(--color-black-a-black-a10) 0, transparent 18px);
     color: var(--color-core-white);
     cursor: pointer;
     filter: drop-shadow(0 0 8px rgb(0 0 0 / 0.4));

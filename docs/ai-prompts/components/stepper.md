@@ -87,9 +87,10 @@ plain `<button>`s styled with `--stepper-button-*` tokens.
 ## Tokens
 
 The number field reuses `--input-*` (border, hover, focus, invalid, surface, value, font size,
-radius). Without production's inset shadow and glows: the stepper sets `--input-shadow`,
-`--input-focus-shadow` and `--input-invalid-shadow` to `none` on its host, so focus and error are a
-border colour only (production `.dynamic-counter__input { box-shadow: none }`).
+radius), without the focus and error glow: focus and error are a border colour only (production `.dynamic-counter__input { box-shadow: none }`).
+
+The glyphs use `--typography-size-xl` (20 px) and `--typography-weight-bold`. Disabled is 50 % opacity
+(production `.s-disabled`), typed in code and Figma.
 
 New (2026-12-16):
 
@@ -101,15 +102,12 @@ New (2026-12-16):
 | `--stepper-button-surface` | `var(--color-interaction-secondary-surface)` | `.button--secondary` #fff / #51585d |
 | `--stepper-button-hover-surface` | `var(--color-interaction-secondary-hover-surface)` | #e6f7fc / #363b3e |
 | `--stepper-button-accent` | `var(--color-text-accent-link)` | `$color-text-accent-link` |
-| `--stepper-button-font-size` | `var(--typography-size-xl)` (20 px) | `font-size 20px` |
-| `--stepper-button-font-weight` | `var(--typography-weight-bold)` | `$font-weight-bold` |
 | `--stepper-button-disabled-surface` | `var(--color-grey-95)`; dark `var(--color-background)` | grey-95 #f1f3f5 / `$color-dark-background` |
 | `--stepper-button-disabled-accent` | `var(--color-grey-80)`; dark `var(--color-grey-70)` | grey-80 / grey-70 |
 | `--stepper-input-width` | `80px` | `.dynamic-counter__input` |
 | `--stepper-input-wide-width` | `142px` | `--wide` |
 | `--stepper-input-one-line-width` | `var(--pixel-px-48)` | `--one-line` |
 | `--stepper-one-line-max-width` | `360px` | `--one-line` `max-width` |
-| `--stepper-disabled-opacity` | `0.5` | `.s-disabled` |
 
 Figma: `Stepper/*` variables in `.Components` (single mode, aliases of Foundation / scales); the field
 uses the `Input/*` variables. Two dark values can't be expressed by one alias there:
@@ -133,6 +131,7 @@ Production values are light / dark.
 | Keyboard | only typing + Enter / Escape | + Arrow Up / Down, Home / End | Additions, no change to production behaviour. |
 | Update callback | deferred 500 ms (`deferUpdate`) before the server call | `change` fires at once | Debouncing server calls is the app's job. |
 | Margins | `16px 0` (tablet `24px 0 16px`) | none | Layout belongs to the page. |
+| Label size, stacked | 14 px | 16 px, 14 px from 1008 px | One label size for every Mini*S field. |
 | Label gap, stacked | 4 px | 4 px (`--input-gap`), not Input's 6 px | Kept as production. |
 
 Kept as production: 44 × 40 buttons with only outer corners rounded (8 px), bold 20 px link-coloured

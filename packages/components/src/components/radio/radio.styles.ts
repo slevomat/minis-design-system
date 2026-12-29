@@ -32,7 +32,7 @@ export const radioStyles = css`
   :host([disabled]),
   :host([group-disabled]) {
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: var(--input-disabled-opacity);
   }
 
   .circle {
@@ -120,7 +120,7 @@ export const radioGroupStyles = css`
   .group-label {
     display: block;
     margin-bottom: var(--linear-sp-linear-2, 8px);
-    font-size: var(--typography-size-sm);
+    font-size: var(--input-font-size); /* 16px, 14px from 1008px, like the field labels */
     line-height: var(--typography-line-height-150, 150%);
     font-weight: var(--typography-weight-bold);
   }

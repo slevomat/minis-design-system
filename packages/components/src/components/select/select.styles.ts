@@ -20,7 +20,7 @@ export const selectStyles = [
     }
 
     .control option:disabled {
-      color: var(--select-option-disabled-text);
+      color: var(--color-border); /* grey-80 / dark grey-60, as production */
     }
 
     /* Loading: keep the dots clear of the OS arrow (~16px). */
